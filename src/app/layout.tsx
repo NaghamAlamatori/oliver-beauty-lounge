@@ -41,9 +41,13 @@ export default function RootLayout({
     <html
       lang="ar"
       dir="rtl"
+      suppressHydrationWarning
       className={`${cairo.variable} ${tajawal.variable}`}
     >
-      <body className="bg-ivory text-espresso antialiased selection:bg-champagne/60 selection:text-espresso">
+      <body
+        suppressHydrationWarning
+        className="bg-ivory text-espresso antialiased selection:bg-champagne/60 selection:text-espresso"
+      >
         <AppShell>{children}</AppShell>
       </body>
     </html>
