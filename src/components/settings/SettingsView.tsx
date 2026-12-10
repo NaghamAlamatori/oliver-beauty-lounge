@@ -22,31 +22,6 @@ import { broadcastSalonChange } from "@/hooks/useSalonRealtime";
 import { cn } from "@/lib/utils";
 import type { CalendarViewType, SalonSettings, Staff } from "@/types/database";
 
-const CURRENCY_OPTIONS = [
-  { code: "SAR", symbol: "ر.س", label: "ريال سعودي (SAR / ر.س)" },
-  { code: "AED", symbol: "د.إ", label: "درهم إماراتي (AED / د.إ)" },
-  { code: "KWD", symbol: "د.ك", label: "دينار كويتي (KWD / د.ك)" },
-  { code: "QAR", symbol: "ر.ق", label: "ريال قطري (QAR / ر.ق)" },
-  { code: "BHD", symbol: "د.ب", label: "دينار بحريني (BHD / د.ب)" },
-  { code: "OMR", symbol: "ر.ع", label: "ريال عماني (OMR / ر.ع)" },
-  { code: "JOD", symbol: "د.أ", label: "دينار أردني (JOD / د.أ)" },
-  { code: "EGP", symbol: "ج.م", label: "جنيه مصري (EGP / ج.م)" },
-  { code: "USD", symbol: "$", label: "دولار أمريكي (USD / $)" },
-];
-
-const TIMEZONE_OPTIONS = [
-  "Asia/Riyadh",
-  "Asia/Dubai",
-  "Asia/Kuwait",
-  "Asia/Qatar",
-  "Asia/Bahrain",
-  "Asia/Muscat",
-  "Asia/Amman",
-  "Africa/Cairo",
-  "Europe/London",
-  "UTC",
-];
-
 export function SettingsView({
   initialSettings,
   initialStaff,
@@ -59,21 +34,11 @@ export function SettingsView({
   const [loungeName, setLoungeName] = React.useState(
     initialSettings.lounge_name
   );
-  const [currencyCode, setCurrencyCode] = React.useState(
-    initialSettings.currency_code
-  );
-  const [currencySymbol, setCurrencySymbol] = React.useState(
-    initialSettings.currency_symbol
-  );
-  const [timezone, setTimezone] = React.useState(initialSettings.timezone);
   const [workStartTime, setWorkStartTime] = React.useState(
     initialSettings.work_start_time
   );
   const [workEndTime, setWorkEndTime] = React.useState(
     initialSettings.work_end_time
-  );
-  const [defaultDuration, setDefaultDuration] = React.useState(
-    String(initialSettings.default_duration_minutes)
   );
   const [defaultView, setDefaultView] = React.useState<CalendarViewType>(
     initialSettings.default_calendar_view
@@ -88,14 +53,6 @@ export function SettingsView({
   const [successMsg, setSuccessMsg] = React.useState<string | null>(null);
   const [errorMsg, setErrorMsg] = React.useState<string | null>(null);
 
-  const handleCurrencyPresetChange = (code: string) => {
-    setCurrencyCode(code);
-    const match = CURRENCY_OPTIONS.find((c) => c.code === code);
-    if (match) {
-      setCurrencySymbol(match.symbol);
-    }
-  };
-
   const handleSaveSettings = async (e: React.FormEvent) => {
     e.preventDefault();
     setSuccessMsg(null);
@@ -108,12 +65,8 @@ export function SettingsView({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           lounge_name: loungeName,
-          currency_code: currencyCode,
-          currency_symbol: currencySymbol,
-          timezone,
           work_start_time: workStartTime,
           work_end_time: workEndTime,
-          default_duration_minutes: Number(defaultDuration),
           default_calendar_view: defaultView,
           slot_interval_minutes: Number(slotInterval),
         }),
@@ -160,7 +113,7 @@ export function SettingsView({
     <div className="space-y-6">
       <PageHeader
         title="الإعدادات"
-        subtitle="تخصيص معلومات الصالون والعملة والمنطقة الزمنية وساعات العمل وألوان الموظفات"
+        subtitle="تخصيص معلومات الصالون وساعات العمل وإعدادات التقويم وألوان الموظفات"
       />
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
@@ -181,49 +134,7 @@ export function SettingsView({
                 />
               </div>
 
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                <div className="space-y-1.5 sm:col-span-2">
-                  <Label htmlFor="set-currency-code">العملة</Label>
-                  <Select
-                    id="set-currency-code"
-                    value={currencyCode}
-                    onChange={(e) => handleCurrencyPresetChange(e.target.value)}
-                  >
-                    {CURRENCY_OPTIONS.map((c) => (
-                      <option key={c.code} value={c.code}>
-                        {c.label}
-                      </option>
-                    ))}
-                  </Select>
-                </div>
-
-                <div className="space-y-1.5">
-                  <Label htmlFor="set-currency-symbol">رمز العملة *</Label>
-                  <Input
-                    id="set-currency-symbol"
-                    required
-                    value={currencySymbol}
-                    onChange={(e) => setCurrencySymbol(e.target.value)}
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                <div className="space-y-1.5">
-                  <Label htmlFor="set-timezone">المنطقة الزمنية</Label>
-                  <Select
-                    id="set-timezone"
-                    value={timezone}
-                    onChange={(e) => setTimezone(e.target.value)}
-                  >
-                    {TIMEZONE_OPTIONS.map((tz) => (
-                      <option key={tz} value={tz}>
-                        {tz}
-                      </option>
-                    ))}
-                  </Select>
-                </div>
-
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="space-y-1.5">
                   <Label htmlFor="set-work-start">بداية العمل</Label>
                   <Input
@@ -247,22 +158,7 @@ export function SettingsView({
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                <div className="space-y-1.5">
-                  <Label htmlFor="set-default-dur">
-                    المدة الافتراضية للموعد (دقيقة)
-                  </Label>
-                  <Input
-                    id="set-default-dur"
-                    type="number"
-                    min="15"
-                    step="15"
-                    required
-                    value={defaultDuration}
-                    onChange={(e) => setDefaultDuration(e.target.value)}
-                  />
-                </div>
-
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="space-y-1.5">
                   <Label htmlFor="set-default-view">
                     العرض الافتراضي للتقويم

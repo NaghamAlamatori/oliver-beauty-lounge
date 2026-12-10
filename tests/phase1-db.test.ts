@@ -74,13 +74,15 @@ test("Phase 1: schema initialization and settings", () => {
 
   const settings = getSalonSettings();
   assert.equal(settings.lounge_name, "OLIVER BEAUTY LOUNGE");
+  assert.equal(settings.currency_code, "SYP");
+  assert.equal(settings.currency_symbol, "ل.س");
+  assert.equal(settings.timezone, "Asia/Damascus");
   const updated = updateSalonSettings({
     ...settings,
-    currency_symbol: "د.إ",
-    timezone: "Asia/Dubai",
+    work_end_time: "22:00",
   });
-  assert.equal(updated.currency_symbol, "د.إ");
-  assert.equal(updated.timezone, "Asia/Dubai");
+  assert.equal(updated.work_end_time, "22:00");
+  assert.equal(updated.currency_symbol, "ل.س");
 });
 
 test("Phase 1: staff, client duplicate protection, services, appointments, conflicts, and snapshots", () => {

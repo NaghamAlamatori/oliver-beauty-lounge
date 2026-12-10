@@ -182,9 +182,9 @@ CREATE INDEX IF NOT EXISTS idx_appointment_services_appointment
 CREATE TABLE IF NOT EXISTS salon_settings (
   id INTEGER PRIMARY KEY CHECK (id = 1),
   lounge_name TEXT NOT NULL DEFAULT 'OLIVER BEAUTY LOUNGE',
-  currency_code TEXT NOT NULL DEFAULT 'SAR',
-  currency_symbol TEXT NOT NULL DEFAULT 'ر.س',
-  timezone TEXT NOT NULL DEFAULT 'Asia/Riyadh',
+  currency_code TEXT NOT NULL DEFAULT 'SYP',
+  currency_symbol TEXT NOT NULL DEFAULT 'ل.س',
+  timezone TEXT NOT NULL DEFAULT 'Asia/Damascus',
   work_start_time TEXT NOT NULL DEFAULT '09:00',
   work_end_time TEXT NOT NULL DEFAULT '21:00',
   default_duration_minutes INTEGER NOT NULL DEFAULT 60 CHECK (default_duration_minutes > 0),
@@ -208,6 +208,21 @@ export function runMigrations(db: DatabaseSync): void {
       id, lounge_name, currency_code, currency_symbol, timezone,
       work_start_time, work_end_time, default_duration_minutes,
       default_calendar_view, slot_interval_minutes, updated_at
-    ) VALUES (1, 'OLIVER BEAUTY LOUNGE', 'SAR', 'ر.س', 'Asia/Riyadh', '09:00', '21:00', 60, 'timeGridWeek', 30, ?)`
+    ) VALUES (1, 'OLIVER BEAUTY LOUNGE', 'SYP', 'ل.س', 'Asia/Damascus', '09:00', '21:00', 60, 'timeGridWeek', 30, ?)`
   ).run(now);
+
+  const sypMig = db
+    .prepare("SELECT 1 AS applied FROM schema_migrations WHERE version = ?")
+    .get("20261210_0002_syp_damascus_defaults") as { applied?: number } | undefined;
+
+  if (!sypMig?.applied) {
+    db.prepare(
+      `UPDATE salon_settings
+       SET currency_code = 'SYP', currency_symbol = 'ل.س', timezone = 'Asia/Damascus', updated_at = ?
+       WHERE id = 1`
+    ).run(now);
+    db.prepare(
+      `INSERT OR IGNORE INTO schema_migrations (version, applied_at) VALUES (?, ?)`
+    ).run("20261210_0002_syp_damascus_defaults", now);
+  }
 }

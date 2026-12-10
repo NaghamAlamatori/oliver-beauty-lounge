@@ -7,7 +7,7 @@ export function cn(...inputs: ClassValue[]) {
 
 export function formatCurrency(
   amount: number,
-  currencySymbol = "ر.س"
+  currencySymbol = "ل.س"
 ): string {
   const formatted = new Intl.NumberFormat("ar-SA", {
     minimumFractionDigits: amount % 1 === 0 ? 0 : 2,

@@ -8,16 +8,16 @@ import type { SalonSettings } from "@/types/database";
 const settingsSchema = z
   .object({
     lounge_name: z.string().trim().min(2, "اسم الصالون مطلوب."),
-    currency_code: z.string().trim().min(2).max(10),
-    currency_symbol: z.string().trim().min(1).max(10),
-    timezone: z.string().trim().min(2),
+    currency_code: z.string().trim().min(2).max(10).optional(),
+    currency_symbol: z.string().trim().min(1).max(10).optional(),
+    timezone: z.string().trim().min(2).optional(),
     work_start_time: z
       .string()
       .regex(/^\d{2}:\d{2}$/, "صيغة وقت بداية العمل غير صالحة."),
     work_end_time: z
       .string()
       .regex(/^\d{2}:\d{2}$/, "صيغة وقت نهاية العمل غير صالحة."),
-    default_duration_minutes: z.coerce.number().int().min(10).max(480),
+    default_duration_minutes: z.coerce.number().int().min(10).max(480).optional(),
     default_calendar_view: z.enum([
       "timeGridDay",
       "timeGridWeek",
@@ -78,6 +78,7 @@ export function getSalonSettings(): SalonSettings {
 export function updateSalonSettings(
   input: SalonSettingsInput
 ): SalonSettings {
+  const existing = getSalonSettings();
   const parsed = settingsSchema.parse(input);
   const db = getDb();
   const now = new Date().toISOString();
@@ -97,12 +98,12 @@ export function updateSalonSettings(
     WHERE id = 1`
   ).run(
     parsed.lounge_name,
-    parsed.currency_code,
-    parsed.currency_symbol,
-    parsed.timezone,
+    parsed.currency_code ?? existing.currency_code,
+    parsed.currency_symbol ?? existing.currency_symbol,
+    parsed.timezone ?? existing.timezone,
     parsed.work_start_time,
     parsed.work_end_time,
-    parsed.default_duration_minutes,
+    parsed.default_duration_minutes ?? existing.default_duration_minutes,
     parsed.default_calendar_view,
     parsed.slot_interval_minutes,
     now

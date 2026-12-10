@@ -99,9 +99,9 @@ Immutable historical snapshots of services booked per appointment.
 Single-row configuration table (`id = 1`) for configurable currency, timezone, working hours, and calendar defaults.
 - `id`: `INTEGER PRIMARY KEY CHECK (id = 1)`
 - `lounge_name`: `TEXT NOT NULL DEFAULT 'OLIVER BEAUTY LOUNGE'`
-- `currency_code`: `TEXT NOT NULL DEFAULT 'SAR'`
-- `currency_symbol`: `TEXT NOT NULL DEFAULT 'ر.س'`
-- `timezone`: `TEXT NOT NULL DEFAULT 'Asia/Riyadh'`
+- `currency_code`: `TEXT NOT NULL DEFAULT 'SYP'`
+- `currency_symbol`: `TEXT NOT NULL DEFAULT 'ل.س'`
+- `timezone`: `TEXT NOT NULL DEFAULT 'Asia/Damascus'`
 - `work_start_time`: `TEXT NOT NULL DEFAULT '09:00'`
 - `work_end_time`: `TEXT NOT NULL DEFAULT '21:00'` (`CHECK (work_end_time > work_start_time)`)
 - `default_duration_minutes`: `INTEGER NOT NULL DEFAULT 60 CHECK (default_duration_minutes > 0)`
