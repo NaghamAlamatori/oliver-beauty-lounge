@@ -5,9 +5,9 @@
 ---
 
 ## Current Status
-- **Active Phase:** Phase 5 — Clients (In Progress)
-- **Completed Phases:** Phase 0, Phase 1, Phase 2, Phase 3, Phase 4
-- **Next Phase:** Phase 6 — Staff
+- **Active Phase:** Phases 6 & 7 — Staff & Services (In Progress)
+- **Completed Phases:** Phase 0, Phase 1, Phase 2, Phase 3, Phase 4, Phase 5
+- **Next Phase:** Phase 8 — Reports
 
 ---
 
@@ -17,16 +17,12 @@
 - [x] **Phase 1 — Database**
 - [x] **Phase 2 — Calendar**
 - [x] **Phase 3 — Appointments**
-  - [x] Built `/appointments/new`, `/appointments/[id]`, `/appointments/[id]/edit`
-  - [x] Implemented debounced client autocomplete + read-only client details + inline new-client modal
-  - [x] Implemented multi-service selection with historical snapshots, manual price override, and fixed discount validation
-  - [x] Implemented live availability & conflict detection (`/api/appointments/availability`)
-  - [x] Implemented appointment status transitions (`completed`, `cancelled`, `no_show`, `scheduled`) and confirmed delete
 - [x] **Phase 4 — Off Days**
-  - [x] Built `/off-days/new`, `/off-days/[id]/edit`, `/api/off-days`, `/api/off-days/[id]`
-  - [x] Supported single-day and multi-day staff leave + embedded mode inside `/appointments/new?mode=offday`
-  - [x] Enforced conflict detection displaying affected appointments before saving (never silently deleting appointments)
-- [ ] **Phase 5 — Clients**
+- [x] **Phase 5 — Clients**
+  - [x] Built `/clients`, `/clients/[id]`, `/api/clients/[id]`
+  - [x] Implemented debounced live search across name, mobile, and email with loading/empty/error states
+  - [x] Implemented responsive desktop table & mobile card layout
+  - [x] Built client profile with KPIs (total appointments, historical spend, last visit, upcoming), inline editing, and archiving preserving history
 - [ ] **Phase 6 — Staff**
 - [ ] **Phase 7 — Services**
 - [ ] **Phase 8 — Reports**
@@ -38,11 +34,6 @@
 
 ## Phase Logs
 
-### Phases 3 & 4 — Appointments & Off Days
-- **Completed Tasks:**
-  - Created API routes `/api/clients/search`, `/api/clients`, `/api/appointments/availability`, `/api/appointments`, `/api/appointments/[id]`, `/api/off-days`, `/api/off-days/[id]`.
-  - Built `AppointmentForm`, `AppointmentDetailsView`, and `OffDayForm` with full Arabic RTL layout and Zod validation.
-  - Verified `typecheck`, `lint`, and `next build` pass with zero errors.
-- **Bugs Found & Fixed:**
-  - Removed synchronous `setState` fallbacks in `useEffect` in `AppointmentForm` and `OffDayForm` using derived state (`effectiveAvailability`, `effectiveConflicts`) to satisfy React 19 ESLint rules.
-- **Next Phase:** Phase 5 — Clients.
+### Phase 5 — Clients
+- **Completed Tasks:** Built `ClientsDirectory`, `ClientProfileView`, `/api/clients/[id]`, `/clients`, `/clients/[id]`. Verified `typecheck`, `lint`, and `next build` (`exit 0`).
+- **Next Phase:** Phases 6 & 7 — Staff & Services.

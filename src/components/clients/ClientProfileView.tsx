@@ -1,0 +1,435 @@
+"use client";
+
+import * as React from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import {
+  Archive,
+  ArchiveRestore,
+  ArrowRight,
+  CalendarDays,
+  Edit,
+  Loader2,
+  Mail,
+  Phone,
+  Plus,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Dialog } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { broadcastSalonChange } from "@/hooks/useSalonRealtime";
+import { formatCurrency } from "@/lib/utils";
+import type {
+  AppointmentStatus,
+  AppointmentWithRelations,
+  Client,
+  SalonSettings,
+} from "@/types/database";
+
+const STATUS_META: Record<
+  AppointmentStatus,
+  { label: string; variant: "default" | "success" | "destructive" | "gold" }
+> = {
+  scheduled: { label: "مجدول", variant: "default" },
+  completed: { label: "مكتمل", variant: "success" },
+  cancelled: { label: "ملغي", variant: "destructive" },
+  no_show: { label: "لم تحضر", variant: "gold" },
+};
+
+interface ClientProfileViewProps {
+  initialClient: Client;
+  stats: {
+    totalAppointments: number;
+    totalSpent: number;
+    lastVisit: string | null;
+  };
+  appointments: AppointmentWithRelations[];
+  settings: SalonSettings;
+  today: string;
+}
+
+export function ClientProfileView({
+  initialClient,
+  stats,
+  appointments,
+  settings,
+  today,
+}: ClientProfileViewProps) {
+  const router = useRouter();
+  const [client, setClient] = React.useState<Client>(initialClient);
+  const [editOpen, setEditOpen] = React.useState(false);
+
+  const [fullName, setFullName] = React.useState(client.full_name);
+  const [mobileNumber, setMobileNumber] = React.useState(client.mobile_number);
+  const [email, setEmail] = React.useState(client.email ?? "");
+  const [dateOfBirth, setDateOfBirth] = React.useState(
+    client.date_of_birth ?? ""
+  );
+  const [notes, setNotes] = React.useState(client.notes ?? "");
+
+  const [saving, setSaving] = React.useState(false);
+  const [archiving, setArchiving] = React.useState(false);
+  const [errorMessage, setErrorMessage] = React.useState<string | null>(null);
+
+  const upcomingAppointments = appointments.filter(
+    (a) => a.status === "scheduled" && a.appointment_date >= today
+  );
+  const historyAppointments = appointments;
+
+  const handleSaveEdit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setErrorMessage(null);
+    setSaving(true);
+    try {
+      const res = await fetch(`/api/clients/${client.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          full_name: fullName,
+          mobile_number: mobileNumber,
+          email: email || null,
+          date_of_birth: dateOfBirth || null,
+          notes: notes || null,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setErrorMessage(data.error ?? "تعذر تحديث بيانات العميلة.");
+        return;
+      }
+      setClient(data.client);
+      setEditOpen(false);
+      broadcastSalonChange("clients");
+      router.refresh();
+    } catch {
+      setErrorMessage("حدث خطأ أثناء حفظ التعديلات.");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleToggleArchive = async () => {
+    setArchiving(true);
+    try {
+      const res = await fetch(`/api/clients/${client.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ is_archived: !client.is_archived }),
+      });
+      const data = await res.json();
+      if (res.ok) {
+        setClient(data.client);
+        broadcastSalonChange("clients");
+        router.refresh();
+      }
+    } finally {
+      setArchiving(false);
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="space-y-1">
+          <Link
+            href="/clients"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-taupe hover:text-bronze"
+          >
+            <ArrowRight className="size-3.5" />
+            <span>العودة إلى دليل العميلات</span>
+          </Link>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <h1 className="text-xl font-bold text-espresso sm:text-2xl">
+              {client.full_name}
+            </h1>
+            {client.is_archived && <Badge variant="neutral">مؤرشفة</Badge>}
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            href="/appointments/new"
+            className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-bronze px-4 py-2 text-sm font-semibold text-white shadow-xs hover:bg-bronze-hover"
+          >
+            <Plus className="size-4" />
+            <span>حجز موعد</span>
+          </Link>
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => setEditOpen(true)}
+          >
+            <Edit className="size-4 text-gold" />
+            <span>تعديل البيانات</span>
+          </Button>
+          <Button
+            type="button"
+            variant="secondary"
+            disabled={archiving}
+            onClick={handleToggleArchive}
+          >
+            {client.is_archived ? (
+              <>
+                <ArchiveRestore className="size-4" />
+                <span>استعادة</span>
+              </>
+            ) : (
+              <>
+                <Archive className="size-4" />
+                <span>أرشفة</span>
+              </>
+            )}
+          </Button>
+        </div>
+      </div>
+
+      {/* KPI Summary */}
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+        <Card>
+          <CardHeader className="p-4 pb-1">
+            <CardTitle className="text-xs font-medium text-taupe">
+              إجمالي المواعيد
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="p-4 pt-0">
+            <p className="text-2xl font-bold text-espresso">
+              {stats.totalAppointments}
+            </p>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader className="p-4 pb-1">
+            <CardTitle className="text-xs font-medium text-taupe">
+              إجمالي الإنفاق التاريخي
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="p-4 pt-0">
+            <p className="text-xl font-bold text-bronze sm:text-2xl">
+              {formatCurrency(stats.totalSpent, settings.currency_symbol)}
+            </p>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader className="p-4 pb-1">
+            <CardTitle className="text-xs font-medium text-taupe">
+              آخر زيارة مكتملة
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="p-4 pt-0">
+            <p className="text-base font-bold text-espresso bidi-ltr">
+              {stats.lastVisit ?? "—"}
+            </p>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader className="p-4 pb-1">
+            <CardTitle className="text-xs font-medium text-taupe">
+              المواعيد القادمة
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="p-4 pt-0">
+            <p className="text-2xl font-bold text-espresso">
+              {upcomingAppointments.length}
+            </p>
+          </CardContent>
+        </Card>
+      </div>
+
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+        {/* Personal Info */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base">المعلومات الشخصية</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-3 text-sm">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-taupe">رقم الهاتف</span>
+              <span className="inline-flex items-center gap-1.5 font-semibold text-espresso bidi-ltr">
+                <Phone className="size-3.5 text-gold" />
+                {client.mobile_number}
+              </span>
+            </div>
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-taupe">البريد الإلكتروني</span>
+              <span className="inline-flex items-center gap-1.5 text-xs text-espresso bidi-ltr">
+                <Mail className="size-3.5 text-taupe" />
+                {client.email ?? "—"}
+              </span>
+            </div>
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-taupe">تاريخ الميلاد</span>
+              <span className="text-espresso bidi-ltr">
+                {client.date_of_birth ?? "—"}
+              </span>
+            </div>
+            <div className="border-t border-border pt-3">
+              <p className="mb-1 text-xs font-semibold text-taupe">ملاحظات</p>
+              <p className="rounded-xl bg-ivory-soft p-3 text-xs text-espresso">
+                {client.notes || "لا توجد ملاحظات مسجلة."}
+              </p>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Appointments History & Upcoming */}
+        <Card className="lg:col-span-2">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2 text-base">
+              <CalendarDays className="size-4 text-gold" />
+              <span>سجل المواعيد الكامل ({historyAppointments.length})</span>
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            {historyAppointments.length === 0 ? (
+              <p className="rounded-xl bg-ivory-soft p-6 text-center text-xs text-taupe">
+                لا توجد مواعيد مسجلة لهذه العميلة حتى الآن.
+              </p>
+            ) : (
+              <div className="space-y-3">
+                {historyAppointments.map((appt) => {
+                  const meta = STATUS_META[appt.status];
+                  return (
+                    <Link
+                      key={appt.id}
+                      href={`/appointments/${appt.id}`}
+                      className="flex flex-col gap-2 rounded-xl border border-border bg-white p-4 transition-colors hover:bg-ivory-soft/50 sm:flex-row sm:items-center sm:justify-between"
+                    >
+                      <div className="space-y-1">
+                        <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
+                          <span className="bidi-ltr text-espresso">
+                            {appt.appointment_date}
+                          </span>
+                          <span className="text-taupe">•</span>
+                          <span className="bidi-ltr text-taupe">
+                            {appt.start_time} - {appt.end_time}
+                          </span>
+                          <Badge variant={meta.variant}>{meta.label}</Badge>
+                        </div>
+                        <p className="text-sm font-bold text-espresso">
+                          {appt.services
+                            .map((s) => s.service_name_snapshot)
+                            .join(" + ")}
+                        </p>
+                        <p className="text-xs text-taupe">
+                          الأخصائية: {appt.staff?.full_name}
+                        </p>
+                      </div>
+
+                      <div className="text-start sm:text-end">
+                        <p className="text-sm font-bold text-bronze">
+                          {formatCurrency(
+                            appt.final_price,
+                            settings.currency_symbol
+                          )}
+                        </p>
+                        {appt.discount > 0 && (
+                          <p className="text-[11px] text-taupe">
+                            خصم:{" "}
+                            {formatCurrency(
+                              appt.discount,
+                              settings.currency_symbol
+                            )}
+                          </p>
+                        )}
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Edit Dialog */}
+      <Dialog
+        open={editOpen}
+        onOpenChange={setEditOpen}
+        title="تعديل بيانات العميلة"
+      >
+        <form onSubmit={handleSaveEdit} className="space-y-4">
+          <div className="space-y-1.5">
+            <Label htmlFor="edit-client-name">الاسم الكامل *</Label>
+            <Input
+              id="edit-client-name"
+              required
+              value={fullName}
+              onChange={(e) => setFullName(e.target.value)}
+            />
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="edit-client-mobile">رقم الجوال *</Label>
+            <Input
+              id="edit-client-mobile"
+              required
+              value={mobileNumber}
+              onChange={(e) => setMobileNumber(e.target.value)}
+              dir="ltr"
+              className="text-end"
+            />
+          </div>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="space-y-1.5">
+              <Label htmlFor="edit-client-email">البريد الإلكتروني</Label>
+              <Input
+                id="edit-client-email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                dir="ltr"
+                className="text-end"
+              />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="edit-client-dob">تاريخ الميلاد</Label>
+              <Input
+                id="edit-client-dob"
+                type="date"
+                value={dateOfBirth}
+                onChange={(e) => setDateOfBirth(e.target.value)}
+              />
+            </div>
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="edit-client-notes">ملاحظات</Label>
+            <Textarea
+              id="edit-client-notes"
+              value={notes}
+              onChange={(e) => setNotes(e.target.value)}
+            />
+          </div>
+
+          {errorMessage && (
+            <div
+              role="alert"
+              className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-semibold text-red-900"
+            >
+              {errorMessage}
+            </div>
+          )}
+
+          <div className="flex items-center justify-end gap-2.5 pt-2">
+            <Button
+              type="button"
+              variant="secondary"
+              onClick={() => setEditOpen(false)}
+            >
+              إلغاء
+            </Button>
+            <Button type="submit" disabled={saving}>
+              {saving && <Loader2 className="size-4 animate-spin" />}
+              <span>حفظ التغييرات</span>
+            </Button>
+          </div>
+        </form>
+      </Dialog>
+    </div>
+  );
+}
