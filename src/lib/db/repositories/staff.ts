@@ -5,7 +5,7 @@ import { notifySalonChange } from "@/lib/events/realtime";
 import type { Staff } from "@/types/database";
 
 const staffSchema = z.object({
-  full_name: z.string().trim().min(2, "اسم الموظفة مطلوب (حرفان على الأقل)."),
+  full_name: z.string().trim().min(2, "اسم الموظف مطلوب (حرفان على الأقل)."),
   date_of_birth: z.string().trim().optional().nullable(),
   date_of_joining: z.string().trim().optional().nullable(),
   mobile_number: z.string().trim().optional().nullable(),
@@ -106,7 +106,7 @@ export function createStaff(input: StaffInput): Staff {
 export function updateStaff(id: string, input: Partial<StaffInput>): Staff {
   const existing = getStaffById(id);
   if (!existing) {
-    throw new Error("الموظفة غير موجودة.");
+    throw new Error("الموظف غير موجود.");
   }
 
   const parsed = staffSchema.parse({

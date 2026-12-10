@@ -32,7 +32,7 @@ const STATUS_META: Record<
   scheduled: { label: "مجدول", variant: "default" },
   completed: { label: "مكتمل", variant: "success" },
   cancelled: { label: "ملغي", variant: "destructive" },
-  no_show: { label: "لم تحضر", variant: "gold" },
+  no_show: { label: "عدم حضور", variant: "gold" },
 };
 
 interface StaffProfileViewProps {
@@ -94,7 +94,7 @@ export function StaffProfileView({
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-taupe hover:text-bronze"
           >
             <ArrowRight className="size-3.5" />
-            <span>العودة إلى الموظفات</span>
+            <span>العودة إلى الموظفين</span>
           </Link>
           <div className="flex flex-wrap items-center gap-2.5">
             <span
@@ -105,7 +105,7 @@ export function StaffProfileView({
               {staffMember.full_name}
             </h1>
             <Badge variant={staffMember.is_active ? "success" : "neutral"}>
-              {staffMember.is_active ? "نشطة" : "غير نشطة"}
+              {staffMember.is_active ? "نشط" : "غير نشط"}
             </Badge>
           </div>
         </div>
@@ -119,12 +119,12 @@ export function StaffProfileView({
           {staffMember.is_active ? (
             <>
               <UserX className="size-4 text-taupe" />
-              <span>إيقاف الموظفة</span>
+              <span>إيقاف الموظف</span>
             </>
           ) : (
             <>
               <UserCheck className="size-4 text-emerald-700" />
-              <span>تفعيل الموظفة</span>
+              <span>تفعيل الموظف</span>
             </>
           )}
         </Button>
@@ -265,7 +265,7 @@ export function StaffProfileView({
           <CardContent className="space-y-3">
             {appointments.length === 0 ? (
               <p className="rounded-xl bg-ivory-soft p-6 text-center text-xs text-taupe">
-                لا توجد مواعيد مسجلة لهذه الموظفة.
+                لا توجد مواعيد مسجلة لهذا الموظف.
               </p>
             ) : (
               appointments.map((appt) => {

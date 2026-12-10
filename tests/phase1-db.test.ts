@@ -308,7 +308,7 @@ test("Phase 1: staff, client duplicate protection, services, appointments, confl
           },
         ],
       }),
-    /غير نشطة/
+    /غير نشط/
   );
   assert.equal(getClientProfileStats(client1.id).totalAppointments, 2);
   archiveClient(client1.id, true);

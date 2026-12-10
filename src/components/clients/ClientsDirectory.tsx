@@ -61,12 +61,12 @@ export function ClientsDirectory({ initialClients }: ClientsDirectoryProps) {
         });
         const data = await res.json();
         if (!res.ok) {
-          setErrorMessage(data.error ?? "تعذر تحميل قائمة العميلات.");
+          setErrorMessage(data.error ?? "تعذر تحميل قائمة العملاء.");
           return;
         }
         setClients(data.clients ?? []);
       } catch {
-        setErrorMessage("حدث خطأ أثناء تحميل بيانات العميلات.");
+        setErrorMessage("حدث خطأ أثناء تحميل بيانات العملاء.");
       } finally {
         setLoading(false);
       }
@@ -108,7 +108,7 @@ export function ClientsDirectory({ initialClients }: ClientsDirectoryProps) {
       });
       const data = await res.json();
       if (!res.ok) {
-        setFormError(data.error ?? "تعذر إضافة العميلة.");
+        setFormError(data.error ?? "تعذر إضافة العميل.");
         return;
       }
 
@@ -131,12 +131,12 @@ export function ClientsDirectory({ initialClients }: ClientsDirectoryProps) {
   return (
     <div className="space-y-5">
       <PageHeader
-        title="العميلات"
-        subtitle="دليل العميلات وسجل الزيارات والبحث الفوري"
+        title="العملاء"
+        subtitle="دليل العملاء وسجل الزيارات والبحث الفوري"
         actions={
           <Button type="button" onClick={() => setDialogOpen(true)}>
             <UserPlus className="size-4" />
-            <span>إضافة عميلة</span>
+            <span>إضافة عميل</span>
           </Button>
         }
       />
@@ -150,9 +150,9 @@ export function ClientsDirectory({ initialClients }: ClientsDirectoryProps) {
               <Input
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="ابحثي بالاسم أو رقم الهاتف أو البريد..."
+                placeholder="بحث بالاسم أو رقم الهاتف أو البريد..."
                 className="ps-10 pe-9"
-                aria-label="بحث في العميلات"
+                aria-label="بحث في العملاء"
               />
               {searchQuery && (
                 <button
@@ -173,7 +173,7 @@ export function ClientsDirectory({ initialClients }: ClientsDirectoryProps) {
                 onChange={(e) => setIncludeArchived(e.target.checked)}
                 className="size-4 accent-bronze rounded"
               />
-              <span>عرض العميلات المؤرشفات</span>
+              <span>عرض العملاء المؤرشفين</span>
             </label>
           </div>
 
@@ -181,7 +181,7 @@ export function ClientsDirectory({ initialClients }: ClientsDirectoryProps) {
           {loading && (
             <div className="flex items-center gap-2 rounded-xl bg-ivory-soft px-4 py-3 text-xs font-medium text-taupe">
               <Loader2 className="size-4 animate-spin text-gold" />
-              <span>جاري تحديث قائمة العميلات...</span>
+              <span>جاري تحديث قائمة العملاء...</span>
             </div>
           )}
 
@@ -200,17 +200,17 @@ export function ClientsDirectory({ initialClients }: ClientsDirectoryProps) {
               <Users className="size-8 text-taupe" />
               <div className="space-y-1">
                 <p className="text-sm font-bold text-espresso">
-                  لا توجد عميلات مطابقة
+                  لا يوجد عملاء مطابقون
                 </p>
                 <p className="text-xs text-taupe">
                   {searchQuery
-                    ? "جربي البحث باسم أو رقم هاتف آخر، أو أضيفي عميلة جديدة."
-                    : "ابدئي بإضافة أول عميلة إلى دليل الصالون."}
+                    ? "يمكن تجربة البحث باسم أو رقم هاتف آخر، أو إضافة عميل جديد."
+                    : "البدء بإضافة أول عميل إلى دليل الصالون."}
                 </p>
               </div>
               <Button type="button" size="sm" onClick={() => setDialogOpen(true)}>
                 <Plus className="size-4" />
-                <span>إضافة عميلة</span>
+                <span>إضافة عميل</span>
               </Button>
             </div>
           ) : (
@@ -258,7 +258,7 @@ export function ClientsDirectory({ initialClients }: ClientsDirectoryProps) {
                               {client.full_name}
                             </Link>
                             {client.is_archived && (
-                              <Badge variant="neutral">مؤرشفة</Badge>
+                              <Badge variant="neutral">مؤرشف</Badge>
                             )}
                           </div>
                         </td>
@@ -320,7 +320,7 @@ export function ClientsDirectory({ initialClients }: ClientsDirectoryProps) {
                             {client.full_name}
                           </h3>
                           {client.is_archived && (
-                            <Badge variant="neutral">مؤرشفة</Badge>
+                            <Badge variant="neutral">مؤرشف</Badge>
                           )}
                         </div>
                         <p className="flex items-center gap-1.5 text-xs text-espresso">
@@ -372,8 +372,8 @@ export function ClientsDirectory({ initialClients }: ClientsDirectoryProps) {
       <Dialog
         open={dialogOpen}
         onOpenChange={setDialogOpen}
-        title="إضافة عميلة جديدة"
-        description="يمنع النظام تسجيل رقم جوال مكرر لتفادي ازدواج ملفات العميلات."
+        title="إضافة عميل جديد"
+        description="يمنع النظام تسجيل رقم جوال مكرر لتفادي ازدواج ملفات العملاء."
       >
         <form onSubmit={handleCreateClient} className="space-y-4">
           <div className="space-y-1.5">
@@ -454,7 +454,7 @@ export function ClientsDirectory({ initialClients }: ClientsDirectoryProps) {
             </Button>
             <Button type="submit" disabled={saving}>
               {saving && <Loader2 className="size-4 animate-spin" />}
-              <span>حفظ العميلة</span>
+              <span>حفظ العميل</span>
             </Button>
           </div>
         </form>

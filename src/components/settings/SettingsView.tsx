@@ -113,7 +113,7 @@ export function SettingsView({
     <div className="space-y-6">
       <PageHeader
         title="الإعدادات"
-        subtitle="تخصيص معلومات الصالون وساعات العمل وإعدادات التقويم وألوان الموظفات"
+        subtitle="تخصيص معلومات الصالون وساعات العمل وإعدادات التقويم وألوان الموظفين"
       />
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
@@ -226,7 +226,7 @@ export function SettingsView({
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
                 <Palette className="size-4 text-gold" />
-                <span>ألوان الموظفات في التقويم</span>
+                <span>ألوان الموظفين في التقويم</span>
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
@@ -303,9 +303,9 @@ export function SettingsView({
                 <div className="flex items-start gap-2">
                   <ShieldAlert className="mt-0.5 size-4 shrink-0 text-amber-700" />
                   <p className="leading-relaxed">
-                    هذا النظام مصمم لمديرة واحدة بدون شاشة تسجيل دخول داخلية؛
+                    هذا النظام مصمم لإدارة الصالون بدون شاشة تسجيل دخول داخلية؛
                     لذا يجب تشغيله خلف شبكة خاصة أو بوابة وصول محمية (مثل
-                    Cloudflare Access أو VPN) قبل إدخال بيانات العميلات الحقيقية.
+                    Cloudflare Access أو VPN) قبل إدخال بيانات العملاء الحقيقية.
                   </p>
                 </div>
               </div>

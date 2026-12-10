@@ -20,7 +20,7 @@ const tajawal = Tajawal({
 export const metadata: Metadata = {
   title: "OLIVER BEAUTY LOUNGE | نظام إدارة الصالون",
   description:
-    "نظام إدارة داخلي متكامل لصالون OLIVER BEAUTY LOUNGE — المواعيد، العميلات، الموظفات، الخدمات والتقارير.",
+    "نظام إدارة داخلي متكامل لصالون OLIVER BEAUTY LOUNGE — المواعيد، العملاء، الموظفون، الخدمات والتقارير.",
   icons: {
     icon: "/images/oliver-logo.jpg",
   },

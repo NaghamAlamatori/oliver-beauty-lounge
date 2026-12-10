@@ -108,7 +108,7 @@ function SidebarContent({
       {staffLegend.length > 0 && (
         <div className="rounded-2xl border border-border/80 bg-ivory/70 p-3.5">
           <p className="mb-2.5 text-xs font-bold text-espresso">
-            الموظفات النشطات
+            الموظفون النشطون
           </p>
           <ul className="space-y-2">
             {staffLegend
@@ -140,7 +140,7 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
   const openDrawer = () => setDrawerPath(pathname);
   const closeDrawer = () => setDrawerPath(null);
 
-  const mobileQuickItems = MAIN_NAV_ITEMS.slice(0, 3); // التقويم، العميلات، الموظفات
+  const mobileQuickItems = MAIN_NAV_ITEMS.slice(0, 3); // التقويم، العملاء، الموظفون
 
   return (
     <div className="min-h-dvh bg-ivory text-espresso">

@@ -19,7 +19,7 @@ export async function GET(
     const client = getClientById(id);
     if (!client) {
       return NextResponse.json(
-        { error: "ملف العميلة غير موجود." },
+        { error: "ملف العميل غير موجود." },
         { status: 404 }
       );
     }
@@ -28,7 +28,7 @@ export async function GET(
     return NextResponse.json({ client, stats, appointments });
   } catch (error) {
     const message =
-      error instanceof Error ? error.message : "تعذر جلب ملف العميلة.";
+      error instanceof Error ? error.message : "تعذر جلب ملف العميل.";
     return NextResponse.json({ error: message }, { status: 500 });
   }
 }
@@ -55,12 +55,12 @@ export async function PATCH(
   } catch (error) {
     if (error instanceof ZodError) {
       return NextResponse.json(
-        { error: error.issues[0]?.message ?? "بيانات العميلة غير صالحة." },
+        { error: error.issues[0]?.message ?? "بيانات العميل غير صالحة." },
         { status: 400 }
       );
     }
     const message =
-      error instanceof Error ? error.message : "تعذر تحديث ملف العميلة.";
+      error instanceof Error ? error.message : "تعذر تحديث ملف العميل.";
     return NextResponse.json({ error: message }, { status: 400 });
   }
 }

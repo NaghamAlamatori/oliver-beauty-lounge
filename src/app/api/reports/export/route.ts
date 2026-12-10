@@ -8,7 +8,7 @@ const STATUS_AR: Record<AppointmentStatus, string> = {
   scheduled: "مجدول",
   completed: "مكتمل",
   cancelled: "ملغي",
-  no_show: "لم تحضر",
+  no_show: "عدم حضور",
 };
 
 function escapeCsvCell(value: string | number | null | undefined): string {
@@ -46,9 +46,9 @@ export async function GET(request: Request) {
     "التاريخ",
     "من",
     "إلى",
-    "العميلة",
+    "العميل",
     "رقم الجوال",
-    "الموظفة",
+    "الموظف",
     "الخدمات",
     `السعر الإجمالي (${settings.currency_symbol})`,
     `الخصم (${settings.currency_symbol})`,

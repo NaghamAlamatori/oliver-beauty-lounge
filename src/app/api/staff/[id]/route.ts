@@ -20,7 +20,7 @@ export async function GET(
     const staff = getStaffById(id);
     if (!staff) {
       return NextResponse.json(
-        { error: "ملف الموظفة غير موجود." },
+        { error: "ملف الموظف غير موجود." },
         { status: 404 }
       );
     }
@@ -30,7 +30,7 @@ export async function GET(
     return NextResponse.json({ staff, stats, appointments, offDays });
   } catch (error) {
     const message =
-      error instanceof Error ? error.message : "تعذر جلب ملف الموظفة.";
+      error instanceof Error ? error.message : "تعذر جلب ملف الموظف.";
     return NextResponse.json({ error: message }, { status: 500 });
   }
 }
@@ -57,12 +57,12 @@ export async function PATCH(
   } catch (error) {
     if (error instanceof ZodError) {
       return NextResponse.json(
-        { error: error.issues[0]?.message ?? "بيانات الموظفة غير صالحة." },
+        { error: error.issues[0]?.message ?? "بيانات الموظف غير صالحة." },
         { status: 400 }
       );
     }
     const message =
-      error instanceof Error ? error.message : "تعذر تحديث بيانات الموظفة.";
+      error instanceof Error ? error.message : "تعذر تحديث بيانات الموظف.";
     return NextResponse.json({ error: message }, { status: 400 });
   }
 }

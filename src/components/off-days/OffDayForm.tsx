@@ -203,18 +203,18 @@ export function OffDayForm({
       </div>
 
       <div className="space-y-1.5">
-        <Label htmlFor="offday-staff">اسم الموظفة *</Label>
+        <Label htmlFor="offday-staff">اسم الموظف *</Label>
         <Select
           id="offday-staff"
           required
           value={staffId}
           onChange={(e) => setStaffId(e.target.value)}
         >
-          <option value="">اختاري الموظفة</option>
+          <option value="">اختيار الموظف</option>
           {activeOrSelectedStaff.map((member) => (
             <option key={member.id} value={member.id}>
               {member.full_name}
-              {!member.is_active ? " (غير نشطة)" : ""}
+              {!member.is_active ? " (غير نشط)" : ""}
             </option>
           ))}
         </Select>
@@ -246,7 +246,7 @@ export function OffDayForm({
             <AlertTriangle className="mt-0.5 size-5 shrink-0 text-amber-700" />
             <div className="space-y-2">
               <p className="font-bold">
-                تنبيه: توجد مواعيد مجدولة للموظفة خلال فترة الإجازة ({effectiveConflicts.length})
+                تنبيه: توجد مواعيد مجدولة للموظف خلال فترة الإجازة ({effectiveConflicts.length})
               </p>
               <p className="text-xs text-amber-900">
                 لا يمكن حفظ يوم العطلة قبل تعديل أو إلغاء المواعيد التالية:
@@ -323,7 +323,7 @@ export function OffDayForm({
         open={confirmDeleteOpen}
         onOpenChange={setConfirmDeleteOpen}
         title="تأكيد حذف يوم العطلة"
-        description="هل أنتِ متأكدة من حذف هذا السجل؟ ستصبح الموظفة متاحة للحجز في هذه التواريخ."
+        description="تأكيد حذف هذا السجل؟ سيصبح الموظف متاحاً للحجز في هذه التواريخ."
       >
         <div className="flex items-center justify-end gap-2.5 pt-2">
           <Button

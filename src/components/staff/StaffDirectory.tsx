@@ -120,7 +120,7 @@ export function StaffDirectory({ initialStaff }: { initialStaff: Staff[] }) {
       });
       const data = await res.json();
       if (!res.ok) {
-        setFormError(data.error ?? "تعذر حفظ بيانات الموظفة.");
+        setFormError(data.error ?? "تعذر حفظ بيانات الموظف.");
         return;
       }
 
@@ -156,12 +156,12 @@ export function StaffDirectory({ initialStaff }: { initialStaff: Staff[] }) {
   return (
     <div className="space-y-5">
       <PageHeader
-        title="الموظفات"
+        title="الموظفون"
         subtitle="إدارة فريق العمل وألوان التقويم والحالة التشغيلية"
         actions={
           <Button type="button" onClick={openCreateModal}>
             <Plus className="size-4" />
-            <span>إضافة موظفة</span>
+            <span>إضافة موظف</span>
           </Button>
         }
       />
@@ -170,7 +170,7 @@ export function StaffDirectory({ initialStaff }: { initialStaff: Staff[] }) {
         <CardContent className="p-4 sm:p-5">
           {staffList.length === 0 ? (
             <div className="py-12 text-center text-sm text-taupe">
-              لا توجد موظفات مسجلات حالياً.
+              لا يوجد موظفون مسجلون حالياً.
             </div>
           ) : (
             <>
@@ -256,7 +256,7 @@ export function StaffDirectory({ initialStaff }: { initialStaff: Staff[] }) {
                           <Badge
                             variant={member.is_active ? "success" : "neutral"}
                           >
-                            {member.is_active ? "نشطة" : "غير نشطة"}
+                            {member.is_active ? "نشط" : "غير نشط"}
                           </Badge>
                         </td>
                         <td className="rounded-e-xl border-y border-e border-border/70 px-4 py-3.5 text-end">
@@ -338,7 +338,7 @@ export function StaffDirectory({ initialStaff }: { initialStaff: Staff[] }) {
                         )}
                       </div>
                       <Badge variant={member.is_active ? "success" : "neutral"}>
-                        {member.is_active ? "نشطة" : "غير نشطة"}
+                        {member.is_active ? "نشط" : "غير نشط"}
                       </Badge>
                     </div>
 
@@ -380,7 +380,7 @@ export function StaffDirectory({ initialStaff }: { initialStaff: Staff[] }) {
       <Dialog
         open={dialogOpen}
         onOpenChange={setDialogOpen}
-        title={editingStaff ? "تعديل بيانات الموظفة" : "إضافة موظفة جديدة"}
+        title={editingStaff ? "تعديل بيانات الموظف" : "إضافة موظف جديد"}
         description="تُحدَّث ألوان التقويم مباشرة على جدول المواعيد عند الحفظ."
       >
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -488,7 +488,7 @@ export function StaffDirectory({ initialStaff }: { initialStaff: Staff[] }) {
               onChange={(e) => setIsActive(e.target.checked)}
               className="size-4 accent-bronze rounded"
             />
-            <span>الموظفة نشطة ومتاحة للحجوزات الجديدة</span>
+            <span>الموظف نشط ومتاح للحجوزات الجديدة</span>
           </label>
 
           {formError && (
@@ -510,7 +510,7 @@ export function StaffDirectory({ initialStaff }: { initialStaff: Staff[] }) {
             </Button>
             <Button type="submit" disabled={saving}>
               {saving && <Loader2 className="size-4 animate-spin" />}
-              <span>{editingStaff ? "حفظ التعديلات" : "إضافة الموظفة"}</span>
+              <span>{editingStaff ? "حفظ التعديلات" : "إضافة الموظف"}</span>
             </Button>
           </div>
         </form>

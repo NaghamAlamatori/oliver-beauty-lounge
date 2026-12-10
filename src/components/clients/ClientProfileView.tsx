@@ -37,7 +37,7 @@ const STATUS_META: Record<
   scheduled: { label: "مجدول", variant: "default" },
   completed: { label: "مكتمل", variant: "success" },
   cancelled: { label: "ملغي", variant: "destructive" },
-  no_show: { label: "لم تحضر", variant: "gold" },
+  no_show: { label: "عدم حضور", variant: "gold" },
 };
 
 interface ClientProfileViewProps {
@@ -98,7 +98,7 @@ export function ClientProfileView({
       });
       const data = await res.json();
       if (!res.ok) {
-        setErrorMessage(data.error ?? "تعذر تحديث بيانات العميلة.");
+        setErrorMessage(data.error ?? "تعذر تحديث بيانات العميل.");
         return;
       }
       setClient(data.client);
@@ -140,13 +140,13 @@ export function ClientProfileView({
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-taupe hover:text-bronze"
           >
             <ArrowRight className="size-3.5" />
-            <span>العودة إلى دليل العميلات</span>
+            <span>العودة إلى دليل العملاء</span>
           </Link>
           <div className="flex flex-wrap items-center gap-2.5">
             <h1 className="text-xl font-bold text-espresso sm:text-2xl">
               {client.full_name}
             </h1>
-            {client.is_archived && <Badge variant="neutral">مؤرشفة</Badge>}
+            {client.is_archived && <Badge variant="neutral">مؤرشف</Badge>}
           </div>
         </div>
 
@@ -289,7 +289,7 @@ export function ClientProfileView({
           <CardContent>
             {historyAppointments.length === 0 ? (
               <p className="rounded-xl bg-ivory-soft p-6 text-center text-xs text-taupe">
-                لا توجد مواعيد مسجلة لهذه العميلة حتى الآن.
+                لا توجد مواعيد مسجلة لهذا العميل حتى الآن.
               </p>
             ) : (
               <div className="space-y-3">
@@ -318,7 +318,7 @@ export function ClientProfileView({
                             .join(" + ")}
                         </p>
                         <p className="text-xs text-taupe">
-                          الأخصائية: {appt.staff?.full_name}
+                          الموظف: {appt.staff?.full_name}
                         </p>
                       </div>
 
@@ -352,7 +352,7 @@ export function ClientProfileView({
       <Dialog
         open={editOpen}
         onOpenChange={setEditOpen}
-        title="تعديل بيانات العميلة"
+        title="تعديل بيانات العميل"
       >
         <form onSubmit={handleSaveEdit} className="space-y-4">
           <div className="space-y-1.5">

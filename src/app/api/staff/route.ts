@@ -10,7 +10,7 @@ export async function GET() {
     return NextResponse.json({ staff });
   } catch (error) {
     const message =
-      error instanceof Error ? error.message : "تعذر تحميل قائمة الموظفات.";
+      error instanceof Error ? error.message : "تعذر تحميل قائمة الموظفين.";
     return NextResponse.json({ error: message }, { status: 500 });
   }
 }
@@ -23,12 +23,12 @@ export async function POST(request: Request) {
   } catch (error) {
     if (error instanceof ZodError) {
       return NextResponse.json(
-        { error: error.issues[0]?.message ?? "بيانات الموظفة غير صالحة." },
+        { error: error.issues[0]?.message ?? "بيانات الموظف غير صالحة." },
         { status: 400 }
       );
     }
     const message =
-      error instanceof Error ? error.message : "تعذر إضافة الموظفة.";
+      error instanceof Error ? error.message : "تعذر إضافة الموظف.";
     return NextResponse.json({ error: message }, { status: 400 });
   }
 }

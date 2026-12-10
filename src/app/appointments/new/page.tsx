@@ -28,7 +28,7 @@ export default async function NewAppointmentPage({
     <div>
       <PageHeader
         title="حجز موعد أو يوم عطلة"
-        subtitle="أضيفي موعداً جديداً أو سجّلي إجازة للموظفة مع التحقق الفوري من التوفر"
+        subtitle="إضافة موعد جديد أو تسجيل إجازة للموظف مع التحقق الفوري من التوفر"
       />
       <AppointmentForm
         staff={staff}

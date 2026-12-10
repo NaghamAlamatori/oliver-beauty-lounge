@@ -172,7 +172,7 @@ export function ServicesDirectory({
               <Input
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="ابحثي عن خدمة..."
+                placeholder="بحث عن خدمة..."
                 className="ps-10 pe-9"
               />
               {searchQuery && (

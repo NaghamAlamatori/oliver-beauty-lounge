@@ -98,7 +98,7 @@ const STATUS_BADGE_MAP: Record<
     className: "bg-red-100 text-red-900 line-through",
   },
   no_show: {
-    label: "لم تحضر",
+    label: "عدم حضور",
     className: "bg-amber-100 text-amber-900",
   },
 };
@@ -244,7 +244,7 @@ export function SalonCalendarDashboard({
       const isCancelled = appt.status === "cancelled";
       return {
         id: `appt:${appt.id}`,
-        title: appt.client?.full_name ?? "عميلة",
+        title: appt.client?.full_name ?? "عميل",
         start: `${appt.appointment_date}T${appt.start_time}:00`,
         end: `${appt.appointment_date}T${appt.end_time}:00`,
         backgroundColor: isCancelled ? "#F5EFEA" : "#FFFDF9",
@@ -259,7 +259,7 @@ export function SalonCalendarDashboard({
 
     const offDayEvents: EventInput[] = filteredOffDays.map((off) => ({
       id: `offday:${off.id}`,
-      title: `إجازة • ${off.staff?.full_name ?? "موظفة"}`,
+      title: `إجازة • ${off.staff?.full_name ?? "موظف"}`,
       start: off.start_date,
       end: addDaysToIsoDate(off.end_date, 1),
       allDay: true,
@@ -336,7 +336,7 @@ export function SalonCalendarDashboard({
       return (
         <div className="flex h-full w-full flex-col gap-0.5 rounded-lg bg-[#E8DDCE] px-2 py-1.5 text-start leading-snug text-espresso">
           <span className="text-[11px] font-bold text-espresso">
-            إجازة • {props.offDay.staff?.full_name ?? "موظفة"}
+            إجازة • {props.offDay.staff?.full_name ?? "موظف"}
           </span>
           <span className="text-[10px] font-medium text-taupe">
             يوم عطلة ({props.offDay.start_date}
@@ -423,7 +423,7 @@ export function SalonCalendarDashboard({
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <h1 className="text-xl font-bold text-espresso sm:text-2xl">
-            {settings.lounge_name} • لوحة المواعيد
+            لوحة المواعيد
           </h1>
           <p className="mt-0.5 text-xs text-taupe sm:text-sm">
             {todayFormattedHeader}
@@ -439,7 +439,7 @@ export function SalonCalendarDashboard({
             <Input
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="ابحثي عن عميلة أو رقم هاتف أو موظفة..."
+              placeholder="بحث بالاسم أو رقم الهاتف أو الموظف..."
               className="bg-white ps-10 pe-9"
               aria-label="بحث في المواعيد"
             />
@@ -495,7 +495,7 @@ export function SalonCalendarDashboard({
         <Card>
           <CardHeader className="p-4 pb-1.5">
             <CardTitle className="text-xs font-medium text-taupe">
-              عميلات جدد
+              عملاء جدد
             </CardTitle>
           </CardHeader>
           <CardContent className="p-4 pt-0">
@@ -534,7 +534,7 @@ export function SalonCalendarDashboard({
         <Card>
           <CardHeader className="p-4 pb-1.5">
             <CardTitle className="text-xs font-medium text-taupe">
-              الموظفات بإجازة
+              الموظفون بإجازة
             </CardTitle>
           </CardHeader>
           <CardContent className="p-4 pt-0">
@@ -639,7 +639,7 @@ export function SalonCalendarDashboard({
                   : "bg-ivory-soft text-espresso hover:bg-ivory-active"
               )}
             >
-              جميع الموظفات
+              جميع الموظفين
             </button>
 
             {staff
@@ -851,7 +851,7 @@ export function SalonCalendarDashboard({
             <span className="inline-flex items-center gap-1.5">
               <CalendarDays className="size-3.5 text-gold" />
               <span>
-                انقري على أي خانة زمنية فارغة لإضافة موعد جديد أو يوم عطلة بنفس
+                يمكن النقر على أي خانة زمنية فارغة لإضافة موعد جديد أو يوم عطلة بنفس
                 التاريخ والوقت تلقائياً.
               </span>
             </span>

@@ -37,7 +37,7 @@ const STATUS_LABELS: Record<
   scheduled: { label: "مجدول", variant: "default" },
   completed: { label: "مكتمل", variant: "success" },
   cancelled: { label: "ملغي", variant: "destructive" },
-  no_show: { label: "لم تحضر", variant: "gold" },
+  no_show: { label: "عدم حضور", variant: "gold" },
 };
 
 const HAIR_LENGTH_LABELS: Record<HairLength, string> = {
@@ -197,7 +197,7 @@ export function AppointmentDetailsView({
             ) : (
               <UserX className="size-3.5 text-amber-700" />
             )}
-            <span>لم تحضر</span>
+            <span>عدم حضور</span>
           </Button>
 
           <Button
@@ -336,7 +336,7 @@ export function AppointmentDetailsView({
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
                 <CalendarDays className="size-4 text-gold" />
-                <span>الموعد والأخصائية</span>
+                <span>الموعد والموظف</span>
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3 text-sm">
@@ -354,7 +354,7 @@ export function AppointmentDetailsView({
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-taupe">الموظفة</span>
+                <span className="text-taupe">الموظف</span>
                 <Link
                   href={`/staff/${appointment.staff_id}`}
                   className="inline-flex items-center gap-2 font-bold text-bronze hover:underline"
@@ -376,7 +376,7 @@ export function AppointmentDetailsView({
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
                 <User className="size-4 text-gold" />
-                <span>بيانات العميلة</span>
+                <span>بيانات العميل</span>
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3 text-sm">
@@ -415,7 +415,7 @@ export function AppointmentDetailsView({
         open={deleteDialogOpen}
         onOpenChange={setDeleteDialogOpen}
         title="تأكيد حذف الموعد"
-        description="سيتم حذف هذا الموعد نهائياً من جدول التقويم. هل ترغبين بالمتابعة؟"
+        description="سيتم حذف هذا الموعد نهائياً من جدول التقويم. هل تريد المتابعة؟"
       >
         <div className="flex items-center justify-end gap-2.5 pt-2">
           <Button

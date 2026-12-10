@@ -44,7 +44,7 @@ export function seedInitialSalonDataIfEmpty(db: DatabaseSync): void {
         email: "sara@oliverlounge.sa",
         calendar_color: "#76502D",
         date_of_joining: "2024-02-01",
-        notes: "أخصائية قص وتسريحات",
+        notes: "تخصص قص وتسريحات",
       },
       {
         id: "11111111-1111-4111-8111-111111111102",
@@ -53,7 +53,7 @@ export function seedInitialSalonDataIfEmpty(db: DatabaseSync): void {
         email: "noor@oliverlounge.sa",
         calendar_color: "#A77A43",
         date_of_joining: "2024-05-15",
-        notes: "خبيرة صبغات وهايلايت",
+        notes: "تخصص صبغات وهايلايت",
       },
       {
         id: "11111111-1111-4111-8111-111111111103",
@@ -62,7 +62,7 @@ export function seedInitialSalonDataIfEmpty(db: DatabaseSync): void {
         email: "jana@oliverlounge.sa",
         calendar_color: "#8C7A5B",
         date_of_joining: "2025-01-10",
-        notes: "أخصائية علاجات الشعر والكيراتين",
+        notes: "تخصص علاجات الشعر والكيراتين",
       },
       {
         id: "11111111-1111-4111-8111-111111111104",
@@ -71,7 +71,7 @@ export function seedInitialSalonDataIfEmpty(db: DatabaseSync): void {
         email: "reem@oliverlounge.sa",
         calendar_color: "#9C6B4E",
         date_of_joining: "2025-04-01",
-        notes: "خبيرة العناية بالأظافر والسبا",
+        notes: "تخصص العناية بالأظافر والسبا",
       },
     ];
 
@@ -160,7 +160,7 @@ export function seedInitialSalonDataIfEmpty(db: DatabaseSync): void {
         mobile_number: "0551234567",
         email: "layan@example.com",
         date_of_birth: "1998-04-12",
-        notes: "تفضل القهوة المختصة بدون سكر",
+        notes: "تفضيل القهوة المختصة بدون سكر",
       },
       {
         id: "33333333-3333-4333-8333-333333333302",

@@ -117,7 +117,7 @@ export function ReportsDashboard({
     <div className="space-y-6">
       <PageHeader
         title="التقارير والإحصائيات"
-        subtitle="تحليل الإيرادات (من المواعيد المكتملة فقط) وأداء الموظفات والخدمات"
+        subtitle="تحليل الإيرادات (من المواعيد المكتملة فقط) وأداء الموظفين والخدمات"
         actions={
           <>
             <a
@@ -204,17 +204,17 @@ export function ReportsDashboard({
               />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="report-staff">تصفية حسب الموظفة</Label>
+              <Label htmlFor="report-staff">تصفية حسب الموظف</Label>
               <Select
                 id="report-staff"
                 value={staffId}
                 onChange={(e) => handleStaffChange(e.target.value)}
               >
-                <option value="">جميع الموظفات</option>
+                <option value="">جميع الموظفين</option>
                 {staff.map((m) => (
                   <option key={m.id} value={m.id}>
                     {m.full_name}
-                    {!m.is_active ? " (غير نشطة)" : ""}
+                    {!m.is_active ? " (غير نشط)" : ""}
                   </option>
                 ))}
               </Select>
@@ -293,7 +293,7 @@ export function ReportsDashboard({
         <Card>
           <CardHeader className="p-4 pb-1">
             <CardTitle className="text-[11px] font-medium text-taupe">
-              عميلات جدد
+              عملاء جدد
             </CardTitle>
           </CardHeader>
           <CardContent className="p-4 pt-0">
@@ -349,7 +349,7 @@ export function ReportsDashboard({
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base">
               <Users className="size-4 text-gold" />
-              <span>إحصائيات الموظفات</span>
+              <span>إحصائيات الموظفين</span>
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -377,7 +377,7 @@ export function ReportsDashboard({
                       <p className="text-xs text-taupe">
                         الإجمالي: {item.total_appointments} • مكتملة:{" "}
                         {item.completed_appointments} • ملغاة:{" "}
-                        {item.cancelled_appointments} • لم تحضر:{" "}
+                        {item.cancelled_appointments} • عدم حضور:{" "}
                         {item.no_show_appointments}
                       </p>
                     </div>

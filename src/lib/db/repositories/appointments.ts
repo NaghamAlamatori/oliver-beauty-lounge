@@ -17,8 +17,8 @@ const appointmentServiceInputSchema = z.object({
 });
 
 const appointmentSchema = z.object({
-  client_id: z.string().uuid("يرجى اختيار العميلة."),
-  staff_id: z.string().uuid("يرجى اختيار الموظفة."),
+  client_id: z.string().uuid("يرجى اختيار العميل."),
+  staff_id: z.string().uuid("يرجى اختيار الموظف."),
   appointment_date: z
     .string()
     .regex(/^\d{4}-\d{2}-\d{2}$/, "تاريخ الموعد غير صالح."),
@@ -105,7 +105,7 @@ export function checkAppointmentAvailability(params: {
     return {
       available: false,
       reason: "off_day",
-      message: `الموظفة في يوم عطلة بتاريخ ${params.date} (من ${offDay.start_date} إلى ${offDay.end_date}).`,
+      message: `الموظف في يوم عطلة بتاريخ ${params.date} (من ${offDay.start_date} إلى ${offDay.end_date}).`,
       conflictingOffDay: offDay,
     };
   }
@@ -142,7 +142,7 @@ export function checkAppointmentAvailability(params: {
     return {
       available: false,
       reason: "time_overlap",
-      message: `يوجد تعارض مع موعد آخر للعميلة "${overlap.client_name}" من ${overlap.start_time} إلى ${overlap.end_time}.`,
+      message: `يوجد تعارض مع موعد آخر للعميل "${overlap.client_name}" من ${overlap.start_time} إلى ${overlap.end_time}.`,
       conflictingAppointment: overlap,
     };
   }
@@ -396,10 +396,10 @@ export function createAppointment(
         .get(parsed.staff_id)
     );
     if (!staffRow) {
-      throw new Error("الموظفة المختارة غير موجودة.");
+      throw new Error("الموظف المختار غير موجود.");
     }
     if (!staffRow.is_active) {
-      throw new Error("لا يمكن حجز موعد جديد لموظفة غير نشطة.");
+      throw new Error("لا يمكن حجز موعد جديد لموظف غير نشط.");
     }
 
     db.prepare(

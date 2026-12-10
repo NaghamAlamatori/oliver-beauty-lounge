@@ -11,7 +11,7 @@ export async function GET(request: Request) {
     return NextResponse.json({ clients });
   } catch (error) {
     const message =
-      error instanceof Error ? error.message : "تعذر البحث عن العميلات.";
+      error instanceof Error ? error.message : "تعذر البحث عن العملاء.";
     return NextResponse.json({ error: message }, { status: 500 });
   }
 }

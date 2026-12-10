@@ -13,7 +13,7 @@ export async function GET(request: Request) {
     return NextResponse.json({ clients });
   } catch (error) {
     const message =
-      error instanceof Error ? error.message : "تعذر تحميل العميلات.";
+      error instanceof Error ? error.message : "تعذر تحميل العملاء.";
     return NextResponse.json({ error: message }, { status: 500 });
   }
 }
@@ -26,12 +26,12 @@ export async function POST(request: Request) {
   } catch (error) {
     if (error instanceof ZodError) {
       return NextResponse.json(
-        { error: error.issues[0]?.message ?? "بيانات العميلة غير صالحة." },
+        { error: error.issues[0]?.message ?? "بيانات العميل غير صالحة." },
         { status: 400 }
       );
     }
     const message =
-      error instanceof Error ? error.message : "تعذر حفظ بيانات العميلة.";
+      error instanceof Error ? error.message : "تعذر حفظ بيانات العميل.";
     return NextResponse.json({ error: message }, { status: 400 });
   }
 }

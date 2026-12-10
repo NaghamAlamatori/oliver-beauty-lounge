@@ -6,7 +6,7 @@ import type { StaffOffDay } from "@/types/database";
 
 const offDaySchema = z
   .object({
-    staff_id: z.string().uuid("يرجى اختيار الموظفة."),
+    staff_id: z.string().uuid("يرجى اختيار الموظف."),
     start_date: z
       .string()
       .regex(/^\d{4}-\d{2}-\d{2}$/, "صيغة تاريخ البداية غير صالحة."),
@@ -34,7 +34,7 @@ export class OffDayConflictError extends Error {
   conflicts: ConflictingAppointmentPreview[];
   constructor(conflicts: ConflictingAppointmentPreview[]) {
     super(
-      `لا يمكن حفظ الإجازة لوجود ${conflicts.length} موعد/مواعيد مجدولة للموظفة خلال هذه الفترة. يرجى تعديل أو إلغاء المواعيد أولاً.`
+      `لا يمكن حفظ الإجازة لوجود ${conflicts.length} موعد/مواعيد مجدولة للموظف خلال هذه الفترة. يرجى تعديل أو إلغاء المواعيد أولاً.`
     );
     this.name = "OffDayConflictError";
     this.conflicts = conflicts;

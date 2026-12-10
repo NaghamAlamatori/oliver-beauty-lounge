@@ -6,7 +6,7 @@ import { normalizePhoneDigits } from "@/lib/utils";
 import type { Client } from "@/types/database";
 
 const clientSchema = z.object({
-  full_name: z.string().trim().min(2, "اسم العميلة مطلوب (حرفان على الأقل)."),
+  full_name: z.string().trim().min(2, "اسم العميل مطلوب (حرفان على الأقل)."),
   mobile_number: z
     .string()
     .trim()
@@ -189,7 +189,7 @@ export function createClient(input: ClientInput): Client {
   const duplicate = findClientByNormalizedMobile(parsed.mobile_number);
   if (duplicate) {
     throw new Error(
-      `يوجد ملف عميلة مسجل مسبقاً بنفس رقم الهاتف (${duplicate.full_name}).`
+      `يوجد ملف عميل مسجل مسبقاً بنفس رقم الهاتف (${duplicate.full_name}).`
     );
   }
 
@@ -222,7 +222,7 @@ export function createClient(input: ClientInput): Client {
 export function updateClient(id: string, input: Partial<ClientInput>): Client {
   const existing = getClientById(id);
   if (!existing) {
-    throw new Error("ملف العميلة غير موجود.");
+    throw new Error("ملف العميل غير موجود.");
   }
 
   const parsed = clientSchema.parse({
@@ -244,7 +244,7 @@ export function updateClient(id: string, input: Partial<ClientInput>): Client {
   const duplicate = findClientByNormalizedMobile(parsed.mobile_number);
   if (duplicate && duplicate.id !== id) {
     throw new Error(
-      `رقم الهاتف مستخدم بالفعل لعميلة أخرى (${duplicate.full_name}).`
+      `رقم الهاتف مستخدم بالفعل لعميل آخر (${duplicate.full_name}).`
     );
   }
 

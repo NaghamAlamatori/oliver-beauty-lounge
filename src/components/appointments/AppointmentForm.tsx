@@ -318,7 +318,7 @@ export function AppointmentForm({
       });
       const data = await res.json();
       if (!res.ok) {
-        setNewClientError(data.error ?? "تعذر إنشاء ملف العميلة.");
+        setNewClientError(data.error ?? "تعذر إنشاء ملف العميل.");
         return;
       }
 
@@ -342,11 +342,11 @@ export function AppointmentForm({
     setErrorMessage(null);
 
     if (!selectedClient) {
-      setErrorMessage("يرجى اختيار العميلة أو إضافة عميلة جديدة أولاً.");
+      setErrorMessage("يرجى اختيار العميل أو إضافة عميل جديد أولاً.");
       return;
     }
     if (!staffId) {
-      setErrorMessage("يرجى اختيار الموظفة.");
+      setErrorMessage("يرجى اختيار الموظف.");
       return;
     }
     if (selectedServices.length === 0) {
@@ -359,7 +359,7 @@ export function AppointmentForm({
     }
     if (!effectiveAvailability.available) {
       setErrorMessage(
-        effectiveAvailability.message ?? "يوجد تعارض في وقت الموعد للموظفة المختارة."
+        effectiveAvailability.message ?? "يوجد تعارض في وقت الموعد للموظف المختار."
       );
       return;
     }
@@ -466,7 +466,7 @@ export function AppointmentForm({
               <section className="space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h2 className="text-sm font-bold text-espresso">
-                    بيانات العميلة
+                    بيانات العميل
                   </h2>
                   <div className="flex items-center gap-2">
                     {selectedClient && (
@@ -475,7 +475,7 @@ export function AppointmentForm({
                         className="inline-flex items-center gap-1 text-xs font-semibold text-gold hover:underline"
                       >
                         <ExternalLink className="size-3.5" />
-                        <span>تعديل ملف العميلة</span>
+                        <span>تعديل ملف العميل</span>
                       </Link>
                     )}
                     <Button
@@ -490,7 +490,7 @@ export function AppointmentForm({
                       }}
                     >
                       <UserPlus className="size-3.5 text-gold" />
-                      <span>عميلة جديدة</span>
+                      <span>عميل جديد</span>
                     </Button>
                   </div>
                 </div>
@@ -498,7 +498,7 @@ export function AppointmentForm({
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                   <div className="relative space-y-1.5">
                     <Label htmlFor="client-autocomplete">
-                      اسم العميلة (بحث بالاسم أو رقم الهاتف) *
+                      اسم العميل (بحث بالاسم أو رقم الهاتف) *
                     </Label>
                     <div className="relative">
                       <Search className="pointer-events-none absolute top-1/2 start-3.5 size-4 -translate-y-1/2 text-taupe" />
@@ -511,7 +511,7 @@ export function AppointmentForm({
                           setSelectedClient(null);
                           setDropdownOpen(true);
                         }}
-                        placeholder="ابحثي بالاسم أو رقم الهاتف..."
+                        placeholder="بحث بالاسم أو رقم الهاتف..."
                         className="ps-10 pe-9"
                         autoComplete="off"
                       />
@@ -524,7 +524,7 @@ export function AppointmentForm({
                             setDropdownOpen(true);
                           }}
                           className="absolute top-1/2 end-2.5 flex size-7 -translate-y-1/2 items-center justify-center rounded-lg text-taupe hover:bg-ivory-soft cursor-pointer"
-                          aria-label="مسح اختيار العميلة"
+                          aria-label="مسح اختيار العميل"
                         >
                           <X className="size-3.5" />
                         </button>
@@ -541,7 +541,7 @@ export function AppointmentForm({
                         ) : clientResults.length === 0 ? (
                           <div className="space-y-2 p-3 text-center">
                             <p className="text-xs text-taupe">
-                              لا توجد عميلة مطابقة لـ &ldquo;{clientQuery}&rdquo;
+                              لا توجد نتائج مطابقة لـ &ldquo;{clientQuery}&rdquo;
                             </p>
                             <Button
                               type="button"
@@ -553,7 +553,7 @@ export function AppointmentForm({
                               }}
                             >
                               <UserPlus className="size-3.5" />
-                              <span>إضافة عميلة جديدة</span>
+                              <span>إضافة عميل جديد</span>
                             </Button>
                           </div>
                         ) : (
@@ -620,7 +620,7 @@ export function AppointmentForm({
                 {selectedClient?.notes && (
                   <div className="rounded-xl border border-border bg-ivory/60 px-4 py-2.5 text-xs text-espresso">
                     <span className="font-bold text-taupe">
-                      ملاحظات ملف العميلة:{" "}
+                      ملاحظات ملف العميل:{" "}
                     </span>
                     {selectedClient.notes}
                   </div>
@@ -652,18 +652,18 @@ export function AppointmentForm({
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="appt-staff">الموظفة *</Label>
+                  <Label htmlFor="appt-staff">الموظف *</Label>
                   <Select
                     id="appt-staff"
                     required
                     value={staffId}
                     onChange={(e) => setStaffId(e.target.value)}
                   >
-                    <option value="">اختاري الموظفة</option>
+                    <option value="">اختيار الموظف</option>
                     {activeOrSelectedStaff.map((member) => (
                       <option key={member.id} value={member.id}>
                         {member.full_name}
-                        {!member.is_active ? " (غير نشطة)" : ""}
+                        {!member.is_active ? " (غير نشط)" : ""}
                       </option>
                     ))}
                   </Select>
@@ -685,13 +685,13 @@ export function AppointmentForm({
                   {checkingAvailability ? (
                     <>
                       <Loader2 className="size-4 animate-spin" />
-                      <span>جاري التحقق من توفر الموظفة...</span>
+                      <span>جاري التحقق من توفر الموظف...</span>
                     </>
                   ) : effectiveAvailability.available ? (
                     <>
                       <CheckCircle2 className="size-4 shrink-0 text-emerald-700" />
                       <span>
-                        الموظفة متاحة في هذا الوقت (المدة المقدرة:{" "}
+                        الموظف متاح في هذا الوقت (المدة المقدرة:{" "}
                         {totalDurationMinutes} دقيقة
                         {effectiveAvailability.endTime
                           ? ` • ينتهي الساعة ${effectiveAvailability.endTime}`
@@ -724,7 +724,7 @@ export function AppointmentForm({
                       onChange={(e) => handleAddService(e.target.value)}
                       aria-label="إضافة خدمة"
                     >
-                      <option value="">+ اختاري خدمة لإضافتها للموعد...</option>
+                      <option value="">+ اختيار خدمة لإضافتها للموعد...</option>
                       {activeServices.map((svc) => (
                         <option key={svc.id} value={svc.id}>
                           {svc.name} —{" "}
@@ -862,7 +862,7 @@ export function AppointmentForm({
                     id="appt-notes"
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
-                    placeholder="أضيفي أي ملاحظات تخص الموعد..."
+                    placeholder="إضافة أي ملاحظات تخص الموعد..."
                   />
                 </div>
               </section>
@@ -907,8 +907,8 @@ export function AppointmentForm({
       <Dialog
         open={newClientDialogOpen}
         onOpenChange={setNewClientDialogOpen}
-        title="إضافة عميلة جديدة"
-        description="بعد الحفظ سيتم اختيار العميلة وتعبئة بياناتها تلقائياً في نموذج الموعد."
+        title="إضافة عميل جديد"
+        description="بعد الحفظ سيتم اختيار العميل وتعبئة بياناته تلقائياً في نموذج الموعد."
       >
         <form onSubmit={handleCreateNewClient} className="space-y-4">
           <div className="space-y-1.5">
@@ -961,12 +961,12 @@ export function AppointmentForm({
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="new-client-notes">ملاحظات العميلة</Label>
+            <Label htmlFor="new-client-notes">ملاحظات العميل</Label>
             <Textarea
               id="new-client-notes"
               value={newClientNotes}
               onChange={(e) => setNewClientNotes(e.target.value)}
-              placeholder="تفضيلات أو حساسيات..."
+              placeholder="تفضيلات أو ملاحظات..."
             />
           </div>
 
@@ -993,7 +993,7 @@ export function AppointmentForm({
               ) : (
                 <Plus className="size-4" />
               )}
-              <span>حفظ العميلة</span>
+              <span>حفظ العميل</span>
             </Button>
           </div>
         </form>
