@@ -1,18 +1,11 @@
-import { PageHeader } from "@/components/layout/PageHeader";
-import { Card, CardContent } from "@/components/ui/card";
+import { ServicesDirectory } from "@/components/services/ServicesDirectory";
+import { listServices } from "@/lib/db/repositories/services";
+import { getSalonSettings } from "@/lib/db/repositories/settings";
 
-export default function ServicesStubPage() {
-  return (
-    <div>
-      <PageHeader
-        title="إدارة الخدمات"
-        subtitle="سيتم تفعيل إدارة الخدمات والأسعار في المرحلة 7"
-      />
-      <Card>
-        <CardContent className="p-6 text-sm text-taupe">
-          هذه الصفحة مجهزة ضمن مسارات التطبيق وستُربط بقاعدة البيانات في المرحلة 7.
-        </CardContent>
-      </Card>
-    </div>
-  );
+export const dynamic = "force-dynamic";
+
+export default function ServicesPage() {
+  const services = listServices();
+  const settings = getSalonSettings();
+  return <ServicesDirectory initialServices={services} settings={settings} />;
 }
