@@ -5,9 +5,9 @@
 ---
 
 ## Current Status
-- **Active Phase:** Phases 8 & 9 — Reports & Settings (In Progress)
-- **Completed Phases:** Phase 0, Phase 1, Phase 2, Phase 3, Phase 4, Phase 5, Phase 6, Phase 7
-- **Next Phase:** Phase 10 — Responsive & RTL Audit
+- **Active Phase:** Phase 10 — Responsive & RTL Audit (In Progress)
+- **Completed Phases:** Phase 0, Phase 1, Phase 2, Phase 3, Phase 4, Phase 5, Phase 6, Phase 7, Phase 8, Phase 9
+- **Next Phase:** Phase 11 — Testing & Deployment
 
 ---
 
@@ -20,15 +20,16 @@
 - [x] **Phase 4 — Off Days**
 - [x] **Phase 5 — Clients**
 - [x] **Phase 6 — Staff**
-  - [x] Built `/staff`, `/staff/[id]`, `/api/staff`, `/api/staff/[id]`
-  - [x] Implemented configurable staff calendar colors (presets + custom picker) synced live to calendar and sidebar
-  - [x] Implemented staff profiles with stats, upcoming/history appointments, off-day history, and safe deactivation preserving historical records
 - [x] **Phase 7 — Services**
-  - [x] Built `/services`, `/api/services`, `/api/services/[id]`
-  - [x] Implemented search, add, edit, archive, and reactivate services
-  - [x] Preserved historical appointment service snapshots across service edits and archiving
-- [ ] **Phase 8 — Reports**
-- [ ] **Phase 9 — Settings**
+- [x] **Phase 8 — Reports**
+  - [x] Built `/reports`, `/api/reports`, `/api/reports/export`
+  - [x] Implemented Today / Week / Month / Custom date range + staff filters
+  - [x] Computed revenue strictly from `completed` appointments using `final_price` (excluding cancelled)
+  - [x] Implemented UTF-8 BOM CSV and Arabic RTL Excel (`.xls` SpreadsheetML) exports
+- [x] **Phase 9 — Settings**
+  - [x] Built `/settings`, `/api/settings`, `/api/settings/backup`
+  - [x] Implemented configurable lounge name, currency, timezone, working hours, default duration, default calendar view, slot intervals, and quick staff color editor
+  - [x] Added atomic SQLite snapshot backup (`VACUUM INTO`) and JSON full export downloads + documented security boundary notice
 - [ ] **Phase 10 — Responsive & RTL Audit**
 - [ ] **Phase 11 — Testing & Deployment**
 
@@ -36,6 +37,6 @@
 
 ## Phase Logs
 
-### Phases 6 & 7 — Staff & Services
-- **Completed Tasks:** Built `StaffDirectory`, `StaffProfileView`, `ServicesDirectory`, and APIs `/api/staff`, `/api/staff/[id]`, `/api/services`, `/api/services/[id]`. Verified `typecheck`, `lint`, and `next build` (`exit 0`).
-- **Next Phase:** Phases 8 & 9 — Reports & Settings.
+### Phases 8 & 9 — Reports & Settings
+- **Completed Tasks:** Built `ReportsDashboard`, `SettingsView`, `/api/reports`, `/api/reports/export`, `/api/settings`, `/api/settings/backup`. Verified `typecheck`, `lint`, and `next build` (`exit 0`).
+- **Next Phase:** Phase 10 — Responsive & RTL Audit.

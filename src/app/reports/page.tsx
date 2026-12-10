@@ -1,18 +1,32 @@
-import { PageHeader } from "@/components/layout/PageHeader";
-import { Card, CardContent } from "@/components/ui/card";
+import { ReportsDashboard } from "@/components/reports/ReportsDashboard";
+import { getReportsSummary } from "@/lib/db/repositories/reports";
+import { getSalonSettings } from "@/lib/db/repositories/settings";
+import { listStaff } from "@/lib/db/repositories/staff";
 
-export default function ReportsStubPage() {
+export const dynamic = "force-dynamic";
+
+export default function ReportsPage() {
+  const settings = getSalonSettings();
+  const today = new Intl.DateTimeFormat("en-CA", {
+    timeZone: settings.timezone,
+  }).format(new Date());
+
+  const [y, m] = today.split("-").map(Number);
+  const monthStart = `${y}-${String(m).padStart(2, "0")}-01`;
+  const lastDay = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  const monthEnd = `${y}-${String(m).padStart(2, "0")}-${String(lastDay).padStart(2, "0")}`;
+
+  const summary = getReportsSummary({ fromDate: monthStart, toDate: monthEnd });
+  const staff = listStaff();
+
   return (
-    <div>
-      <PageHeader
-        title="التقارير والإحصائيات"
-        subtitle="سيتم تفعيل التقارير والتصدير في المرحلة 8"
-      />
-      <Card>
-        <CardContent className="p-6 text-sm text-taupe">
-          هذه الصفحة مجهزة ضمن مسارات التطبيق وستُربط بقاعدة البيانات في المرحلة 8.
-        </CardContent>
-      </Card>
-    </div>
+    <ReportsDashboard
+      initialSummary={summary}
+      staff={staff}
+      settings={settings}
+      today={today}
+      initialFrom={monthStart}
+      initialTo={monthEnd}
+    />
   );
 }
