@@ -5,9 +5,8 @@
 ---
 
 ## Current Status
-- **Active Phase:** Phase 10 — Responsive & RTL Audit (In Progress)
-- **Completed Phases:** Phase 0, Phase 1, Phase 2, Phase 3, Phase 4, Phase 5, Phase 6, Phase 7, Phase 8, Phase 9
-- **Next Phase:** Phase 11 — Testing & Deployment
+- **Active Phase:** All Phases Complete (Phase 0 – Phase 11)
+- **Production Readiness:** Verified (`typecheck`, `lint`, `build`, `test:db`, `test:e2e`, and multi-viewport RTL browser audit)
 
 ---
 
@@ -22,21 +21,32 @@
 - [x] **Phase 6 — Staff**
 - [x] **Phase 7 — Services**
 - [x] **Phase 8 — Reports**
-  - [x] Built `/reports`, `/api/reports`, `/api/reports/export`
-  - [x] Implemented Today / Week / Month / Custom date range + staff filters
-  - [x] Computed revenue strictly from `completed` appointments using `final_price` (excluding cancelled)
-  - [x] Implemented UTF-8 BOM CSV and Arabic RTL Excel (`.xls` SpreadsheetML) exports
 - [x] **Phase 9 — Settings**
-  - [x] Built `/settings`, `/api/settings`, `/api/settings/backup`
-  - [x] Implemented configurable lounge name, currency, timezone, working hours, default duration, default calendar view, slot intervals, and quick staff color editor
-  - [x] Added atomic SQLite snapshot backup (`VACUUM INTO`) and JSON full export downloads + documented security boundary notice
-- [ ] **Phase 10 — Responsive & RTL Audit**
-- [ ] **Phase 11 — Testing & Deployment**
+- [x] **Phase 10 — Responsive & RTL Audit**
+  - [x] Verified zero non-logical directional Tailwind classes (`ml-`, `mr-`, `pl-`, `pr-`, `left-`, `right-`, `text-left`, `text-right`) across `src/`
+  - [x] Audited live server in headless browser across `1440×900`, `1280×800`, `1024×768`, `768×1024`, `390×844`, `375×812`, and `360×800` with zero horizontal overflow
+  - [x] Fixed FullCalendar v7 event card contrast (`#FFFDF9` cards with colored inline-start accent bar and generous bottom padding)
+  - [x] Upgraded mobile calendar controls (`أسبوع/يوم/شهر/أجندة`, `السابق/التالي`, `اليوم`, staff filter pills, `+ إضافة`) to `44px+` touch targets
+  - [x] Fixed drawer close button header row (`AppShell.tsx`) so it never overlaps the OLIVER logo card
+  - [x] Simplified `Select` (`src/components/ui/select.tsx`) to eliminate duplicate dropdown arrows
+- [x] **Phase 11 — Testing & Deployment**
+  - [x] Added full live-server E2E test suite (`tests/phase11-e2e.test.ts`) covering all routes, client duplicate protection, appointment pricing/conflicts, off-day `409` conflict reporting, CSV/Excel exports, and JSON/SQLite `.db` backups
+  - [x] Verified `npm run typecheck`, `npm run lint`, `npm run build`, `npm run test:db` (2/2), and `npm run test:e2e` (2/2) all exit with code `0`
+  - [x] Documented commercial-use hosting compatibility, SQLite persistent storage requirements, private network isolation (Cloudflare Access / VPN), and backup strategy in `DEPLOYMENT.md`
 
 ---
 
 ## Phase Logs
 
-### Phases 8 & 9 — Reports & Settings
-- **Completed Tasks:** Built `ReportsDashboard`, `SettingsView`, `/api/reports`, `/api/reports/export`, `/api/settings`, `/api/settings/backup`. Verified `typecheck`, `lint`, and `next build` (`exit 0`).
-- **Next Phase:** Phase 10 — Responsive & RTL Audit.
+### Phases 10 & 11 — Audit, Verification & Finalization
+- **Completed Tasks:**
+  - Conducted code-level logical CSS audit and live multi-viewport browser audit.
+  - Resolved all 4 visual/touch-target defects discovered during browser testing.
+  - Built and executed `tests/phase11-e2e.test.ts` against `next start` with an isolated SQLite database.
+  - Verified full clean build (`next build` Turbopack) after final edits.
+- **Database Changes:** None (schema and triggers stable since Phase 1).
+- **Technical Decisions:**
+  - Removed custom `<ChevronDown>` overlay from `Select` so browsers render a single crisp native RTL dropdown indicator without double-arrow artifacts.
+  - Added `maxRetries` cleanup in `tests/phase11-e2e.test.ts` after `SIGTERM` exit to handle Windows file-handle release cleanly.
+- **Next Steps for Production Launch:**
+  - Deploy Node.js 24+ process with persistent `/data` storage behind Cloudflare Access / Tailscale / reverse-proxy auth as documented in `DEPLOYMENT.md`.

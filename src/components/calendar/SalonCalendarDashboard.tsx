@@ -247,7 +247,7 @@ export function SalonCalendarDashboard({
         title: appt.client?.full_name ?? "عميلة",
         start: `${appt.appointment_date}T${appt.start_time}:00`,
         end: `${appt.appointment_date}T${appt.end_time}:00`,
-        backgroundColor: isCancelled ? "#F3ECE6" : `${color}22`,
+        backgroundColor: isCancelled ? "#F5EFEA" : "#FFFDF9",
         borderColor: isCancelled ? "#C8B8A6" : color,
         textColor: "#3A2A1D",
         extendedProps: {
@@ -263,7 +263,7 @@ export function SalonCalendarDashboard({
       start: off.start_date,
       end: addDaysToIsoDate(off.end_date, 1),
       allDay: true,
-      backgroundColor: "#D8CFC3",
+      backgroundColor: "#E8DDCE",
       borderColor: "#8A7661",
       textColor: "#3A2A1D",
       extendedProps: {
@@ -334,7 +334,7 @@ export function SalonCalendarDashboard({
 
     if (props.kind === "offday" && props.offDay) {
       return (
-        <div className="flex flex-col gap-0.5 px-1.5 py-1 text-start leading-tight">
+        <div className="flex h-full w-full flex-col gap-0.5 rounded-lg bg-[#E8DDCE] px-2 py-1.5 text-start leading-snug text-espresso">
           <span className="text-[11px] font-bold text-espresso">
             إجازة • {props.offDay.staff?.full_name ?? "موظفة"}
           </span>
@@ -357,7 +357,13 @@ export function SalonCalendarDashboard({
       const statusBadge = STATUS_BADGE_MAP[appt.status];
 
       return (
-        <div className="flex h-full flex-col justify-between gap-0.5 overflow-hidden text-start leading-tight">
+        <div
+          className="flex h-full w-full flex-col justify-start gap-1 overflow-hidden rounded-lg bg-[#FFFDF9] px-2 py-1.5 text-start leading-snug text-espresso"
+          style={{
+            borderInlineStartWidth: "4px",
+            borderInlineStartColor: staffColor,
+          }}
+        >
           <div className="flex items-center justify-between gap-1">
             <span
               className="truncate text-[10px] font-bold"
@@ -380,7 +386,7 @@ export function SalonCalendarDashboard({
           <p className="truncate text-xs font-bold text-espresso">
             {appt.client?.full_name}
           </p>
-          <p className="truncate text-[10px] text-taupe">
+          <p className="truncate pb-0.5 text-[10px] font-medium text-taupe">
             {firstService}
             {extraCount > 0 ? ` + ${extraCount} خدمات` : ""}
           </p>
@@ -425,7 +431,7 @@ export function SalonCalendarDashboard({
         </div>
 
         <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
-          <div className="relative w-full sm:w-72">
+          <div className="relative w-full sm:w-80 lg:w-96">
             <Search
               className="pointer-events-none absolute top-1/2 start-3.5 size-4 -translate-y-1/2 text-taupe"
               aria-hidden="true"
@@ -566,7 +572,7 @@ export function SalonCalendarDashboard({
                   type="button"
                   onClick={() => setActiveView(view.id)}
                   className={cn(
-                    "min-h-10 rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer",
+                    "min-h-11 rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer",
                     activeView === view.id
                       ? "bg-ivory-active text-bronze shadow-[inset_0_0_0_1px_rgba(167,122,67,0.28)]"
                       : "bg-ivory-soft text-taupe hover:bg-ivory-active/60 hover:text-espresso"
@@ -582,16 +588,16 @@ export function SalonCalendarDashboard({
               <button
                 type="button"
                 onClick={() => handleNav("today")}
-                className="min-h-10 rounded-xl border border-border bg-ivory-soft px-3.5 py-2 text-xs font-semibold text-espresso transition-colors hover:bg-ivory-active cursor-pointer"
+                className="min-h-11 rounded-xl border border-border bg-ivory-soft px-3.5 py-2 text-xs font-semibold text-espresso transition-colors hover:bg-ivory-active cursor-pointer"
               >
                 اليوم
               </button>
 
-              <div className="flex items-center gap-1 rounded-xl border border-border bg-ivory-soft p-1">
+              <div className="flex items-center gap-1 rounded-xl border border-border bg-ivory-soft p-0.5">
                 <button
                   type="button"
                   onClick={() => handleNav("prev")}
-                  className="flex size-8 items-center justify-center rounded-lg text-espresso transition-colors hover:bg-white cursor-pointer"
+                  className="flex size-11 items-center justify-center rounded-lg text-espresso transition-colors hover:bg-white cursor-pointer"
                   aria-label="الفترة السابقة"
                 >
                   <ChevronRight className="size-4" />
@@ -604,7 +610,7 @@ export function SalonCalendarDashboard({
                 <button
                   type="button"
                   onClick={() => handleNav("next")}
-                  className="flex size-8 items-center justify-center rounded-lg text-espresso transition-colors hover:bg-white cursor-pointer"
+                  className="flex size-11 items-center justify-center rounded-lg text-espresso transition-colors hover:bg-white cursor-pointer"
                   aria-label="الفترة التالية"
                 >
                   <ChevronLeft className="size-4" />
@@ -616,7 +622,7 @@ export function SalonCalendarDashboard({
                 value={selectedDate}
                 onChange={(e) => handleJumpToDate(e.target.value)}
                 aria-label="الانتقال إلى تاريخ محدد"
-                className="min-h-10 rounded-xl border border-border bg-ivory-soft px-3 py-1.5 text-xs font-semibold text-espresso focus:border-gold focus:bg-white focus:outline-none"
+                className="min-h-11 rounded-xl border border-border bg-ivory-soft px-3 py-1.5 text-xs font-semibold text-espresso focus:border-gold focus:bg-white focus:outline-none"
               />
             </div>
           </div>
@@ -627,7 +633,7 @@ export function SalonCalendarDashboard({
               type="button"
               onClick={() => setSelectedStaffId("all")}
               className={cn(
-                "min-h-9 rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer",
+                "min-h-11 rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer",
                 selectedStaffId === "all"
                   ? "bg-bronze text-white"
                   : "bg-ivory-soft text-espresso hover:bg-ivory-active"
@@ -648,7 +654,7 @@ export function SalonCalendarDashboard({
                       setSelectedStaffId(isSelected ? "all" : member.id)
                     }
                     className={cn(
-                      "inline-flex min-h-9 items-center gap-2 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer",
+                      "inline-flex min-h-11 items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer",
                       isSelected
                         ? "border-bronze bg-ivory-active text-bronze"
                         : "border-border bg-white text-espresso hover:bg-ivory-soft"
@@ -706,7 +712,7 @@ export function SalonCalendarDashboard({
                       </div>
                       <Link
                         href={`/appointments/new?date=${dateStr}&time=${settings.work_start_time.slice(0, 5)}`}
-                        className="inline-flex min-h-9 items-center gap-1 rounded-xl bg-bronze px-3 py-1.5 text-xs font-semibold text-white"
+                        className="inline-flex min-h-11 items-center gap-1 rounded-xl bg-bronze px-3.5 py-2 text-xs font-semibold text-white"
                       >
                         <Plus className="size-3.5" />
                         <span>إضافة</span>

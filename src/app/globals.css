@@ -134,7 +134,7 @@
 }
 
 .oliver-fc .fc-timegrid-slot {
-  height: 2.75rem;
+  height: 3.15rem;
 }
 
 .oliver-fc .fc-timegrid-slot-lane {
@@ -149,13 +149,15 @@
 .oliver-fc .fc-event {
   border-radius: 10px;
   border-width: 1px;
-  box-shadow: 0 2px 8px -3px rgba(58, 42, 29, 0.12);
+  background-color: #FFFDF9 !important;
+  color: #3A2A1D !important;
+  box-shadow: 0 2px 8px -3px rgba(58, 42, 29, 0.14);
   cursor: pointer;
   overflow: hidden;
 }
 
 .oliver-fc .fc-timegrid-event .fc-event-main {
-  padding: 4px 6px;
+  padding: 2px;
 }
 
 .oliver-fc .fc-daygrid-day-number {

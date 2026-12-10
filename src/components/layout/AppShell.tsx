@@ -180,15 +180,20 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
             onClick={closeDrawer}
           />
           <aside className="relative z-10 flex h-full w-72 max-w-[85vw] flex-col border-e border-border bg-white shadow-2xl">
-            <button
-              type="button"
-              onClick={closeDrawer}
-              className="absolute top-4 end-4 flex size-10 items-center justify-center rounded-xl text-taupe transition-colors hover:bg-ivory-soft hover:text-espresso cursor-pointer"
-              aria-label="إغلاق القائمة"
-            >
-              <X className="size-5" />
-            </button>
-            <div className="h-full overflow-y-auto pt-2">
+            <div className="flex items-center justify-between border-b border-border/70 px-4 py-3">
+              <span className="text-xs font-bold text-taupe">
+                القائمة الرئيسية
+              </span>
+              <button
+                type="button"
+                onClick={closeDrawer}
+                className="flex size-11 items-center justify-center rounded-xl text-taupe transition-colors hover:bg-ivory-soft hover:text-espresso cursor-pointer"
+                aria-label="إغلاق القائمة"
+              >
+                <X className="size-5" />
+              </button>
+            </div>
+            <div className="flex-1 overflow-y-auto">
               <SidebarContent onNavigate={closeDrawer} />
             </div>
           </aside>
