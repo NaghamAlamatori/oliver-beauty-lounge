@@ -1,0 +1,1003 @@
+"use client";
+
+import * as React from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import {
+  AlertTriangle,
+  CalendarClock,
+  CheckCircle2,
+  ExternalLink,
+  Loader2,
+  Plus,
+  Search,
+  UserPlus,
+  X,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Dialog } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select } from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
+import { Badge } from "@/components/ui/badge";
+import { OffDayForm } from "@/components/off-days/OffDayForm";
+import { broadcastSalonChange } from "@/hooks/useSalonRealtime";
+import { cn, formatCurrency } from "@/lib/utils";
+import type {
+  AppointmentWithRelations,
+  Client,
+  HairLength,
+  SalonSettings,
+  Service,
+  Staff,
+} from "@/types/database";
+
+interface SelectedServiceLine {
+  service_id: string | null;
+  service_name_snapshot: string;
+  price_snapshot: number;
+  duration_snapshot: number;
+}
+
+interface AppointmentFormProps {
+  staff: Staff[];
+  services: Service[];
+  settings: SalonSettings;
+  initialDate?: string;
+  initialTime?: string;
+  initialMode?: "appointment" | "offday";
+  existingAppointment?: AppointmentWithRelations | null;
+}
+
+export function AppointmentForm({
+  staff,
+  services,
+  settings,
+  initialDate,
+  initialTime,
+  initialMode = "appointment",
+  existingAppointment,
+}: AppointmentFormProps) {
+  const router = useRouter();
+  const isEditing = Boolean(existingAppointment);
+
+  const [mode, setMode] = React.useState<"appointment" | "offday">(
+    isEditing ? "appointment" : initialMode
+  );
+
+  // Client selection & autocomplete
+  const [selectedClient, setSelectedClient] = React.useState<Pick<
+    Client,
+    "id" | "full_name" | "mobile_number" | "email" | "date_of_birth" | "notes"
+  > | null>(existingAppointment?.client ?? null);
+  const [clientQuery, setClientQuery] = React.useState(
+    existingAppointment?.client?.full_name ?? ""
+  );
+  const [clientResults, setClientResults] = React.useState<Client[]>([]);
+  const [searchingClients, setSearchingClients] = React.useState(false);
+  const [dropdownOpen, setDropdownOpen] = React.useState(false);
+
+  // New client dialog
+  const [newClientDialogOpen, setNewClientDialogOpen] = React.useState(false);
+  const [newClientName, setNewClientName] = React.useState("");
+  const [newClientMobile, setNewClientMobile] = React.useState("");
+  const [newClientEmail, setNewClientEmail] = React.useState("");
+  const [newClientDob, setNewClientDob] = React.useState("");
+  const [newClientNotes, setNewClientNotes] = React.useState("");
+  const [savingNewClient, setSavingNewClient] = React.useState(false);
+  const [newClientError, setNewClientError] = React.useState<string | null>(
+    null
+  );
+
+  // Appointment scheduling fields
+  const todayStr = React.useMemo(
+    () =>
+      new Intl.DateTimeFormat("en-CA", {
+        timeZone: settings.timezone,
+      }).format(new Date()),
+    [settings.timezone]
+  );
+
+  const [appointmentDate, setAppointmentDate] = React.useState(
+    existingAppointment?.appointment_date ?? initialDate ?? todayStr
+  );
+  const [startTime, setStartTime] = React.useState(
+    existingAppointment?.start_time ??
+      initialTime ??
+      settings.work_start_time.slice(0, 5)
+  );
+  const [staffId, setStaffId] = React.useState(
+    existingAppointment?.staff_id ?? ""
+  );
+
+  // Services & pricing
+  const [selectedServices, setSelectedServices] = React.useState<
+    SelectedServiceLine[]
+  >(
+    existingAppointment?.services.map((s) => ({
+      service_id: s.service_id,
+      service_name_snapshot: s.service_name_snapshot,
+      price_snapshot: s.price_snapshot,
+      duration_snapshot: s.duration_snapshot,
+    })) ?? []
+  );
+  const [servicePickerId, setServicePickerId] = React.useState("");
+  const [manualTotalPrice, setManualTotalPrice] = React.useState<string>(
+    existingAppointment ? String(existingAppointment.total_price) : "0"
+  );
+  const [priceManuallyEdited, setPriceManuallyEdited] =
+    React.useState<boolean>(Boolean(existingAppointment));
+  const [discount, setDiscount] = React.useState<string>(
+    existingAppointment ? String(existingAppointment.discount) : "0"
+  );
+  const [hairLength, setHairLength] = React.useState<HairLength | "">(
+    existingAppointment?.hair_length ?? ""
+  );
+  const [futurePlan, setFuturePlan] = React.useState(
+    existingAppointment?.future_plan ?? ""
+  );
+  const [notes, setNotes] = React.useState(existingAppointment?.notes ?? "");
+
+  // Availability check
+  const [availability, setAvailability] = React.useState<{
+    available: boolean;
+    message?: string;
+    endTime?: string | null;
+  }>({ available: true, endTime: existingAppointment?.end_time ?? null });
+  const [checkingAvailability, setCheckingAvailability] = React.useState(false);
+
+  const [submitting, setSubmitting] = React.useState(false);
+  const [errorMessage, setErrorMessage] = React.useState<string | null>(null);
+
+  const totalDurationMinutes = React.useMemo(() => {
+    if (selectedServices.length === 0) {
+      return settings.default_duration_minutes;
+    }
+    return selectedServices.reduce((sum, s) => sum + s.duration_snapshot, 0);
+  }, [selectedServices, settings.default_duration_minutes]);
+
+  const summedServicesPrice = React.useMemo(
+    () => selectedServices.reduce((sum, s) => sum + s.price_snapshot, 0),
+    [selectedServices]
+  );
+
+  const effectiveTotalPrice = React.useMemo(() => {
+    const num = Number(manualTotalPrice);
+    return Number.isFinite(num) && num >= 0 ? num : 0;
+  }, [manualTotalPrice]);
+
+  const effectiveDiscount = React.useMemo(() => {
+    const num = Number(discount);
+    return Number.isFinite(num) && num >= 0 ? num : 0;
+  }, [discount]);
+
+  const finalPrice = Math.max(0, effectiveTotalPrice - effectiveDiscount);
+
+  // Client search with debounce
+  React.useEffect(() => {
+    if (!dropdownOpen) return;
+    const controller = new AbortController();
+    const timer = setTimeout(async () => {
+      setSearchingClients(true);
+      try {
+        const res = await fetch(
+          `/api/clients/search?q=${encodeURIComponent(clientQuery)}`,
+          { signal: controller.signal }
+        );
+        if (!res.ok) return;
+        const data = await res.json();
+        setClientResults(data.clients ?? []);
+      } catch {
+        // Aborted
+      } finally {
+        setSearchingClients(false);
+      }
+    }, 200);
+
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [clientQuery, dropdownOpen]);
+
+  // Live availability validation
+  React.useEffect(() => {
+    if (!staffId || !appointmentDate || !startTime) {
+      return;
+    }
+
+    const controller = new AbortController();
+    const timer = setTimeout(async () => {
+      setCheckingAvailability(true);
+      try {
+        const params = new URLSearchParams({
+          staffId,
+          date: appointmentDate,
+          startTime,
+          duration: String(totalDurationMinutes),
+        });
+        if (existingAppointment?.id) {
+          params.set("excludeId", existingAppointment.id);
+        }
+        const res = await fetch(
+          `/api/appointments/availability?${params.toString()}`,
+          { signal: controller.signal }
+        );
+        const data = await res.json();
+        setAvailability(data);
+      } catch {
+        // Aborted
+      } finally {
+        setCheckingAvailability(false);
+      }
+    }, 180);
+
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [
+    staffId,
+    appointmentDate,
+    startTime,
+    totalDurationMinutes,
+    existingAppointment?.id,
+  ]);
+
+  const effectiveAvailability =
+    !staffId || !appointmentDate || !startTime
+      ? { available: true, endTime: null, message: undefined }
+      : availability;
+
+  const handleSelectClient = (client: Client) => {
+    setSelectedClient(client);
+    setClientQuery(client.full_name);
+    setDropdownOpen(false);
+  };
+
+  const handleAddService = (serviceId: string) => {
+    if (!serviceId) return;
+    const svc = services.find((s) => s.id === serviceId);
+    if (!svc) return;
+
+    const nextServices = [
+      ...selectedServices,
+      {
+        service_id: svc.id,
+        service_name_snapshot: svc.name,
+        price_snapshot: svc.default_price,
+        duration_snapshot: svc.duration_minutes,
+      },
+    ];
+    setSelectedServices(nextServices);
+    if (!priceManuallyEdited) {
+      const nextSum = nextServices.reduce(
+        (sum, item) => sum + item.price_snapshot,
+        0
+      );
+      setManualTotalPrice(String(nextSum));
+    }
+    setServicePickerId("");
+  };
+
+  const handleRemoveService = (index: number) => {
+    const nextServices = selectedServices.filter((_, idx) => idx !== index);
+    setSelectedServices(nextServices);
+    if (!priceManuallyEdited) {
+      const nextSum = nextServices.reduce(
+        (sum, item) => sum + item.price_snapshot,
+        0
+      );
+      setManualTotalPrice(String(nextSum));
+    }
+  };
+
+  const handleResetPriceToServicesSum = () => {
+    setPriceManuallyEdited(false);
+    setManualTotalPrice(String(summedServicesPrice));
+  };
+
+  const handleCreateNewClient = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setNewClientError(null);
+    setSavingNewClient(true);
+
+    try {
+      const res = await fetch("/api/clients", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          full_name: newClientName,
+          mobile_number: newClientMobile,
+          email: newClientEmail || null,
+          date_of_birth: newClientDob || null,
+          notes: newClientNotes || null,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setNewClientError(data.error ?? "تعذر إنشاء ملف العميلة.");
+        return;
+      }
+
+      broadcastSalonChange("clients");
+      handleSelectClient(data.client);
+      setNewClientDialogOpen(false);
+      setNewClientName("");
+      setNewClientMobile("");
+      setNewClientEmail("");
+      setNewClientDob("");
+      setNewClientNotes("");
+    } catch {
+      setNewClientError("تعذر الاتصال بالخادم.");
+    } finally {
+      setSavingNewClient(false);
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setErrorMessage(null);
+
+    if (!selectedClient) {
+      setErrorMessage("يرجى اختيار العميلة أو إضافة عميلة جديدة أولاً.");
+      return;
+    }
+    if (!staffId) {
+      setErrorMessage("يرجى اختيار الموظفة.");
+      return;
+    }
+    if (selectedServices.length === 0) {
+      setErrorMessage("يرجى اختيار خدمة واحدة على الأقل.");
+      return;
+    }
+    if (effectiveDiscount > effectiveTotalPrice) {
+      setErrorMessage("لا يمكن أن تتجاوز قيمة الخصم السعر الإجمالي.");
+      return;
+    }
+    if (!effectiveAvailability.available) {
+      setErrorMessage(
+        effectiveAvailability.message ?? "يوجد تعارض في وقت الموعد للموظفة المختارة."
+      );
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const payload = {
+        client_id: selectedClient.id,
+        staff_id: staffId,
+        appointment_date: appointmentDate,
+        start_time: startTime,
+        services: selectedServices,
+        total_price: effectiveTotalPrice,
+        discount: effectiveDiscount,
+        notes: notes.trim() || null,
+        future_plan: futurePlan.trim() || null,
+        hair_length: hairLength || null,
+        status: existingAppointment?.status ?? "scheduled",
+      };
+
+      const url = isEditing
+        ? `/api/appointments/${existingAppointment!.id}`
+        : "/api/appointments";
+      const method = isEditing ? "PATCH" : "POST";
+
+      const res = await fetch(url, {
+        method,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setErrorMessage(data.error ?? "تعذر حفظ الموعد.");
+        return;
+      }
+
+      broadcastSalonChange("appointments");
+      router.push(`/appointments/${data.appointment.id}`);
+      router.refresh();
+    } catch {
+      setErrorMessage("حدث خطأ أثناء حفظ الموعد.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const activeOrSelectedStaff = staff.filter(
+    (s) => s.is_active || s.id === existingAppointment?.staff_id
+  );
+  const activeServices = services.filter((s) => s.is_active);
+
+  return (
+    <div className="space-y-6">
+      <Card>
+        <CardHeader className="border-b border-border/70 pb-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <CardTitle className="flex items-center gap-2 text-xl">
+              <CalendarClock className="size-5 text-gold" />
+              <span>{isEditing ? "تعديل الموعد" : "إضافة موعد جديد"}</span>
+            </CardTitle>
+
+            {!isEditing && (
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setMode("appointment")}
+                  className={cn(
+                    "min-h-10 rounded-xl px-4 py-2 text-xs font-semibold transition-colors cursor-pointer",
+                    mode === "appointment"
+                      ? "bg-ivory-active text-bronze shadow-[inset_0_0_0_1px_rgba(167,122,67,0.28)]"
+                      : "bg-ivory-soft text-taupe hover:text-espresso"
+                  )}
+                >
+                  موعد
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMode("offday")}
+                  className={cn(
+                    "min-h-10 rounded-xl px-4 py-2 text-xs font-semibold transition-colors cursor-pointer",
+                    mode === "offday"
+                      ? "bg-offday-surface text-espresso shadow-[inset_0_0_0_1px_rgba(138,118,97,0.35)]"
+                      : "bg-ivory-soft text-taupe hover:text-espresso"
+                  )}
+                >
+                  يوم عطلة
+                </button>
+              </div>
+            )}
+          </div>
+        </CardHeader>
+
+        <CardContent className="p-5 sm:p-6">
+          {mode === "offday" && !isEditing ? (
+            <OffDayForm
+              staff={staff}
+              initialDate={appointmentDate}
+              embedded
+              onCancel={() => router.push("/")}
+            />
+          ) : (
+            <form onSubmit={handleSubmit} className="space-y-6">
+              {/* Section 1: Client Info */}
+              <section className="space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h2 className="text-sm font-bold text-espresso">
+                    بيانات العميلة
+                  </h2>
+                  <div className="flex items-center gap-2">
+                    {selectedClient && (
+                      <Link
+                        href={`/clients/${selectedClient.id}`}
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-gold hover:underline"
+                      >
+                        <ExternalLink className="size-3.5" />
+                        <span>تعديل ملف العميلة</span>
+                      </Link>
+                    )}
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => {
+                        setNewClientName(
+                          selectedClient ? "" : clientQuery.trim()
+                        );
+                        setNewClientDialogOpen(true);
+                      }}
+                    >
+                      <UserPlus className="size-3.5 text-gold" />
+                      <span>عميلة جديدة</span>
+                    </Button>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                  <div className="relative space-y-1.5">
+                    <Label htmlFor="client-autocomplete">
+                      اسم العميلة (بحث بالاسم أو رقم الهاتف) *
+                    </Label>
+                    <div className="relative">
+                      <Search className="pointer-events-none absolute top-1/2 start-3.5 size-4 -translate-y-1/2 text-taupe" />
+                      <Input
+                        id="client-autocomplete"
+                        value={clientQuery}
+                        onFocus={() => setDropdownOpen(true)}
+                        onChange={(e) => {
+                          setClientQuery(e.target.value);
+                          setSelectedClient(null);
+                          setDropdownOpen(true);
+                        }}
+                        placeholder="ابحثي بالاسم أو رقم الهاتف..."
+                        className="ps-10 pe-9"
+                        autoComplete="off"
+                      />
+                      {clientQuery && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setClientQuery("");
+                            setSelectedClient(null);
+                            setDropdownOpen(true);
+                          }}
+                          className="absolute top-1/2 end-2.5 flex size-7 -translate-y-1/2 items-center justify-center rounded-lg text-taupe hover:bg-ivory-soft cursor-pointer"
+                          aria-label="مسح اختيار العميلة"
+                        >
+                          <X className="size-3.5" />
+                        </button>
+                      )}
+                    </div>
+
+                    {dropdownOpen && (
+                      <div className="absolute z-20 mt-1 max-h-64 w-full overflow-y-auto rounded-xl border border-champagne bg-white p-1.5 shadow-lg">
+                        {searchingClients ? (
+                          <div className="flex items-center gap-2 p-3 text-xs text-taupe">
+                            <Loader2 className="size-3.5 animate-spin" />
+                            <span>جاري البحث...</span>
+                          </div>
+                        ) : clientResults.length === 0 ? (
+                          <div className="space-y-2 p-3 text-center">
+                            <p className="text-xs text-taupe">
+                              لا توجد عميلة مطابقة لـ &ldquo;{clientQuery}&rdquo;
+                            </p>
+                            <Button
+                              type="button"
+                              size="sm"
+                              onClick={() => {
+                                setDropdownOpen(false);
+                                setNewClientName(clientQuery.trim());
+                                setNewClientDialogOpen(true);
+                              }}
+                            >
+                              <UserPlus className="size-3.5" />
+                              <span>إضافة عميلة جديدة</span>
+                            </Button>
+                          </div>
+                        ) : (
+                          <ul className="space-y-1">
+                            {clientResults.map((c) => (
+                              <li key={c.id}>
+                                <button
+                                  type="button"
+                                  onClick={() => handleSelectClient(c)}
+                                  className="flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-start text-xs transition-colors hover:bg-ivory-soft cursor-pointer"
+                                >
+                                  <span className="font-bold text-espresso">
+                                    {c.full_name}
+                                  </span>
+                                  <span className="text-taupe bidi-ltr">
+                                    {c.mobile_number}
+                                  </span>
+                                </button>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <Label htmlFor="client-mobile-ro">رقم الهاتف</Label>
+                    <Input
+                      id="client-mobile-ro"
+                      readOnly
+                      value={selectedClient?.mobile_number ?? ""}
+                      placeholder="يُملأ تلقائياً"
+                      dir="ltr"
+                      className="text-end"
+                    />
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <Label htmlFor="client-email-ro">البريد الإلكتروني</Label>
+                    <Input
+                      id="client-email-ro"
+                      readOnly
+                      value={selectedClient?.email ?? ""}
+                      placeholder="يُملأ تلقائياً"
+                      dir="ltr"
+                      className="text-end"
+                    />
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <Label htmlFor="client-dob-ro">تاريخ الميلاد</Label>
+                    <Input
+                      id="client-dob-ro"
+                      readOnly
+                      value={selectedClient?.date_of_birth ?? ""}
+                      placeholder="يُملأ تلقائياً"
+                      dir="ltr"
+                      className="text-end"
+                    />
+                  </div>
+                </div>
+
+                {selectedClient?.notes && (
+                  <div className="rounded-xl border border-border bg-ivory/60 px-4 py-2.5 text-xs text-espresso">
+                    <span className="font-bold text-taupe">
+                      ملاحظات ملف العميلة:{" "}
+                    </span>
+                    {selectedClient.notes}
+                  </div>
+                )}
+              </section>
+
+              {/* Section 2: Date, Time & Staff */}
+              <section className="grid grid-cols-1 gap-4 border-t border-border/70 pt-5 md:grid-cols-3">
+                <div className="space-y-1.5">
+                  <Label htmlFor="appt-date">تاريخ الموعد *</Label>
+                  <Input
+                    id="appt-date"
+                    type="date"
+                    required
+                    value={appointmentDate}
+                    onChange={(e) => setAppointmentDate(e.target.value)}
+                  />
+                </div>
+
+                <div className="space-y-1.5">
+                  <Label htmlFor="appt-time">وقت الموعد *</Label>
+                  <Input
+                    id="appt-time"
+                    type="time"
+                    required
+                    value={startTime}
+                    onChange={(e) => setStartTime(e.target.value)}
+                  />
+                </div>
+
+                <div className="space-y-1.5">
+                  <Label htmlFor="appt-staff">الموظفة *</Label>
+                  <Select
+                    id="appt-staff"
+                    required
+                    value={staffId}
+                    onChange={(e) => setStaffId(e.target.value)}
+                  >
+                    <option value="">اختاري الموظفة</option>
+                    {activeOrSelectedStaff.map((member) => (
+                      <option key={member.id} value={member.id}>
+                        {member.full_name}
+                        {!member.is_active ? " (غير نشطة)" : ""}
+                      </option>
+                    ))}
+                  </Select>
+                </div>
+              </section>
+
+              {/* Live Availability Banner */}
+              {staffId && (
+                <div
+                  className={cn(
+                    "flex items-center gap-2.5 rounded-xl border px-4 py-3 text-xs font-semibold",
+                    checkingAvailability
+                      ? "border-border bg-ivory-soft text-taupe"
+                      : effectiveAvailability.available
+                        ? "border-emerald-200 bg-emerald-50 text-emerald-900"
+                        : "border-red-200 bg-red-50 text-red-900"
+                  )}
+                >
+                  {checkingAvailability ? (
+                    <>
+                      <Loader2 className="size-4 animate-spin" />
+                      <span>جاري التحقق من توفر الموظفة...</span>
+                    </>
+                  ) : effectiveAvailability.available ? (
+                    <>
+                      <CheckCircle2 className="size-4 shrink-0 text-emerald-700" />
+                      <span>
+                        الموظفة متاحة في هذا الوقت (المدة المقدرة:{" "}
+                        {totalDurationMinutes} دقيقة
+                        {effectiveAvailability.endTime
+                          ? ` • ينتهي الساعة ${effectiveAvailability.endTime}`
+                          : ""}
+                        )
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      <AlertTriangle className="size-4 shrink-0 text-red-700" />
+                      <span>{effectiveAvailability.message}</span>
+                    </>
+                  )}
+                </div>
+              )}
+
+              {/* Section 3: Multiple Services */}
+              <section className="space-y-3 border-t border-border/70 pt-5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h2 className="text-sm font-bold text-espresso">الخدمات *</h2>
+                  <span className="text-xs text-taupe">
+                    المدة الإجمالية: {totalDurationMinutes} دقيقة
+                  </span>
+                </div>
+
+                <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+                  <div className="flex-1">
+                    <Select
+                      value={servicePickerId}
+                      onChange={(e) => handleAddService(e.target.value)}
+                      aria-label="إضافة خدمة"
+                    >
+                      <option value="">+ اختاري خدمة لإضافتها للموعد...</option>
+                      {activeServices.map((svc) => (
+                        <option key={svc.id} value={svc.id}>
+                          {svc.name} —{" "}
+                          {formatCurrency(
+                            svc.default_price,
+                            settings.currency_symbol
+                          )}{" "}
+                          ({svc.duration_minutes} دقيقة)
+                        </option>
+                      ))}
+                    </Select>
+                  </div>
+                </div>
+
+                {selectedServices.length > 0 && (
+                  <div className="space-y-2">
+                    <div className="flex flex-wrap gap-2">
+                      {selectedServices.map((item, idx) => (
+                        <Badge
+                          key={`${item.service_id ?? "custom"}-${idx}`}
+                          variant="default"
+                          className="gap-2 py-1.5 pe-2 ps-3"
+                        >
+                          <span>{item.service_name_snapshot}</span>
+                          <span className="text-[11px] text-taupe">
+                            (
+                            {formatCurrency(
+                              item.price_snapshot,
+                              settings.currency_symbol
+                            )}{" "}
+                            • {item.duration_snapshot} د)
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => handleRemoveService(idx)}
+                            className="rounded-md p-0.5 text-bronze hover:bg-white cursor-pointer"
+                            aria-label={`إزالة ${item.service_name_snapshot}`}
+                          >
+                            <X className="size-3.5" />
+                          </button>
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </section>
+
+              {/* Section 4: Pricing, Discount & Hair Length */}
+              <section className="grid grid-cols-1 gap-4 border-t border-border/70 pt-5 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <Label htmlFor="appt-total-price">
+                      السعر ({settings.currency_symbol})
+                    </Label>
+                    {priceManuallyEdited && selectedServices.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={handleResetPriceToServicesSum}
+                        className="text-[11px] font-semibold text-gold hover:underline cursor-pointer"
+                      >
+                        مجموع الخدمات ({summedServicesPrice})
+                      </button>
+                    )}
+                  </div>
+                  <Input
+                    id="appt-total-price"
+                    type="number"
+                    min="0"
+                    step="0.5"
+                    value={manualTotalPrice}
+                    onChange={(e) => {
+                      setPriceManuallyEdited(true);
+                      setManualTotalPrice(e.target.value);
+                    }}
+                  />
+                </div>
+
+                <div className="space-y-1.5">
+                  <Label htmlFor="appt-discount">
+                    الخصم ({settings.currency_symbol})
+                  </Label>
+                  <Input
+                    id="appt-discount"
+                    type="number"
+                    min="0"
+                    max={effectiveTotalPrice}
+                    step="0.5"
+                    value={discount}
+                    onChange={(e) => setDiscount(e.target.value)}
+                  />
+                </div>
+
+                <div className="space-y-1.5">
+                  <Label>السعر النهائي</Label>
+                  <div className="flex min-h-11 items-center rounded-xl border border-gold/40 bg-ivory-active px-3.5 text-sm font-bold text-bronze">
+                    {formatCurrency(finalPrice, settings.currency_symbol)}
+                  </div>
+                </div>
+
+                <div className="space-y-1.5">
+                  <Label htmlFor="appt-hair-length">طول الشعر</Label>
+                  <Select
+                    id="appt-hair-length"
+                    value={hairLength}
+                    onChange={(e) =>
+                      setHairLength(e.target.value as HairLength | "")
+                    }
+                  >
+                    <option value="">غير محدد</option>
+                    <option value="short">قصير</option>
+                    <option value="medium">متوسط</option>
+                    <option value="long">طويل</option>
+                    <option value="very_long">طويل جداً</option>
+                  </Select>
+                </div>
+              </section>
+
+              {/* Section 5: Future Plan & Notes */}
+              <section className="grid grid-cols-1 gap-4 border-t border-border/70 pt-5">
+                <div className="space-y-1.5">
+                  <Label htmlFor="appt-future-plan">
+                    الخطة المستقبلية (اختياري)
+                  </Label>
+                  <Input
+                    id="appt-future-plan"
+                    value={futurePlan}
+                    onChange={(e) => setFuturePlan(e.target.value)}
+                    placeholder="مثلاً: جلسة علاج بعد ٣ أسابيع"
+                  />
+                </div>
+
+                <div className="space-y-1.5">
+                  <Label htmlFor="appt-notes">ملاحظات</Label>
+                  <Textarea
+                    id="appt-notes"
+                    value={notes}
+                    onChange={(e) => setNotes(e.target.value)}
+                    placeholder="أضيفي أي ملاحظات تخص الموعد..."
+                  />
+                </div>
+              </section>
+
+              {errorMessage && (
+                <div
+                  role="alert"
+                  className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-semibold text-red-900"
+                >
+                  {errorMessage}
+                </div>
+              )}
+
+              <div className="flex flex-wrap items-center gap-3 pt-2">
+                <Button
+                  type="submit"
+                  disabled={submitting || !effectiveAvailability.available}
+                >
+                  {submitting && <Loader2 className="size-4 animate-spin" />}
+                  <span>{isEditing ? "حفظ التعديلات" : "حفظ الموعد"}</span>
+                </Button>
+                <Button
+                  type="button"
+                  variant="secondary"
+                  onClick={() =>
+                    router.push(
+                      isEditing
+                        ? `/appointments/${existingAppointment!.id}`
+                        : "/"
+                    )
+                  }
+                >
+                  إلغاء
+                </Button>
+              </div>
+            </form>
+          )}
+        </CardContent>
+      </Card>
+
+      {/* Inline New Client Modal */}
+      <Dialog
+        open={newClientDialogOpen}
+        onOpenChange={setNewClientDialogOpen}
+        title="إضافة عميلة جديدة"
+        description="بعد الحفظ سيتم اختيار العميلة وتعبئة بياناتها تلقائياً في نموذج الموعد."
+      >
+        <form onSubmit={handleCreateNewClient} className="space-y-4">
+          <div className="space-y-1.5">
+            <Label htmlFor="new-client-name">الاسم الكامل *</Label>
+            <Input
+              id="new-client-name"
+              required
+              value={newClientName}
+              onChange={(e) => setNewClientName(e.target.value)}
+              placeholder="مثال: سلمى فهد"
+            />
+          </div>
+
+          <div className="space-y-1.5">
+            <Label htmlFor="new-client-mobile">رقم الجوال *</Label>
+            <Input
+              id="new-client-mobile"
+              required
+              value={newClientMobile}
+              onChange={(e) => setNewClientMobile(e.target.value)}
+              placeholder="0551234567"
+              dir="ltr"
+              className="text-end"
+            />
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="space-y-1.5">
+              <Label htmlFor="new-client-email">البريد الإلكتروني</Label>
+              <Input
+                id="new-client-email"
+                type="email"
+                value={newClientEmail}
+                onChange={(e) => setNewClientEmail(e.target.value)}
+                placeholder="client@email.com"
+                dir="ltr"
+                className="text-end"
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <Label htmlFor="new-client-dob">تاريخ الميلاد</Label>
+              <Input
+                id="new-client-dob"
+                type="date"
+                value={newClientDob}
+                onChange={(e) => setNewClientDob(e.target.value)}
+              />
+            </div>
+          </div>
+
+          <div className="space-y-1.5">
+            <Label htmlFor="new-client-notes">ملاحظات العميلة</Label>
+            <Textarea
+              id="new-client-notes"
+              value={newClientNotes}
+              onChange={(e) => setNewClientNotes(e.target.value)}
+              placeholder="تفضيلات أو حساسيات..."
+            />
+          </div>
+
+          {newClientError && (
+            <div
+              role="alert"
+              className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-semibold text-red-900"
+            >
+              {newClientError}
+            </div>
+          )}
+
+          <div className="flex items-center justify-end gap-2.5 pt-2">
+            <Button
+              type="button"
+              variant="secondary"
+              onClick={() => setNewClientDialogOpen(false)}
+            >
+              إلغاء
+            </Button>
+            <Button type="submit" disabled={savingNewClient}>
+              {savingNewClient ? (
+                <Loader2 className="size-4 animate-spin" />
+              ) : (
+                <Plus className="size-4" />
+              )}
+              <span>حفظ العميلة</span>
+            </Button>
+          </div>
+        </form>
+      </Dialog>
+    </div>
+  );
+}
