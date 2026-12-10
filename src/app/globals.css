@@ -77,3 +77,107 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #A77A43;
 }
+
+/* FullCalendar OLIVER Luxury RTL Theme (v7 classic palette overrides) */
+.oliver-fc {
+  --fc-classic-primary: #76502D;
+  --fc-classic-primary-foreground: #FFFFFF;
+  --fc-classic-event: #A77A43;
+  --fc-classic-event-contrast: #3A2A1D;
+  --fc-classic-highlight: rgba(219, 199, 182, 0.35);
+  --fc-classic-today: rgba(240, 228, 210, 0.45);
+  --fc-classic-now: #A77A43;
+  --fc-classic-background: #FFFFFF;
+  --fc-classic-faint: #F7F1E8;
+  --fc-classic-muted: #F3E9DA;
+  --fc-classic-strong: #DBC7B6;
+  --fc-classic-foreground: #3A2A1D;
+  --fc-classic-faint-foreground: #8A7661;
+  --fc-classic-muted-foreground: #8A7661;
+  --fc-classic-border: #EADFD1;
+  --fc-classic-strong-border: #DBC7B6;
+  direction: rtl;
+  font-family: var(--font-sans);
+}
+
+.oliver-fc .fc-theme-standard td,
+.oliver-fc .fc-theme-standard th,
+.oliver-fc .fc-theme-standard .fc-scrollgrid {
+  border-color: #EADFD1;
+}
+
+.oliver-fc .fc-scrollgrid {
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.oliver-fc .fc-col-header-cell {
+  background-color: #F7F1E8;
+  padding-block: 8px;
+}
+
+.oliver-fc .fc-col-header-cell-cushion {
+  color: #3A2A1D;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.oliver-fc .fc-day-today .fc-col-header-cell-cushion {
+  color: #76502D;
+}
+
+.oliver-fc .fc-timegrid-slot-label-cushion {
+  color: #8A7661;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.oliver-fc .fc-timegrid-slot {
+  height: 2.75rem;
+}
+
+.oliver-fc .fc-timegrid-slot-lane {
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.oliver-fc .fc-timegrid-slot-lane:hover {
+  background-color: rgba(243, 233, 218, 0.55);
+}
+
+.oliver-fc .fc-event {
+  border-radius: 10px;
+  border-width: 1px;
+  box-shadow: 0 2px 8px -3px rgba(58, 42, 29, 0.12);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.oliver-fc .fc-timegrid-event .fc-event-main {
+  padding: 4px 6px;
+}
+
+.oliver-fc .fc-daygrid-day-number {
+  color: #3A2A1D;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 6px 8px;
+}
+
+.oliver-fc .fc-daygrid-more-link {
+  color: #76502D;
+  font-weight: 700;
+  font-size: 0.72rem;
+}
+
+.oliver-fc .fc-list-day-cushion {
+  background-color: #F7F1E8;
+}
+
+.oliver-fc .fc-list-day-text,
+.oliver-fc .fc-list-day-side-text {
+  color: #3A2A1D;
+  font-weight: 700;
+  font-size: 0.85rem;
+}

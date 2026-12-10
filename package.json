@@ -11,7 +11,7 @@
     "test:db": "node --import ./tests/register-alias.mjs --test tests/phase1-db.test.ts"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.100.0",
+    "@fullcalendar/react": "^7.1.5",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^0.577.0",

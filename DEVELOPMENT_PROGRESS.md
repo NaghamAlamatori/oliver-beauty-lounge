@@ -5,9 +5,9 @@
 ---
 
 ## Current Status
-- **Active Phase:** Phase 2 — Calendar (Starting)
-- **Completed Phases:** Phase 0, Phase 1
-- **Next Phase:** Phase 3 — Appointments
+- **Active Phase:** Phase 3 — Appointments (In Progress)
+- **Completed Phases:** Phase 0, Phase 1, Phase 2
+- **Next Phase:** Phase 4 — Off Days
 
 ---
 
@@ -15,13 +15,12 @@
 
 - [x] **Phase 0 — Foundation**
 - [x] **Phase 1 — Database**
-  - [x] Switched database engine from Supabase to Node 24 built-in SQLite (`node:sqlite`, `data/oliver-beauty-lounge.db`) per operator decision
-  - [x] Created all 7 normalized tables (`staff`, `clients`, `services`, `staff_off_days`, `appointments`, `appointment_services`, `salon_settings`) with UUID PKs, foreign keys, check constraints, and indexes
-  - [x] Added database-level triggers preventing overlapping scheduled appointments and off-day conflicts
-  - [x] Implemented server-side repositories (`staff`, `clients`, `services`, `offDays`, `appointments`, `settings`, `reports`) with Zod validation
-  - [x] Added SSE real-time change broadcaster (`/api/events`)
-  - [x] Verified all CRUD operations, duplicate client protection, conflict guards, and snapshot preservation in `tests/phase1-db.test.ts`
-- [ ] **Phase 2 — Calendar**
+- [x] **Phase 2 — Calendar**
+  - [x] Integrated FullCalendar v7 (`@fullcalendar/react`) with Standard plugins (`daygrid`, `timegrid`, `interaction`, `list`) and `ar-sa` RTL locale
+  - [x] Configured Weekly (default desktop), Daily (default mobile), Monthly, and Agenda views
+  - [x] Added staff color coding, active staff filter pills, legend sync with sidebar, and distinct neutral off-day visualization (`#D8CFC3`)
+  - [x] Built mobile-first card timeline (`< 768px`) so 7-day grids never squeeze onto phones
+  - [x] Wired time-slot click navigation (`/appointments/new?date=...&time=...`) and live SSE/BroadcastChannel updates
 - [ ] **Phase 3 — Appointments**
 - [ ] **Phase 4 — Off Days**
 - [ ] **Phase 5 — Clients**
@@ -36,23 +35,14 @@
 
 ## Phase Logs
 
-### Phase 0 — Foundation
-- **Completed Tasks:** Official OLIVER branding & logo integrated, Next.js 16.5.1 + RTL + Tailwind v4 + Cairo/Tajawal + responsive `AppShell` built and verified.
-- **Technical Decisions:** Preserved Figma warm luxury aesthetic while making the layout structurally RTL and responsive across desktop, tablet, and mobile.
-
-### Phase 1 — Database
+### Phase 2 — Calendar
 - **Completed Tasks:**
-  - Updated `MASTER_SPEC.md`, `DATABASE_SCHEMA.md`, `DEPLOYMENT.md`, `README.md`, and `.env.example` for SQLite (`node:sqlite`) architecture.
-  - Built `src/lib/db/schema.ts`, `src/lib/db/index.ts`, `src/lib/db/seed.ts`, and 7 repository modules in `src/lib/db/repositories/`.
-  - Implemented `/api/events` SSE endpoint (`src/lib/events/realtime.ts`) for live updates across tabs/clients without exposing PII.
-  - Wired `src/app/page.tsx` to live SQLite metrics (`getDashboardStats`, `getSalonSettings`).
-  - Added and ran `tests/phase1-db.test.ts` (`pass 2, fail 0`), plus `typecheck`, `lint`, and `build` (`exit 0`).
+  - Built `/api/calendar` and `src/components/calendar/SalonCalendarDashboard.tsx`.
+  - Styled FullCalendar v7 `classic` theme palette variables (`--fc-classic-*`) to match the OLIVER palette without default blue accents.
+  - Added `src/hooks/useSalonRealtime.ts` using SSE (`/api/events`) + `BroadcastChannel`.
+  - Verified `typecheck`, `lint`, and `next build` pass with zero errors.
 - **Bugs Found & Fixed:**
-  - Converted `node:sqlite` null-prototype row objects to plain objects (`toPlainRow`/`toPlainRows`) for clean Next.js serialization.
-  - Added `/*turbopackIgnore: true*/` to dynamic `SQLITE_DB_PATH` resolution in `src/lib/db/index.ts`.
-  - Updated test imports to `@/` alias so `tsc --noEmit` and `node --test` both pass cleanly.
-- **Database Changes:** Full SQLite schema created in `src/lib/db/schema.ts` with WAL mode, `foreign_keys = ON`, `normalized_mobile` unique constraint, and 4 conflict-guard triggers on `appointments`.
-- **Technical Decisions:**
-  - Chose Node 24 built-in `node:sqlite` (`DatabaseSync`) with WAL mode for zero native C++ build friction on Windows and full ACID compliance.
-  - Enforced availability rules both in repository pre-checks (returning rich Arabic conflict messages) and SQLite `BEFORE INSERT/UPDATE` triggers.
-- **Next Phase:** Phase 2 — Calendar (FullCalendar Standard RTL + Arabic locale + responsive mobile agenda/day view).
+  - Upgraded imports from FullCalendar v6 separate packages to FullCalendar v7 unified `@fullcalendar/react` subpaths (`@fullcalendar/react/daygrid`, `@fullcalendar/react/timegrid`, etc.) and v7 `slotHeaderFormat` option; removed redundant v6 packages.
+  - Moved search & staff filtering to instant `useMemo` while keeping live SSE refresh callback to satisfy React 19 ESLint rules.
+- **Database Changes:** None.
+- **Next Phase:** Phase 3 — Appointments.
