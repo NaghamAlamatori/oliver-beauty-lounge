@@ -17,12 +17,12 @@ export function OliverLogo({ compact = false, className }: OliverLogoProps) {
         )}
         aria-label="OLIVER BEAUTY LOUNGE — الصفحة الرئيسية"
       >
-        <span className="size-10 shrink-0 overflow-hidden rounded-xl border border-champagne bg-[#EDE0CF] shadow-xs">
+        <span className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-champagne bg-[#EADBC8] shadow-xs">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/images/oliver-logo.jpg"
             alt="شعار OLIVER BEAUTY LOUNGE"
-            className="size-full scale-[1.45] object-cover object-[50%_24%]"
+            className="size-full object-cover object-center"
           />
         </span>
         <span className="flex flex-col leading-none" dir="ltr">
@@ -41,18 +41,18 @@ export function OliverLogo({ compact = false, className }: OliverLogoProps) {
     <Link
       href="/"
       className={cn(
-        "group block w-full overflow-hidden rounded-2xl border border-champagne/80 bg-[#EDE0CF] p-2.5 shadow-xs transition-colors hover:border-gold focus:outline-none",
+        "group block w-full overflow-hidden rounded-2xl border border-champagne/80 bg-[#EADBC8] p-2.5 shadow-xs transition-colors hover:border-gold focus:outline-none",
         className
       )}
       aria-label="OLIVER BEAUTY LOUNGE — الصفحة الرئيسية"
     >
       <div className="flex items-center gap-3">
-        <div className="size-14 shrink-0 overflow-hidden rounded-xl border border-champagne/70 bg-[#EDE0CF]">
+        <div className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-champagne/70 bg-[#EADBC8]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/images/oliver-logo.jpg"
             alt="شعار OLIVER BEAUTY LOUNGE"
-            className="size-full scale-[1.45] object-cover object-[50%_24%]"
+            className="size-full object-cover object-center"
           />
         </div>
         <div className="flex min-w-0 flex-col leading-none" dir="ltr">
