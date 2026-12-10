@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-cairo), var(--font-tajawal), "Cairo", "Tajawal", sans-serif;
+  --font-display: var(--font-cairo), "Cairo", sans-serif;
+
+  /* Official OLIVER BEAUTY LOUNGE Palette */
+  --color-champagne: #DBC7B6;
+  --color-ivory: #F7F1E8;
+  --color-ivory-soft: #F3E9DA;
+  --color-ivory-active: #F0E4D2;
+  --color-gold: #A77A43;
+  --color-bronze: #76502D;
+  --color-bronze-hover: #634224;
+  --color-espresso: #3A2A1D;
+  --color-taupe: #8A7661;
+  --color-offday: #D8CFC3;
+  --color-offday-surface: #E8DDCE;
+  --color-white: #FFFFFF;
+
+  /* Semantic tokens */
+  --color-background: var(--color-ivory);
+  --color-foreground: var(--color-espresso);
+  --color-card: var(--color-white);
+  --color-card-foreground: var(--color-espresso);
+  --color-primary: var(--color-bronze);
+  --color-primary-foreground: var(--color-white);
+  --color-secondary: var(--color-ivory-soft);
+  --color-secondary-foreground: var(--color-espresso);
+  --color-muted: var(--color-ivory-soft);
+  --color-muted-foreground: var(--color-taupe);
+  --color-accent: var(--color-gold);
+  --color-accent-foreground: var(--color-white);
+  --color-border: #E6D8C8;
+  --color-ring: var(--color-gold);
+  --color-destructive: #9E3B33;
+  --color-destructive-foreground: #FFFFFF;
+}
+
+@layer base {
+  html {
+    direction: rtl;
+    background-color: var(--color-ivory);
+    color: var(--color-espresso);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    direction: rtl;
+    background-color: var(--color-ivory);
+    color: var(--color-espresso);
+    font-family: var(--font-sans);
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  /* Ensure proper bidirectional display for numbers, phones, emails, times */
+  .bidi-ltr {
+    direction: ltr;
+    unicode-bidi: isolate;
+    display: inline-block;
+  }
+}
+
+/* Custom subtle warm scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #F3E9DA;
+}
+::-webkit-scrollbar-thumb {
+  background: #DBC7B6;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #A77A43;
+}
