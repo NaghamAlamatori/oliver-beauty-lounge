@@ -30,8 +30,7 @@ An internal, single-operator salon management web application for **OLIVER BEAUT
 ## 3. Technology Stack
 - **Frontend:** Next.js (App Router), React, TypeScript, Tailwind CSS, shadcn/ui-style accessible primitives, Lucide Icons.
 - **Calendar:** FullCalendar Standard (`@fullcalendar/react`, `@fullcalendar/daygrid`, `@fullcalendar/timegrid`, `@fullcalendar/interaction`, `@fullcalendar/list`) with Arabic locale (`ar`) and `direction: "rtl"` (zero paid Scheduler plugins).
-- **Backend & Database:** Supabase PostgreSQL accessed via Next.js Server Components, Route Handlers, and Server Actions (`SUPABASE_SERVICE_ROLE_KEY` strictly server-side, never exposed in `NEXT_PUBLIC_*`).
-- **Realtime:** Supabase Realtime subscriptions on `appointments` and `staff_off_days` (via safe read channels or refresh triggers) + immediate optimistic/server revalidation.
+- **Database & Backend:** SQLite (`node:sqlite` in Node.js 24+, file-backed `data/oliver-beauty-lounge.db`) accessed exclusively via Next.js Server Components, Route Handlers, and Server Actions, with Server-Sent Events (SSE) + `BroadcastChannel` for real-time updates.
 
 ---
 
@@ -60,7 +59,7 @@ An internal, single-operator salon management web application for **OLIVER BEAUT
 
 ## 6. Development Phases
 - **Phase 0:** Foundation (Project setup, docs, Tailwind tokens, RTL, Cairo/Tajawal fonts, responsive shell, navigation, Supabase client scaffolding, GitHub).
-- **Phase 1:** Database (PostgreSQL migrations, constraints, indexes, server-side data layer, CRUD verification).
+- **Phase 1:** Database (SQLite schema, constraints, indexes, triggers, server-side repositories, CRUD verification).
 - **Phase 2:** Calendar (FullCalendar RTL, Arabic locale, Day/Week/Month, staff colors, off days, filters, mobile view, slot click routing).
 - **Phase 3:** Appointments (Form, debounced client autocomplete, inline new client, multi-service snapshots, pricing/discounts, conflict prevention, details/edit/status).
 - **Phase 4:** Off Days (Single/multi-day leave, edit/delete, calendar rendering, existing-appointment conflict detection).

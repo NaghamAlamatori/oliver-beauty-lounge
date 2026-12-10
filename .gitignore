@@ -31,6 +31,11 @@ yarn-error.log*
 .env*
 !.env.example
 
+# local SQLite database files
+/data/*.db
+/data/*.db-wal
+/data/*.db-shm
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

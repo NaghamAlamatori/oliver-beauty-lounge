@@ -5,23 +5,22 @@
 ---
 
 ## Current Status
-- **Active Phase:** Phase 0 Completed — Ready for Phase 1
-- **Next Phase:** Phase 1 — Database
+- **Active Phase:** Phase 2 — Calendar (Starting)
+- **Completed Phases:** Phase 0, Phase 1
+- **Next Phase:** Phase 3 — Appointments
 
 ---
 
 ## Phase Checklist
 
 - [x] **Phase 0 — Foundation**
-  - [x] Inspect Figma reference (`Eu0XFjbm6bJCAJ3K9qykNy`) and master specification
-  - [x] Create master documentation (`MASTER_SPEC.md`, `DEVELOPMENT_PROGRESS.md`, `README.md`, `DATABASE_SCHEMA.md`, `DEPLOYMENT.md`)
-  - [x] Initialize Next.js 16.5.1 (App Router) + React 19 + TypeScript + Tailwind CSS v4 + shadcn-style UI primitives + Lucide icons
-  - [x] Configure global Arabic (`lang="ar"`, `dir="rtl"`) and `Cairo` / `Tajawal` typography
-  - [x] Implement official OLIVER design tokens (`#DBC7B6`, `#F7F1E8`, `#A77A43`, `#76502D`, `#3A2A1D`, `#8A7661`, `#D8CFC3`, `#FFFFFF`)
-  - [x] Create responsive RTL application shell (desktop right sidebar, tablet drawer, mobile drawer + bottom bar with 44px+ touch targets)
-  - [x] Configure Supabase server-side (`service_role`) & safe browser client utilities + `.env.example`
-  - [x] Initialize Git repository and verify `typecheck`, `lint`, and `build`
-- [ ] **Phase 1 — Database**
+- [x] **Phase 1 — Database**
+  - [x] Switched database engine from Supabase to Node 24 built-in SQLite (`node:sqlite`, `data/oliver-beauty-lounge.db`) per operator decision
+  - [x] Created all 7 normalized tables (`staff`, `clients`, `services`, `staff_off_days`, `appointments`, `appointment_services`, `salon_settings`) with UUID PKs, foreign keys, check constraints, and indexes
+  - [x] Added database-level triggers preventing overlapping scheduled appointments and off-day conflicts
+  - [x] Implemented server-side repositories (`staff`, `clients`, `services`, `offDays`, `appointments`, `settings`, `reports`) with Zod validation
+  - [x] Added SSE real-time change broadcaster (`/api/events`)
+  - [x] Verified all CRUD operations, duplicate client protection, conflict guards, and snapshot preservation in `tests/phase1-db.test.ts`
 - [ ] **Phase 2 — Calendar**
 - [ ] **Phase 3 — Appointments**
 - [ ] **Phase 4 — Off Days**
@@ -38,20 +37,22 @@
 ## Phase Logs
 
 ### Phase 0 — Foundation
+- **Completed Tasks:** Official OLIVER branding & logo integrated, Next.js 16.5.1 + RTL + Tailwind v4 + Cairo/Tajawal + responsive `AppShell` built and verified.
+- **Technical Decisions:** Preserved Figma warm luxury aesthetic while making the layout structurally RTL and responsive across desktop, tablet, and mobile.
+
+### Phase 1 — Database
 - **Completed Tasks:**
-  - Inspected all 3 Figma frames (`01 • التقويم ولوحة التحكم`, `02 • نموذج الموعد والإجازة`, `03 • دليل العميلات`) via Figma MCP.
-  - Created `MASTER_SPEC.md`, `DEVELOPMENT_PROGRESS.md`, `README.md`, `DATABASE_SCHEMA.md`, `DEPLOYMENT.md`.
-  - Built Next.js 16.5.1 App Router foundation in `C:\Users\hp\.gemini\antigravity\scratch\oliver-beauty-lounge` with full Arabic RTL (`lang="ar"`, `dir="rtl"`), logical CSS properties, `Cairo` & `Tajawal` Google Fonts, official OLIVER color tokens, reusable UI primitives (`Button`, `Card`, `Input`, `Label`, `Textarea`, `Badge`, `Select`, `Dialog`), `OliverLogo`, and responsive `AppShell` (desktop right sidebar, tablet/mobile slide-over drawer, mobile bottom bar).
-  - Created initial migration blueprint (`supabase/migrations/202612100001_initial_schema.sql`), optional Arabic sample seed (`supabase/seed.sql`), and TypeScript types (`src/types/database.ts`) ready for Phase 1.
-  - Verified `npm run typecheck`, `npm run lint`, and `npm run build` pass cleanly.
-- **Remaining Tasks:**
-  - Provision Supabase project & run Phase 1 migration, constraints, indexes, and CRUD verification.
+  - Updated `MASTER_SPEC.md`, `DATABASE_SCHEMA.md`, `DEPLOYMENT.md`, `README.md`, and `.env.example` for SQLite (`node:sqlite`) architecture.
+  - Built `src/lib/db/schema.ts`, `src/lib/db/index.ts`, `src/lib/db/seed.ts`, and 7 repository modules in `src/lib/db/repositories/`.
+  - Implemented `/api/events` SSE endpoint (`src/lib/events/realtime.ts`) for live updates across tabs/clients without exposing PII.
+  - Wired `src/app/page.tsx` to live SQLite metrics (`getDashboardStats`, `getSalonSettings`).
+  - Added and ran `tests/phase1-db.test.ts` (`pass 2, fail 0`), plus `typecheck`, `lint`, and `build` (`exit 0`).
 - **Bugs Found & Fixed:**
-  - Fixed missing closing `</AppShellInner>` tag in `src/components/layout/AppShell.tsx`.
-  - Replaced `useEffect` drawer close on route change with derived `drawerPath === pathname` state to satisfy React 19 `react-hooks/set-state-in-effect` ESLint rule.
-- **Database Changes:** Schema authored in `supabase/migrations/202612100001_initial_schema.sql` (not yet applied to live Supabase instance; scheduled in Phase 1).
+  - Converted `node:sqlite` null-prototype row objects to plain objects (`toPlainRow`/`toPlainRows`) for clean Next.js serialization.
+  - Added `/*turbopackIgnore: true*/` to dynamic `SQLITE_DB_PATH` resolution in `src/lib/db/index.ts`.
+  - Updated test imports to `@/` alias so `tsc --noEmit` and `node --test` both pass cleanly.
+- **Database Changes:** Full SQLite schema created in `src/lib/db/schema.ts` with WAL mode, `foreign_keys = ON`, `normalized_mobile` unique constraint, and 4 conflict-guard triggers on `appointments`.
 - **Technical Decisions:**
-  - Server-side database access via `SUPABASE_SERVICE_ROLE_KEY` in `src/lib/supabase/server.ts` so client PII is never exposed to unauthenticated PostgREST calls.
-  - Safe Realtime architecture planned via non-PII broadcast triggers paired with server revalidation.
-  - Evaluated Vercel Hobby vs Cloudflare Workers/Pages for free commercial use in `DEPLOYMENT.md`.
-- **Next Phase:** Phase 1 — Database.
+  - Chose Node 24 built-in `node:sqlite` (`DatabaseSync`) with WAL mode for zero native C++ build friction on Windows and full ACID compliance.
+  - Enforced availability rules both in repository pre-checks (returning rich Arabic conflict messages) and SQLite `BEFORE INSERT/UPDATE` triggers.
+- **Next Phase:** Phase 2 — Calendar (FullCalendar Standard RTL + Arabic locale + responsive mobile agenda/day view).

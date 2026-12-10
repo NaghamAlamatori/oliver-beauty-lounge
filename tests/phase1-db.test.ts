@@ -1,0 +1,314 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+
+const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "oliver-db-test-"));
+const tempDbPath = path.join(tempDir, "test.db");
+process.env.SQLITE_DB_PATH = tempDbPath;
+process.env.OLIVER_SKIP_AUTO_SEED = "1";
+
+import { getDb, resetDbForTesting, isDatabaseReady } from "@/lib/db";
+import {
+  createStaff,
+  listStaff,
+  toggleStaffActive,
+  updateStaff,
+} from "@/lib/db/repositories/staff";
+import {
+  archiveClient,
+  createClient,
+  getClientProfileStats,
+  searchClients,
+  updateClient,
+} from "@/lib/db/repositories/clients";
+import {
+  createService,
+  toggleServiceActive,
+  updateService,
+} from "@/lib/db/repositories/services";
+import {
+  createAppointment,
+  deleteAppointment,
+  getAppointmentById,
+  updateAppointment,
+  updateAppointmentStatus,
+} from "@/lib/db/repositories/appointments";
+import {
+  createOffDay,
+  deleteOffDay,
+  OffDayConflictError,
+} from "@/lib/db/repositories/offDays";
+import {
+  getSalonSettings,
+  updateSalonSettings,
+} from "@/lib/db/repositories/settings";
+import { getReportsSummary } from "@/lib/db/repositories/reports";
+
+test.after(() => {
+  resetDbForTesting();
+  fs.rmSync(tempDir, { recursive: true, force: true });
+});
+
+test("Phase 1: schema initialization and settings", () => {
+  assert.equal(isDatabaseReady(), true);
+  const db = getDb();
+  const tables = db
+    .prepare(
+      "SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name"
+    )
+    .all() as Array<{ name: string }>;
+  const tableNames = tables.map((t) => t.name);
+  for (const required of [
+    "staff",
+    "clients",
+    "services",
+    "staff_off_days",
+    "appointments",
+    "appointment_services",
+    "salon_settings",
+  ]) {
+    assert.ok(tableNames.includes(required), `Missing table: ${required}`);
+  }
+
+  const settings = getSalonSettings();
+  assert.equal(settings.lounge_name, "OLIVER BEAUTY LOUNGE");
+  const updated = updateSalonSettings({
+    ...settings,
+    currency_symbol: "د.إ",
+    timezone: "Asia/Dubai",
+  });
+  assert.equal(updated.currency_symbol, "د.إ");
+  assert.equal(updated.timezone, "Asia/Dubai");
+});
+
+test("Phase 1: staff, client duplicate protection, services, appointments, conflicts, and snapshots", () => {
+  // 1. Staff CRUD
+  const staff1 = createStaff({
+    full_name: "سارة العتيبي",
+    calendar_color: "#76502D",
+    mobile_number: "0551001001",
+  });
+  const staff2 = createStaff({
+    full_name: "نور القحطاني",
+    calendar_color: "#A77A43",
+  });
+  assert.equal(listStaff().length, 2);
+  const staff1Updated = updateStaff(staff1.id, { calendar_color: "#A77A43" });
+  assert.equal(staff1Updated.calendar_color, "#A77A43");
+
+  // 2. Client CRUD + duplicate normalized mobile prevention
+  const client1 = createClient({
+    full_name: "ليان أحمد",
+    mobile_number: "055-123-4567",
+    email: "layan@example.com",
+    notes: "عميلة مميزة",
+  });
+  assert.throws(
+    () =>
+      createClient({
+        full_name: "ليان مكررة",
+        mobile_number: "٠٥٥١٢٣٤٥٦٧",
+      }),
+    /مسجل مسبقاً/
+  );
+  assert.equal(searchClients("ليان").length, 1);
+  assert.equal(searchClients("055123").length, 1);
+  const client1Updated = updateClient(client1.id, { notes: "ملاحظة محدثة" });
+  assert.equal(client1Updated.notes, "ملاحظة محدثة");
+
+  // 3. Service CRUD
+  const svc1 = createService({
+    name: "قص شعر",
+    default_price: 150,
+    duration_minutes: 45,
+  });
+  const svc2 = createService({
+    name: "سشوار",
+    default_price: 100,
+    duration_minutes: 45,
+  });
+
+  // 4. Appointment creation (total duration = 90m -> 10:00 to 11:30, discount = 30 -> final = 220)
+  const appt1 = createAppointment({
+    client_id: client1.id,
+    staff_id: staff1.id,
+    appointment_date: "2026-12-20",
+    start_time: "10:00",
+    services: [
+      {
+        service_id: svc1.id,
+        service_name_snapshot: svc1.name,
+        price_snapshot: svc1.default_price,
+        duration_snapshot: svc1.duration_minutes,
+      },
+      {
+        service_id: svc2.id,
+        service_name_snapshot: svc2.name,
+        price_snapshot: svc2.default_price,
+        duration_snapshot: svc2.duration_minutes,
+      },
+    ],
+    discount: 30,
+    hair_length: "medium",
+    future_plan: "ترطيب بعد شهر",
+    notes: "حجز اختباري",
+  });
+  assert.equal(appt1.end_time, "11:30");
+  assert.equal(appt1.total_price, 250);
+  assert.equal(appt1.final_price, 220);
+  assert.equal(appt1.services.length, 2);
+
+  // 5. Historical snapshot preservation after modifying & archiving original service
+  updateService(svc1.id, { name: "قص شعر معدل", default_price: 999 });
+  toggleServiceActive(svc1.id, false);
+  const reloadedAppt1 = getAppointmentById(appt1.id)!;
+  assert.equal(reloadedAppt1.services[0].service_name_snapshot, "قص شعر");
+  assert.equal(reloadedAppt1.services[0].price_snapshot, 150);
+
+  // 6. Conflict prevention: overlapping time (10:30) fails, adjacent (11:30) succeeds
+  assert.throws(
+    () =>
+      createAppointment({
+        client_id: client1.id,
+        staff_id: staff1.id,
+        appointment_date: "2026-12-20",
+        start_time: "10:30",
+        services: [
+          {
+            service_id: svc2.id,
+            service_name_snapshot: svc2.name,
+            price_snapshot: svc2.default_price,
+            duration_snapshot: 30,
+          },
+        ],
+      }),
+    /تعارض/
+  );
+
+  const appt2 = createAppointment({
+    client_id: client1.id,
+    staff_id: staff1.id,
+    appointment_date: "2026-12-20",
+    start_time: "11:30",
+    services: [
+      {
+        service_id: svc2.id,
+        service_name_snapshot: svc2.name,
+        price_snapshot: 100,
+        duration_snapshot: 30,
+      },
+    ],
+  });
+  assert.equal(appt2.end_time, "12:00");
+
+  // 7. Off-day conflict prevention & detection
+  assert.throws(
+    () =>
+      createOffDay({
+        staff_id: staff1.id,
+        start_date: "2026-12-20",
+        end_date: "2026-12-21",
+        notes: "إجازة",
+      }),
+    (err: unknown) =>
+      err instanceof OffDayConflictError && err.conflicts.length === 2
+  );
+
+  const offDay = createOffDay({
+    staff_id: staff2.id,
+    start_date: "2026-12-22",
+    end_date: "2026-12-24",
+    notes: "إجازة ٣ أيام",
+  });
+
+  // Booking during staff2 off-day fails
+  assert.throws(
+    () =>
+      createAppointment({
+        client_id: client1.id,
+        staff_id: staff2.id,
+        appointment_date: "2026-12-23",
+        start_time: "10:00",
+        services: [
+          {
+            service_id: svc2.id,
+            service_name_snapshot: svc2.name,
+            price_snapshot: 100,
+            duration_snapshot: 30,
+          },
+        ],
+      }),
+    /يوم عطلة/
+  );
+
+  deleteOffDay(offDay.id);
+
+  // 8. Status & Reports (only completed counts as revenue)
+  updateAppointmentStatus(appt1.id, "completed");
+  updateAppointmentStatus(appt2.id, "cancelled");
+
+  const report = getReportsSummary({
+    fromDate: "2026-12-20",
+    toDate: "2026-12-20",
+  });
+  assert.equal(report.totalAppointments, 2);
+  assert.equal(report.completedAppointments, 1);
+  assert.equal(report.cancelledAppointments, 1);
+  assert.equal(report.totalRevenue, 220);
+  assert.equal(report.totalDiscounts, 30);
+
+  // 9. Update & Delete & Deactivate
+  const appt3 = createAppointment({
+    client_id: client1.id,
+    staff_id: staff2.id,
+    appointment_date: "2026-12-25",
+    start_time: "14:00",
+    services: [
+      {
+        service_id: svc2.id,
+        service_name_snapshot: svc2.name,
+        price_snapshot: 100,
+        duration_snapshot: 45,
+      },
+    ],
+  });
+  const updatedAppt3 = updateAppointment(appt3.id, {
+    client_id: client1.id,
+    staff_id: staff2.id,
+    appointment_date: "2026-12-25",
+    start_time: "15:00",
+    services: appt3.services,
+    discount: 10,
+    status: "scheduled",
+  });
+  assert.equal(updatedAppt3.start_time, "15:00");
+  assert.equal(updatedAppt3.final_price, 90);
+  deleteAppointment(appt3.id);
+  assert.equal(getAppointmentById(appt3.id), null);
+
+  // Deactivated staff cannot be booked for new appointments, historical remains
+  toggleStaffActive(staff1.id, false);
+  assert.throws(
+    () =>
+      createAppointment({
+        client_id: client1.id,
+        staff_id: staff1.id,
+        appointment_date: "2026-12-28",
+        start_time: "10:00",
+        services: [
+          {
+            service_id: svc2.id,
+            service_name_snapshot: svc2.name,
+            price_snapshot: 100,
+            duration_snapshot: 30,
+          },
+        ],
+      }),
+    /غير نشطة/
+  );
+  assert.equal(getClientProfileStats(client1.id).totalAppointments, 2);
+  archiveClient(client1.id, true);
+  assert.equal(getClientProfileStats(client1.id).totalAppointments, 2);
+});

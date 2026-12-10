@@ -8,26 +8,30 @@
 - **إدارة الإجازات (أيام العطلة):** إجازات ليوم واحد أو عدة أيام مع كشف المواعيد المتأثرة قبل الحفظ.
 - **دليل العميلات والملف الشخصي:** بحث ديناميكي فوري، سجل الزيارات الكامل، إجمالي الإنفاق، والأرشفة مع حفظ السجل التاريخي.
 - **إدارة الموظفات والخدمات:** ألوان تقويم قابلة للتعديل، إيقاف الموظفات أو أرشفة الخدمات دون التأثير على السجلات التاريخية.
-- **التقارير والإعدادات:** إحصائيات الإيرادات من المواعيد المكتملة فقط، تصدير CSV/Excel، وإعدادات العملة والمنطقة الزمنية وساعات العمل.
+- **التقارير والإعدادات:** إحصائيات الإيرادات من المواعيد المكتملة فقط، تصدير CSV/Excel، وإعدادات العملة والمنطقة الزمنية وساعات العمل والنسخ الاحتياطي.
 
 ## المكدس التقني
-- **الواجهة الأمامية:** Next.js (App Router), React, TypeScript, Tailwind CSS, shadcn/ui, Lucide Icons, FullCalendar Standard
-- **قاعدة البيانات والخلفية:** Supabase PostgreSQL (Server-side access + Realtime)
+- **الواجهة الأمامية:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, Lucide Icons, FullCalendar Standard
+- **قاعدة البيانات والخلفية:** SQLite (`node:sqlite` في Node.js 24+) عبر طبقة وصول خادمية آمنة + تحديثات فورية (SSE + BroadcastChannel)
 
 ## التشغيل المحلي
-1. انسخ ملف البيئة:
+1. تأكد من استخدام Node.js 24+:
+   ```bash
+   node -v
+   ```
+2. انسخ ملف البيئة (اختياري):
    ```bash
    cp .env.example .env.local
    ```
-2. أضف بيانات مشروع Supabase في `.env.local`.
 3. ثبّت الحزم وشغّل الخادم:
    ```bash
    npm install
    npm run dev
    ```
+   يتم إنشاء قاعدة البيانات `data/oliver-beauty-lounge.db` وتهيئتها تلقائياً عند التشغيل الأول.
 
 ## الوثائق الهندسية
 - [MASTER_SPEC.md](./MASTER_SPEC.md) — المواصفات الكاملة للمشروع
-- [DATABASE_SCHEMA.md](./DATABASE_SCHEMA.md) — تصميم قاعدة البيانات والقيود والفهارس
+- [DATABASE_SCHEMA.md](./DATABASE_SCHEMA.md) — تصميم قاعدة بيانات SQLite والقيود والفهارس
 - [DEVELOPMENT_PROGRESS.md](./DEVELOPMENT_PROGRESS.md) — سجل التقدم المرحلي
 - [DEPLOYMENT.md](./DEPLOYMENT.md) — تقييم الاستضافة، الحماية الأمنية، واستراتيجية النسخ الاحتياطي

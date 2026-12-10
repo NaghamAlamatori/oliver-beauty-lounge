@@ -3,11 +3,23 @@ import { CalendarDays, CalendarOff, Plus, Users, Scissors } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { isSupabaseConfigured } from "@/lib/supabase/server";
+import { isDatabaseReady } from "@/lib/db";
+import { getSalonSettings } from "@/lib/db/repositories/settings";
+import { getDashboardStats } from "@/lib/db/repositories/appointments";
+import { formatCurrency } from "@/lib/utils";
+
+export const dynamic = "force-dynamic";
 
 export default function HomePage() {
-  const dbReady = isSupabaseConfigured();
+  const dbReady = isDatabaseReady();
+  const settings = getSalonSettings();
+  const today = new Intl.DateTimeFormat("en-CA", {
+    timeZone: settings.timezone,
+  }).format(new Date());
+  const stats = getDashboardStats(today);
+
   const todayLabel = new Intl.DateTimeFormat("ar-SA", {
+    timeZone: settings.timezone,
     weekday: "long",
     year: "numeric",
     month: "long",
@@ -17,7 +29,7 @@ export default function HomePage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="OLIVER • لوحة المواعيد"
+        title={`${settings.lounge_name} • لوحة المواعيد`}
         subtitle={todayLabel}
         actions={
           <>
@@ -43,27 +55,15 @@ export default function HomePage() {
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="text-xs font-medium text-taupe">
-              حالة التأسيس (المرحلة 0)
+              مواعيد اليوم
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-xl font-bold text-espresso">جاهز للعمل</p>
-            <p className="mt-1 text-xs text-gold">RTL • Cairo • تصميم OLIVER</p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-xs font-medium text-taupe">
-              اتصال قاعدة البيانات
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <Badge variant={dbReady ? "success" : "gold"}>
-              {dbReady ? "متصل بـ Supabase" : "بانتظار إعداد المرحلة 1"}
-            </Badge>
-            <p className="mt-2 text-xs text-taupe">
-              وصول خادمي آمن بدون كشف المفاتيح
+            <p className="text-2xl font-bold text-espresso">
+              {stats.todayAppointmentsCount}
+            </p>
+            <p className="mt-1 text-xs text-gold">
+              قاعدة البيانات: {dbReady ? "متصلة (SQLite)" : "غير مهيأة"}
             </p>
           </CardContent>
         </Card>
@@ -71,16 +71,19 @@ export default function HomePage() {
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="text-xs font-medium text-taupe">
-              إدارة العميلات
+              عميلات جدد هذا الأسبوع
             </CardTitle>
           </CardHeader>
           <CardContent>
+            <p className="text-2xl font-bold text-espresso">
+              {stats.newClientsThisWeek}
+            </p>
             <Link
               href="/clients"
-              className="inline-flex items-center gap-2 text-sm font-bold text-bronze hover:underline"
+              className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-gold hover:underline"
             >
-              <Users className="size-4" />
-              <span>الانتقال إلى دليل العميلات</span>
+              <Users className="size-3.5" />
+              <span>عرض دليل العميلات</span>
             </Link>
           </CardContent>
         </Card>
@@ -88,16 +91,33 @@ export default function HomePage() {
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="text-xs font-medium text-taupe">
-              الخدمات والطاقم
+              الإيرادات المتوقعة اليوم
             </CardTitle>
           </CardHeader>
           <CardContent>
+            <p className="text-2xl font-bold text-espresso">
+              {formatCurrency(stats.expectedTodayRevenue, settings.currency_symbol)}
+            </p>
+            <p className="mt-1 text-xs text-taupe">بعد الخصومات</p>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader className="pb-2">
+            <CardTitle className="text-xs font-medium text-taupe">
+              الموظفات بإجازة اليوم
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-2xl font-bold text-espresso">
+              {stats.staffOffTodayCount}
+            </p>
             <Link
               href="/services"
-              className="inline-flex items-center gap-2 text-sm font-bold text-bronze hover:underline"
+              className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-gold hover:underline"
             >
-              <Scissors className="size-4" />
-              <span>إدارة الخدمات</span>
+              <Scissors className="size-3.5" />
+              <span>الخدمات والطاقم</span>
             </Link>
           </CardContent>
         </Card>
@@ -110,21 +130,16 @@ export default function HomePage() {
               <CalendarDays className="size-5 text-gold" />
               <span>التقويم الرئيسي</span>
             </CardTitle>
-            <Badge variant="default">المرحلة 2 قادمة</Badge>
+            <Badge variant={dbReady ? "success" : "gold"}>
+              {dbReady ? "المرحلة 1 مكتملة • SQLite" : "قيد التجهيز"}
+            </Badge>
           </div>
         </CardHeader>
-        <CardContent className="space-y-3 text-sm text-taupe">
+        <CardContent className="space-y-2 text-sm text-taupe">
           <p>
-            تم تجهيز البنية الأساسية لتطبيق{" "}
-            <span className="font-semibold text-espresso">
-              OLIVER BEAUTY LOUNGE
-            </span>{" "}
-            بالكامل باللغة العربية واتجاه RTL مع لوحة ألوان العلامة التجارية
-            والتنقل المتجاوب.
-          </p>
-          <p>
-            في المرحلتين التاليتين سيتم تفعيل جداول Supabase وربط التقويم
-            التفاعلي (FullCalendar) بعرض الأسبوع واليوم والشهر.
+            تم ربط قاعدة بيانات SQLite بنجاح عبر طبقة خادمية آمنة مع القيود
+            والفهارس ومنع تعارض المواعيد. جاري الانتقال إلى المرحلة 2 لتركيب
+            التقويم التفاعلي الكامل (FullCalendar).
           </p>
         </CardContent>
       </Card>
