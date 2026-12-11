@@ -61,7 +61,7 @@ export function StaffDirectory({ initialStaff }: { initialStaff: Staff[] }) {
     setEmail("");
     setDateOfBirth("");
     setDateOfJoining("");
-    setCalendarColor("#A77A43");
+    setCalendarColor("#F6D2BE");
     setNotes("");
     setIsActive(true);
     setFormError(null);

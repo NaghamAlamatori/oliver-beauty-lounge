@@ -170,9 +170,8 @@
 .oliver-fc .fc-event {
   border-radius: 10px;
   border-width: 1px;
-  background-color: #FFFDF9 !important;
   color: #3A2A1D !important;
-  box-shadow: 0 2px 8px -3px rgba(58, 42, 29, 0.14);
+  box-shadow: 0 2px 8px -3px rgba(58, 42, 29, 0.12);
   cursor: pointer;
   overflow: hidden;
 }

@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS staff (
   mobile_number TEXT,
   email TEXT,
   notes TEXT,
-  calendar_color TEXT NOT NULL DEFAULT '#A77A43' CHECK (calendar_color GLOB '#[0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f]'),
+  calendar_color TEXT NOT NULL DEFAULT '#F6D2BE' CHECK (calendar_color GLOB '#[0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f]'),
   is_active INTEGER NOT NULL DEFAULT 1 CHECK (is_active IN (0, 1)),
   created_at TEXT NOT NULL,
   updated_at TEXT NOT NULL
