@@ -21,7 +21,7 @@ const staffSchema = z.object({
     .string()
     .trim()
     .regex(/^#[0-9A-Fa-f]{6}$/, "صيغة اللون غير صالحة (Hex).")
-    .default("#F6D2BE"),
+    .default("#E5AA7E"),
   is_active: z.boolean().optional().default(true),
 });
 

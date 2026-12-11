@@ -120,7 +120,7 @@ function SidebarContent({
                   className="flex items-center gap-2.5 text-xs font-medium text-espresso"
                 >
                   <span
-                    className="size-3.5 shrink-0 rounded-md border border-black/10"
+                    className="size-3.5 shrink-0 rounded-full border border-black/10"
                     style={{ backgroundColor: member.calendar_color }}
                     aria-hidden="true"
                   />

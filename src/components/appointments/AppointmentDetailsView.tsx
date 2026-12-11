@@ -355,10 +355,10 @@ export function AppointmentDetailsView({
                   className="inline-flex items-center gap-2 font-bold text-bronze hover:underline"
                 >
                   <span
-                    className="size-3 rounded-full border border-espresso/15"
+                    className="size-3 rounded-full"
                     style={{
                       backgroundColor:
-                        appointment.staff?.calendar_color ?? "#F6D2BE",
+                        appointment.staff?.calendar_color ?? "#A77A43",
                     }}
                   />
                   <span>{appointment.staff?.full_name}</span>

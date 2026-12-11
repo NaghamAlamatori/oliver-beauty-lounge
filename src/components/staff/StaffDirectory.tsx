@@ -35,7 +35,7 @@ export function StaffDirectory({ initialStaff }: { initialStaff: Staff[] }) {
   const [email, setEmail] = React.useState("");
   const [dateOfBirth, setDateOfBirth] = React.useState("");
   const [dateOfJoining, setDateOfJoining] = React.useState("");
-  const [calendarColor, setCalendarColor] = React.useState("#A77A43");
+  const [calendarColor, setCalendarColor] = React.useState("#E5AA7E");
   const [notes, setNotes] = React.useState("");
   const [isActive, setIsActive] = React.useState(true);
 
@@ -61,7 +61,7 @@ export function StaffDirectory({ initialStaff }: { initialStaff: Staff[] }) {
     setEmail("");
     setDateOfBirth("");
     setDateOfJoining("");
-    setCalendarColor("#F6D2BE");
+    setCalendarColor("#A77A43");
     setNotes("");
     setIsActive(true);
     setFormError(null);
