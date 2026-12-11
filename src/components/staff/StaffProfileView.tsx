@@ -14,6 +14,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { CurrencyText } from "@/components/ui/CurrencyText";
 import { broadcastSalonChange } from "@/hooks/useSalonRealtime";
+import { formatNumber, toArabicDigits } from "@/lib/utils";
 import type {
   AppointmentStatus,
   AppointmentWithRelations,
@@ -134,8 +135,8 @@ export function StaffProfileView({
             </CardTitle>
           </CardHeader>
           <CardContent className="p-4 pt-0">
-            <p className="text-2xl font-bold text-espresso">
-              {stats.totalAppointments}
+            <p className="font-brand text-2xl font-bold tabular-nums text-espresso">
+              {formatNumber(stats.totalAppointments)}
             </p>
           </CardContent>
         </Card>
@@ -146,8 +147,8 @@ export function StaffProfileView({
             </CardTitle>
           </CardHeader>
           <CardContent className="p-4 pt-0">
-            <p className="text-2xl font-bold text-emerald-800">
-              {stats.completedAppointments}
+            <p className="font-brand text-2xl font-bold tabular-nums text-emerald-800">
+              {formatNumber(stats.completedAppointments)}
             </p>
           </CardContent>
         </Card>
@@ -158,8 +159,8 @@ export function StaffProfileView({
             </CardTitle>
           </CardHeader>
           <CardContent className="p-4 pt-0">
-            <p className="text-2xl font-bold text-espresso">
-              {upcomingAppointments.length}
+            <p className="font-brand text-2xl font-bold tabular-nums text-espresso">
+              {formatNumber(upcomingAppointments.length)}
             </p>
           </CardContent>
         </Card>
@@ -190,28 +191,34 @@ export function StaffProfileView({
             <CardContent className="space-y-3 text-sm">
               <div className="flex items-center justify-between">
                 <span className="text-taupe-ink">رقم الهاتف</span>
-                <span className="inline-flex items-center gap-1.5 bidi-ltr">
-                  <Phone className="size-3.5 text-gold" />
-                  {staffMember.mobile_number ?? "—"}
+                <span className="inline-flex items-center gap-1.5 font-brand tabular-nums bidi-ltr">
+                  <Phone className="size-3.5 text-gold" aria-hidden="true" />
+                  {staffMember.mobile_number
+                    ? toArabicDigits(staffMember.mobile_number)
+                    : "—"}
                 </span>
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-taupe-ink">البريد</span>
                 <span className="inline-flex items-center gap-1.5 text-xs bidi-ltr">
-                  <Mail className="size-3.5 text-taupe-ink" />
+                  <Mail className="size-3.5 text-taupe-ink" aria-hidden="true" />
                   {staffMember.email ?? "—"}
                 </span>
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-taupe-ink">تاريخ الانضمام</span>
-                <span className="bidi-ltr">
-                  {staffMember.date_of_joining ?? "—"}
+                <span className="font-brand tabular-nums bidi-ltr">
+                  {staffMember.date_of_joining
+                    ? toArabicDigits(staffMember.date_of_joining)
+                    : "—"}
                 </span>
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-taupe-ink">تاريخ الميلاد</span>
-                <span className="bidi-ltr">
-                  {staffMember.date_of_birth ?? "—"}
+                <span className="font-brand tabular-nums bidi-ltr">
+                  {staffMember.date_of_birth
+                    ? toArabicDigits(staffMember.date_of_birth)
+                    : "—"}
                 </span>
               </div>
               {staffMember.notes && (
@@ -226,7 +233,7 @@ export function StaffProfileView({
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
                 <CalendarOff className="size-4 text-taupe-ink" />
-                <span>سجل الإجازات ({offDays.length})</span>
+                <span>سجل الإجازات ({formatNumber(offDays.length)})</span>
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-2">
@@ -239,8 +246,9 @@ export function StaffProfileView({
                     to={`/off-days/${off.id}/edit`}
                     className="block rounded-xl border border-border bg-ivory/60 p-3 text-xs hover:bg-ivory-soft"
                   >
-                    <p className="font-bold text-espresso bidi-ltr">
-                      {off.start_date} → {off.end_date}
+                    <p className="font-brand font-bold tabular-nums text-espresso bidi-ltr">
+                      {toArabicDigits(off.start_date)} →{" "}
+                      {toArabicDigits(off.end_date)}
                     </p>
                     {off.notes && (
                       <p className="mt-1 text-taupe-ink">{off.notes}</p>
@@ -257,7 +265,7 @@ export function StaffProfileView({
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base">
               <CalendarDays className="size-4 text-gold" />
-              <span>سجل المواعيد ({appointments.length})</span>
+              <span>سجل المواعيد ({formatNumber(appointments.length)})</span>
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
@@ -275,11 +283,14 @@ export function StaffProfileView({
                     className="flex flex-col gap-2 rounded-xl border border-border bg-white p-4 transition-colors hover:bg-ivory-soft/50 sm:flex-row sm:items-center sm:justify-between"
                   >
                     <div className="space-y-1">
-                      <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
-                        <span className="bidi-ltr">{appt.appointment_date}</span>
+                      <div className="flex flex-wrap items-center gap-2 font-brand text-xs font-bold tabular-nums">
+                        <span className="bidi-ltr">
+                          {toArabicDigits(appt.appointment_date)}
+                        </span>
                         <span className="text-taupe-ink">•</span>
                         <span className="bidi-ltr text-taupe-ink">
-                          {appt.start_time} - {appt.end_time}
+                          {toArabicDigits(appt.start_time)} -{" "}
+                          {toArabicDigits(appt.end_time)}
                         </span>
                         <Badge variant={meta.variant}>{meta.label}</Badge>
                       </div>

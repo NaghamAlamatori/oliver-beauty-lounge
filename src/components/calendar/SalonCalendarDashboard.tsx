@@ -36,7 +36,7 @@ import { useShellContext } from "@/components/layout/ShellContext";
 import { useSalonRealtime } from "@/hooks/useSalonRealtime";
 import { CurrencyText } from "@/components/ui/CurrencyText";
 import { getPastelCardStyles } from "@/lib/constants/colors";
-import { cn } from "@/lib/utils";
+import { cn, formatNumber, toArabicDigits } from "@/lib/utils";
 import type {
   AppointmentStatus,
   AppointmentWithRelations,
@@ -241,17 +241,23 @@ export function SalonCalendarDashboard({
     const apptEvents: EventInput[] = filteredAppointments.map((appt) => {
       const palette = getPastelCardStyles(appt.staff?.calendar_color);
       const isCancelled = appt.status === "cancelled";
+      const cardBg = isCancelled ? "#F3EFEA" : palette.cardBg;
+      const cardBorder = isCancelled ? "#D8CFC3" : palette.cardBorder;
       return {
         id: `appt:${appt.id}`,
         title: appt.client?.full_name ?? "عميل",
         start: `${appt.appointment_date}T${appt.start_time}:00`,
         end: `${appt.appointment_date}T${appt.end_time}:00`,
-        backgroundColor: isCancelled ? "#F3EFEA" : palette.cardBg,
-        borderColor: isCancelled ? "#D8CFC3" : palette.cardBorder,
+        color: cardBg,
+        backgroundColor: cardBg,
+        borderColor: cardBorder,
         textColor: "#3A2A1D",
+        classNames: ["oliver-fc-event"],
         extendedProps: {
           kind: "appointment",
           appointment: appt,
+          cardBg,
+          cardBorder,
         },
       };
     });
@@ -262,12 +268,16 @@ export function SalonCalendarDashboard({
       start: off.start_date,
       end: addDaysToIsoDate(off.end_date, 1),
       allDay: true,
+      color: "#E8DDCE",
       backgroundColor: "#E8DDCE",
-      borderColor: "#8A7661",
+      borderColor: "#D2C4B0",
       textColor: "#3A2A1D",
+      classNames: ["oliver-fc-event"],
       extendedProps: {
         kind: "offday",
         offDay: off,
+        cardBg: "#E8DDCE",
+        cardBorder: "#D2C4B0",
       },
     }));
 
@@ -333,14 +343,14 @@ export function SalonCalendarDashboard({
 
     if (props.kind === "offday" && props.offDay) {
       return (
-        <div className="flex h-full w-full flex-col gap-0.5 rounded-lg bg-[#E8DDCE] px-2 py-1.5 text-start leading-snug text-espresso">
-          <span className="text-[11px] font-bold text-espresso">
+        <div className="flex h-full w-full flex-col gap-0.5 px-2.5 py-1.5 text-start leading-snug text-espresso">
+          <span className="truncate text-[11px] font-bold text-espresso">
             إجازة • {props.offDay.staff?.full_name ?? "موظف"}
           </span>
-          <span className="text-[10px] font-medium text-taupe-ink">
-            يوم عطلة ({props.offDay.start_date}
+          <span className="truncate font-brand text-[10px] font-medium tabular-nums text-taupe-ink">
+            يوم عطلة ({toArabicDigits(props.offDay.start_date)}
             {props.offDay.end_date !== props.offDay.start_date
-              ? ` ← ${props.offDay.end_date}`
+              ? ` ← ${toArabicDigits(props.offDay.end_date)}`
               : ""}
             )
           </span>
@@ -352,25 +362,15 @@ export function SalonCalendarDashboard({
       const appt = props.appointment;
       const firstService = appt.services[0]?.service_name_snapshot ?? "خدمة";
       const extraCount = Math.max(0, appt.services.length - 1);
-      const palette = getPastelCardStyles(appt.staff?.calendar_color);
-      const isCancelled = appt.status === "cancelled";
       const statusBadge = STATUS_BADGE_MAP[appt.status];
 
       return (
-        <div
-          className="flex h-full w-full flex-col justify-start gap-0.5 overflow-hidden rounded-[9px] px-2.5 py-1.5 text-start leading-snug text-espresso"
-          style={{
-            backgroundColor: isCancelled ? "#F3EFEA" : palette.cardBg,
-          }}
-        >
+        <div className="flex h-full w-full flex-col justify-start gap-0.5 overflow-hidden px-2 py-1.5 text-start leading-snug text-espresso">
           <div className="flex items-center justify-between gap-1">
-            <span
-              className="truncate text-[10px] font-semibold tabular-nums"
-              style={{ color: isCancelled ? "#6B5B4A" : palette.accentInk }}
-            >
-              <span className="bidi-ltr">
-                {appt.start_time} - {appt.end_time}
-              </span>
+            <span className="font-brand block min-w-0 truncate text-[10px] font-semibold tabular-nums text-taupe-ink">
+              <bdi dir="ltr">
+                {toArabicDigits(appt.start_time)} - {toArabicDigits(appt.end_time)}
+              </bdi>
             </span>
             {appt.status !== "scheduled" && (
               <span
@@ -388,7 +388,8 @@ export function SalonCalendarDashboard({
           </p>
           <p className="truncate pb-0.5 text-[10px] font-medium text-taupe-ink">
             {firstService}
-            {extraCount > 0 ? ` + ${extraCount}` : ""} • {appt.staff?.full_name}
+            {extraCount > 0 ? ` + ${toArabicDigits(extraCount)}` : ""} •{" "}
+            {appt.staff?.full_name}
           </p>
         </div>
       );
@@ -457,13 +458,6 @@ export function SalonCalendarDashboard({
 
           <div className="flex items-center gap-2">
             <Link
-              to="/off-days/new"
-              className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-champagne bg-white px-3.5 py-2 text-xs font-semibold text-espresso transition-colors duration-150 hover:bg-ivory-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 sm:flex-none sm:text-sm"
-            >
-              <CalendarOff className="size-4 text-taupe-ink" aria-hidden="true" />
-              <span>يوم عطلة</span>
-            </Link>
-            <Link
               to="/appointments/new"
               className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-bronze px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors duration-150 hover:bg-bronze-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 sm:flex-none sm:text-sm"
             >
@@ -479,15 +473,15 @@ export function SalonCalendarDashboard({
         <Card className="p-4">
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0 space-y-0.5">
-              <p className="text-2xl font-bold tabular-nums text-espresso">
-                {stats.todayAppointmentsCount}
+              <p className="font-brand text-2xl font-bold tabular-nums text-espresso">
+                {formatNumber(stats.todayAppointmentsCount)}
               </p>
               <p className="text-xs font-semibold text-taupe-ink">مواعيد اليوم</p>
               <p className="text-[11px] font-medium text-gold-ink">
                 الجدول اليومي
               </p>
             </div>
-            <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[#F9EAE4] text-[#9E5B52]">
+            <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-ivory-soft text-bronze">
               <CalendarDays className="size-5" aria-hidden="true" />
             </div>
           </div>
@@ -496,8 +490,8 @@ export function SalonCalendarDashboard({
         <Card className="p-4">
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0 space-y-0.5">
-              <p className="text-2xl font-bold tabular-nums text-espresso">
-                {stats.newClientsThisWeek}
+              <p className="font-brand text-2xl font-bold tabular-nums text-espresso">
+                {formatNumber(stats.newClientsThisWeek)}
               </p>
               <p className="text-xs font-semibold text-taupe-ink">عملاء جدد</p>
               <Link
@@ -507,7 +501,7 @@ export function SalonCalendarDashboard({
                 <span>هذا الأسبوع</span>
               </Link>
             </div>
-            <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[#F3EAE0] text-bronze">
+            <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-ivory-soft text-bronze">
               <Users className="size-5" aria-hidden="true" />
             </div>
           </div>
@@ -520,7 +514,6 @@ export function SalonCalendarDashboard({
                 <CurrencyText
                   amount={stats.expectedTodayRevenue}
                   symbol={settings.currency_symbol}
-                  symbolClassName="text-taupe-ink"
                 />
               </p>
               <p className="text-xs font-semibold text-taupe-ink">
@@ -530,7 +523,7 @@ export function SalonCalendarDashboard({
                 مواعيد اليوم بعد الخصم
               </p>
             </div>
-            <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[#F6EEDB] text-gold-ink">
+            <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-ivory-soft text-bronze">
               <Coins className="size-5" aria-hidden="true" />
             </div>
           </div>
@@ -539,8 +532,8 @@ export function SalonCalendarDashboard({
         <Card className="p-4">
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0 space-y-0.5">
-              <p className="text-2xl font-bold tabular-nums text-espresso">
-                {stats.staffOffTodayCount}
+              <p className="font-brand text-2xl font-bold tabular-nums text-espresso">
+                {formatNumber(stats.staffOffTodayCount)}
               </p>
               <p className="text-xs font-semibold text-taupe-ink">
                 الموظفون بإجازة
@@ -552,7 +545,7 @@ export function SalonCalendarDashboard({
                 <span>اليوم</span>
               </Link>
             </div>
-            <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[#F4E7EA] text-[#8E5763]">
+            <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-ivory-soft text-bronze">
               <CalendarOff className="size-5" aria-hidden="true" />
             </div>
           </div>
@@ -716,8 +709,8 @@ export function SalonCalendarDashboard({
                         <h3 className="text-sm font-bold text-espresso">
                           {formatArabicShortDate(dateStr)}
                         </h3>
-                        <p className="text-[11px] text-taupe-ink bidi-ltr">
-                          {dateStr}
+                        <p className="font-brand text-[11px] tabular-nums text-taupe-ink bidi-ltr">
+                          {toArabicDigits(dateStr)}
                         </p>
                       </div>
                       <Link
@@ -741,8 +734,9 @@ export function SalonCalendarDashboard({
                               <p className="font-bold text-espresso">
                                 إجازة • {off.staff?.full_name}
                               </p>
-                              <p className="text-[11px] text-taupe-ink">
-                                يوم عطلة ({off.start_date} ← {off.end_date})
+                              <p className="font-brand text-[11px] tabular-nums text-taupe-ink">
+                                يوم عطلة ({toArabicDigits(off.start_date)} ←{" "}
+                                {toArabicDigits(off.end_date)})
                               </p>
                             </div>
                             <Badge variant="neutral">يوم عطلة</Badge>
@@ -784,16 +778,10 @@ export function SalonCalendarDashboard({
                               <div className="flex items-start justify-between gap-2">
                                 <div className="space-y-1">
                                   <div className="flex items-center gap-2 text-xs font-bold">
-                                    <span
-                                      className="inline-flex items-center gap-1 tabular-nums bidi-ltr"
-                                      style={{
-                                        color: isCancelled
-                                          ? "#6B5B4A"
-                                          : palette.accentInk,
-                                      }}
-                                    >
-                                      <Clock className="size-3.5" />
-                                      {appt.start_time} - {appt.end_time}
+                                    <span className="font-brand inline-flex items-center gap-1 tabular-nums text-taupe-ink bidi-ltr">
+                                      <Clock className="size-3.5" aria-hidden="true" />
+                                      {toArabicDigits(appt.start_time)} -{" "}
+                                      {toArabicDigits(appt.end_time)}
                                     </span>
                                     <span className="text-taupe-ink">•</span>
                                     <span className="text-espresso">
@@ -805,7 +793,9 @@ export function SalonCalendarDashboard({
                                   </p>
                                   <p className="text-xs text-taupe-ink">
                                     {firstService}
-                                    {extra > 0 ? ` + ${extra} خدمات` : ""}
+                                    {extra > 0
+                                      ? ` + ${toArabicDigits(extra)} خدمات`
+                                      : ""}
                                   </p>
                                 </div>
                                 <span
@@ -844,6 +834,23 @@ export function SalonCalendarDashboard({
                 headerToolbar={false}
                 events={events}
                 eventContent={renderEventContent}
+                eventDidMount={(info) => {
+                  const bg = info.event.extendedProps?.cardBg as
+                    | string
+                    | undefined;
+                  const border = info.event.extendedProps?.cardBorder as
+                    | string
+                    | undefined;
+                  if (bg) {
+                    info.el.style.setProperty("--fc-event-color", bg);
+                    info.el.style.backgroundColor = bg;
+                  }
+                  if (border) {
+                    info.el.style.borderColor = border;
+                  }
+                  info.el.style.borderRadius = "10px";
+                }}
+                slotEventOverlap={false}
                 dateClick={handleDateClick}
                 eventClick={handleEventClick}
                 datesSet={handleDatesSet}
@@ -865,18 +872,6 @@ export function SalonCalendarDashboard({
               />
             </div>
           )}
-
-          {/* Quick hint below calendar */}
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-taupe-ink">
-            <span className="inline-flex items-center gap-1.5">
-              <CalendarDays className="size-3.5 text-gold" />
-              <span>
-                يمكن النقر على أي خانة زمنية فارغة لإضافة موعد جديد أو يوم عطلة بنفس
-                التاريخ والوقت تلقائياً.
-              </span>
-            </span>
-            <span className="bidi-ltr text-[11px]">{settings.timezone}</span>
-          </div>
         </div>
       </Card>
     </div>

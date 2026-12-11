@@ -13,7 +13,7 @@ import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { CurrencyText } from "@/components/ui/CurrencyText";
-import { cn } from "@/lib/utils";
+import { cn, formatNumber, toArabicDigits } from "@/lib/utils";
 import type { ReportsSummary } from "@/lib/db/repositories/reports";
 import type { SalonSettings, Staff } from "@/types/database";
 
@@ -231,8 +231,8 @@ export function ReportsDashboard({
             </CardTitle>
           </CardHeader>
           <CardContent className="p-4 pt-0">
-            <p className="text-2xl font-bold text-espresso">
-              {summary.totalAppointments}
+            <p className="font-brand text-2xl font-bold tabular-nums text-espresso">
+              {formatNumber(summary.totalAppointments)}
             </p>
           </CardContent>
         </Card>
@@ -244,8 +244,8 @@ export function ReportsDashboard({
             </CardTitle>
           </CardHeader>
           <CardContent className="p-4 pt-0">
-            <p className="text-2xl font-bold text-emerald-800">
-              {summary.completedAppointments}
+            <p className="font-brand text-2xl font-bold tabular-nums text-emerald-800">
+              {formatNumber(summary.completedAppointments)}
             </p>
           </CardContent>
         </Card>
@@ -257,8 +257,9 @@ export function ReportsDashboard({
             </CardTitle>
           </CardHeader>
           <CardContent className="p-4 pt-0">
-            <p className="text-2xl font-bold text-red-800">
-              {summary.cancelledAppointments} / {summary.noShowAppointments}
+            <p className="font-brand text-2xl font-bold tabular-nums text-red-800">
+              {formatNumber(summary.cancelledAppointments)} /{" "}
+              {formatNumber(summary.noShowAppointments)}
             </p>
           </CardContent>
         </Card>
@@ -302,8 +303,8 @@ export function ReportsDashboard({
             </CardTitle>
           </CardHeader>
           <CardContent className="p-4 pt-0">
-            <p className="text-2xl font-bold text-espresso">
-              {summary.newClientsCount}
+            <p className="font-brand text-2xl font-bold tabular-nums text-espresso">
+              {formatNumber(summary.newClientsCount)}
             </p>
           </CardContent>
         </Card>
@@ -335,8 +336,8 @@ export function ReportsDashboard({
                       <p className="font-bold text-espresso">
                         {item.service_name}
                       </p>
-                      <p className="text-xs text-taupe-ink">
-                        عدد الحجوزات: {item.bookings_count}
+                      <p className="font-brand text-xs tabular-nums text-taupe-ink">
+                        عدد الحجوزات: {formatNumber(item.bookings_count)}
                       </p>
                     </div>
                     <p className="font-bold text-bronze">
@@ -382,11 +383,11 @@ export function ReportsDashboard({
                           {item.staff_name}
                         </span>
                       </div>
-                      <p className="text-xs text-taupe-ink">
-                        الإجمالي: {item.total_appointments} • مكتملة:{" "}
-                        {item.completed_appointments} • ملغاة:{" "}
-                        {item.cancelled_appointments} • عدم حضور:{" "}
-                        {item.no_show_appointments}
+                      <p className="font-brand text-xs tabular-nums text-taupe-ink">
+                        الإجمالي: {toArabicDigits(item.total_appointments)} •
+                        مكتملة: {toArabicDigits(item.completed_appointments)} •
+                        ملغاة: {toArabicDigits(item.cancelled_appointments)} •
+                        عدم حضور: {toArabicDigits(item.no_show_appointments)}
                       </p>
                     </div>
                     <div className="flex items-center gap-1.5 font-bold text-bronze">

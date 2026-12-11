@@ -12,7 +12,6 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Dialog } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -20,6 +19,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { CurrencyText } from "@/components/ui/CurrencyText";
 import { broadcastSalonChange } from "@/hooks/useSalonRealtime";
+import { toArabicDigits } from "@/lib/utils";
 import type { SalonSettings, Service } from "@/types/database";
 
 export function ServicesDirectory({
@@ -218,9 +218,6 @@ export function ServicesDirectory({
                       <th scope="col" className="bg-ivory-soft px-4 py-3 text-start">
                         المدة
                       </th>
-                      <th scope="col" className="bg-ivory-soft px-4 py-3 text-start">
-                        الحالة
-                      </th>
                       <th scope="col" className="rounded-e-xl bg-ivory-soft px-4 py-3 text-end">
                         الإجراءات
                       </th>
@@ -244,15 +241,8 @@ export function ServicesDirectory({
                             symbol={settings.currency_symbol}
                           />
                         </td>
-                        <td className="border-y border-border/70 px-4 py-3.5 text-xs text-espresso">
-                          {svc.duration_minutes} دقيقة
-                        </td>
-                        <td className="border-y border-border/70 px-4 py-3.5">
-                          <Badge
-                            variant={svc.is_active ? "success" : "neutral"}
-                          >
-                            {svc.is_active ? "نشطة" : "مؤرشفة"}
-                          </Badge>
+                        <td className="border-y border-border/70 px-4 py-3.5 text-xs tabular-nums text-espresso">
+                          {toArabicDigits(svc.duration_minutes)} دقيقة
                         </td>
                         <td className="rounded-e-xl border-y border-e border-border/70 px-4 py-3.5 text-end">
                           <div className="inline-flex items-center gap-1.5">
@@ -299,20 +289,15 @@ export function ServicesDirectory({
                     key={svc.id}
                     className="rounded-2xl border border-border bg-white p-4 shadow-xs"
                   >
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="space-y-1">
-                        <h3 className="text-sm font-bold text-espresso">
-                          {svc.name}
-                        </h3>
-                        {svc.description && (
-                          <p className="text-xs text-taupe-ink">
-                            {svc.description}
-                          </p>
-                        )}
-                      </div>
-                      <Badge variant={svc.is_active ? "success" : "neutral"}>
-                        {svc.is_active ? "نشطة" : "مؤرشفة"}
-                      </Badge>
+                    <div className="space-y-1">
+                      <h3 className="text-sm font-bold text-espresso">
+                        {svc.name}
+                      </h3>
+                      {svc.description && (
+                        <p className="text-xs text-taupe-ink">
+                          {svc.description}
+                        </p>
+                      )}
                     </div>
 
                     <div className="mt-3 flex items-center justify-between text-xs">
@@ -322,9 +307,9 @@ export function ServicesDirectory({
                           symbol={settings.currency_symbol}
                         />
                       </span>
-                      <span className="inline-flex items-center gap-1 text-taupe-ink">
-                        <Clock className="size-3.5" />
-                        {svc.duration_minutes} دقيقة
+                      <span className="inline-flex items-center gap-1 tabular-nums text-taupe-ink">
+                        <Clock className="size-3.5" aria-hidden="true" />
+                        {toArabicDigits(svc.duration_minutes)} دقيقة
                       </span>
                     </div>
 

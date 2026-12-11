@@ -20,6 +20,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { CurrencyText } from "@/components/ui/CurrencyText";
 import { broadcastSalonChange } from "@/hooks/useSalonRealtime";
+import { formatNumber, toArabicDigits } from "@/lib/utils";
 import type {
   AppointmentStatus,
   AppointmentWithRelations,
@@ -190,8 +191,8 @@ export function ClientProfileView({
             </CardTitle>
           </CardHeader>
           <CardContent className="p-4 pt-0">
-            <p className="text-2xl font-bold text-espresso">
-              {stats.totalAppointments}
+            <p className="font-brand text-2xl font-bold tabular-nums text-espresso">
+              {formatNumber(stats.totalAppointments)}
             </p>
           </CardContent>
         </Card>
@@ -219,8 +220,8 @@ export function ClientProfileView({
             </CardTitle>
           </CardHeader>
           <CardContent className="p-4 pt-0">
-            <p className="text-base font-bold text-espresso bidi-ltr">
-              {stats.lastVisit ?? "—"}
+            <p className="font-brand text-base font-bold tabular-nums text-espresso bidi-ltr">
+              {stats.lastVisit ? toArabicDigits(stats.lastVisit) : "—"}
             </p>
           </CardContent>
         </Card>
@@ -232,8 +233,8 @@ export function ClientProfileView({
             </CardTitle>
           </CardHeader>
           <CardContent className="p-4 pt-0">
-            <p className="text-2xl font-bold text-espresso">
-              {upcomingAppointments.length}
+            <p className="font-brand text-2xl font-bold tabular-nums text-espresso">
+              {formatNumber(upcomingAppointments.length)}
             </p>
           </CardContent>
         </Card>
@@ -248,22 +249,22 @@ export function ClientProfileView({
           <CardContent className="space-y-3 text-sm">
             <div className="flex items-center justify-between gap-2">
               <span className="text-taupe-ink">رقم الهاتف</span>
-              <span className="inline-flex items-center gap-1.5 font-semibold text-espresso bidi-ltr">
-                <Phone className="size-3.5 text-gold" />
-                {client.mobile_number}
+              <span className="inline-flex items-center gap-1.5 font-brand font-semibold tabular-nums text-espresso bidi-ltr">
+                <Phone className="size-3.5 text-gold" aria-hidden="true" />
+                {toArabicDigits(client.mobile_number)}
               </span>
             </div>
             <div className="flex items-center justify-between gap-2">
               <span className="text-taupe-ink">البريد الإلكتروني</span>
               <span className="inline-flex items-center gap-1.5 text-xs text-espresso bidi-ltr">
-                <Mail className="size-3.5 text-taupe-ink" />
+                <Mail className="size-3.5 text-taupe-ink" aria-hidden="true" />
                 {client.email ?? "—"}
               </span>
             </div>
             <div className="flex items-center justify-between gap-2">
               <span className="text-taupe-ink">تاريخ الميلاد</span>
-              <span className="text-espresso bidi-ltr">
-                {client.date_of_birth ?? "—"}
+              <span className="font-brand tabular-nums text-espresso bidi-ltr">
+                {client.date_of_birth ? toArabicDigits(client.date_of_birth) : "—"}
               </span>
             </div>
             <div className="border-t border-border pt-3">
@@ -279,8 +280,8 @@ export function ClientProfileView({
         <Card className="lg:col-span-2">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base">
-              <CalendarDays className="size-4 text-gold" />
-              <span>سجل المواعيد الكامل ({historyAppointments.length})</span>
+              <CalendarDays className="size-4 text-gold" aria-hidden="true" />
+              <span>سجل المواعيد الكامل ({formatNumber(historyAppointments.length)})</span>
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -299,13 +300,14 @@ export function ClientProfileView({
                       className="flex flex-col gap-2 rounded-xl border border-border bg-white p-4 transition-colors hover:bg-ivory-soft/50 sm:flex-row sm:items-center sm:justify-between"
                     >
                       <div className="space-y-1">
-                        <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
+                        <div className="flex flex-wrap items-center gap-2 font-brand text-xs font-bold tabular-nums">
                           <span className="bidi-ltr text-espresso">
-                            {appt.appointment_date}
+                            {toArabicDigits(appt.appointment_date)}
                           </span>
                           <span className="text-taupe-ink">•</span>
                           <span className="bidi-ltr text-taupe-ink">
-                            {appt.start_time} - {appt.end_time}
+                            {toArabicDigits(appt.start_time)} -{" "}
+                            {toArabicDigits(appt.end_time)}
                           </span>
                           <Badge variant={meta.variant}>{meta.label}</Badge>
                         </div>

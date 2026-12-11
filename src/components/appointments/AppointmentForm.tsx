@@ -22,7 +22,7 @@ import { Badge } from "@/components/ui/badge";
 import { CurrencyText } from "@/components/ui/CurrencyText";
 import { OffDayForm } from "@/components/off-days/OffDayForm";
 import { broadcastSalonChange } from "@/hooks/useSalonRealtime";
-import { cn, formatCurrency } from "@/lib/utils";
+import { cn, formatCurrency, toArabicDigits } from "@/lib/utils";
 import type {
   AppointmentWithRelations,
   Client,
@@ -623,8 +623,8 @@ export function AppointmentForm({
                                   <span className="font-bold text-espresso">
                                     {c.full_name}
                                   </span>
-                                  <span className="tabular-nums text-taupe-ink bidi-ltr">
-                                    {c.mobile_number}
+                                  <span className="font-brand tabular-nums text-taupe-ink bidi-ltr">
+                                    {toArabicDigits(c.mobile_number)}
                                   </span>
                                 </button>
                               </li>
@@ -747,9 +747,9 @@ export function AppointmentForm({
                       <CheckCircle2 className="size-4 shrink-0 text-emerald-700" />
                       <span>
                         الموظف متاح في هذا الوقت (المدة المقدرة:{" "}
-                        {totalDurationMinutes} دقيقة
+                        {toArabicDigits(totalDurationMinutes)} دقيقة
                         {effectiveAvailability.endTime
-                          ? ` • ينتهي الساعة ${effectiveAvailability.endTime}`
+                          ? ` • ينتهي الساعة ${toArabicDigits(effectiveAvailability.endTime)}`
                           : ""}
                         )
                       </span>
@@ -767,8 +767,8 @@ export function AppointmentForm({
               <section className="space-y-3 border-t border-border/70 pt-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h2 className="text-sm font-bold text-espresso">الخدمات *</h2>
-                  <span className="text-xs text-taupe-ink">
-                    المدة الإجمالية: {totalDurationMinutes} دقيقة
+                  <span className="font-brand text-xs tabular-nums text-taupe-ink">
+                    المدة الإجمالية: {toArabicDigits(totalDurationMinutes)} دقيقة
                   </span>
                 </div>
 
@@ -787,7 +787,7 @@ export function AppointmentForm({
                             svc.default_price,
                             settings.currency_symbol
                           )}{" "}
-                          ({svc.duration_minutes} دقيقة)
+                          ({toArabicDigits(svc.duration_minutes)} دقيقة)
                         </option>
                       ))}
                     </Select>
@@ -804,13 +804,13 @@ export function AppointmentForm({
                           className="gap-2 py-1.5 pe-2 ps-3"
                         >
                           <span>{item.service_name_snapshot}</span>
-                          <span className="text-[11px] text-taupe-ink">
+                          <span className="font-brand text-[11px] tabular-nums text-taupe-ink">
                             (
                             <CurrencyText
                               amount={item.price_snapshot}
                               symbol={settings.currency_symbol}
                             />{" "}
-                            • {item.duration_snapshot} د)
+                            • {toArabicDigits(item.duration_snapshot)} د)
                           </span>
                           <button
                             type="button"

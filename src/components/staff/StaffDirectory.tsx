@@ -20,7 +20,7 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { useShellContext } from "@/components/layout/ShellContext";
 import { DEFAULT_STAFF_PASTEL_COLOR, STAFF_CALENDAR_COLOR_PRESETS } from "@/lib/constants/colors";
 import { broadcastSalonChange } from "@/hooks/useSalonRealtime";
-import { cn } from "@/lib/utils";
+import { cn, toArabicDigits } from "@/lib/utils";
 import type { Staff } from "@/types/database";
 
 export function StaffDirectory({ initialStaff }: { initialStaff: Staff[] }) {
@@ -221,10 +221,10 @@ export function StaffDirectory({ initialStaff }: { initialStaff: Staff[] }) {
                             </span>
                           </span>
                         </td>
-                        <td className="border-y border-border/70 px-4 py-3.5 text-espresso">
+                        <td className="border-y border-border/70 px-4 py-3.5 font-brand tabular-nums text-espresso">
                           {member.mobile_number ? (
                             <span className="bidi-ltr">
-                              {member.mobile_number}
+                              {toArabicDigits(member.mobile_number)}
                             </span>
                           ) : (
                             "—"
@@ -237,10 +237,10 @@ export function StaffDirectory({ initialStaff }: { initialStaff: Staff[] }) {
                             "—"
                           )}
                         </td>
-                        <td className="border-y border-border/70 px-4 py-3.5 text-xs text-espresso">
+                        <td className="border-y border-border/70 px-4 py-3.5 font-brand text-xs tabular-nums text-espresso">
                           {member.date_of_joining ? (
                             <span className="bidi-ltr">
-                              {member.date_of_joining}
+                              {toArabicDigits(member.date_of_joining)}
                             </span>
                           ) : (
                             "—"

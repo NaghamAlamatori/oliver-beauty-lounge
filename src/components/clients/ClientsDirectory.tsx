@@ -20,6 +20,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { broadcastSalonChange, useSalonRealtime } from "@/hooks/useSalonRealtime";
+import { toArabicDigits } from "@/lib/utils";
 import type { ClientWithSummary } from "@/lib/db/repositories/clients";
 
 interface ClientsDirectoryProps {
@@ -257,8 +258,10 @@ export function ClientsDirectory({ initialClients }: ClientsDirectoryProps) {
                             )}
                           </div>
                         </td>
-                        <td className="border-y border-border/70 px-4 py-3.5 text-espresso">
-                          <span className="bidi-ltr">{client.mobile_number}</span>
+                        <td className="border-y border-border/70 px-4 py-3.5 font-brand tabular-nums text-espresso">
+                          <span className="bidi-ltr">
+                            {toArabicDigits(client.mobile_number)}
+                          </span>
                         </td>
                         <td className="border-y border-border/70 px-4 py-3.5 text-xs text-taupe-ink">
                           {client.email ? (
@@ -267,18 +270,20 @@ export function ClientsDirectory({ initialClients }: ClientsDirectoryProps) {
                             "—"
                           )}
                         </td>
-                        <td className="border-y border-border/70 px-4 py-3.5 text-xs text-espresso">
+                        <td className="border-y border-border/70 px-4 py-3.5 font-brand text-xs tabular-nums text-espresso">
                           {client.date_of_birth ? (
                             <span className="bidi-ltr">
-                              {client.date_of_birth}
+                              {toArabicDigits(client.date_of_birth)}
                             </span>
                           ) : (
                             "—"
                           )}
                         </td>
-                        <td className="border-y border-border/70 px-4 py-3.5 text-xs text-espresso">
+                        <td className="border-y border-border/70 px-4 py-3.5 font-brand text-xs tabular-nums text-espresso">
                           {client.last_visit ? (
-                            <span className="bidi-ltr">{client.last_visit}</span>
+                            <span className="bidi-ltr">
+                              {toArabicDigits(client.last_visit)}
+                            </span>
                           ) : (
                             "لا توجد زيارات"
                           )}
@@ -318,19 +323,21 @@ export function ClientsDirectory({ initialClients }: ClientsDirectoryProps) {
                             <Badge variant="neutral">مؤرشف</Badge>
                           )}
                         </div>
-                        <p className="flex items-center gap-1.5 text-xs text-espresso">
-                          <Phone className="size-3.5 text-gold" />
-                          <span className="bidi-ltr">{client.mobile_number}</span>
+                        <p className="flex items-center gap-1.5 font-brand text-xs tabular-nums text-espresso">
+                          <Phone className="size-3.5 text-gold" aria-hidden="true" />
+                          <span className="bidi-ltr">
+                            {toArabicDigits(client.mobile_number)}
+                          </span>
                         </p>
                         {client.email && (
                           <p className="flex items-center gap-1.5 text-xs text-taupe-ink">
-                            <Mail className="size-3.5 text-taupe-ink" />
+                            <Mail className="size-3.5 text-taupe-ink" aria-hidden="true" />
                             <span className="bidi-ltr">{client.email}</span>
                           </p>
                         )}
                       </div>
-                      <Badge variant="default">
-                        {client.total_appointments} مواعيد
+                      <Badge variant="default" className="font-brand tabular-nums">
+                        {toArabicDigits(client.total_appointments)} مواعيد
                       </Badge>
                     </div>
 

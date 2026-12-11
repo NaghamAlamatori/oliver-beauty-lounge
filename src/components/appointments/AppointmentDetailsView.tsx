@@ -20,6 +20,7 @@ import { Badge } from "@/components/ui/badge";
 import { Dialog } from "@/components/ui/dialog";
 import { CurrencyText } from "@/components/ui/CurrencyText";
 import { broadcastSalonChange } from "@/hooks/useSalonRealtime";
+import { toArabicDigits } from "@/lib/utils";
 import type {
   AppointmentStatus,
   AppointmentWithRelations,
@@ -248,8 +249,8 @@ export function AppointmentDetailsView({
                     <p className="font-bold text-espresso">
                       {svc.service_name_snapshot}
                     </p>
-                    <p className="text-xs text-taupe-ink">
-                      المدة: {svc.duration_snapshot} دقيقة
+                    <p className="font-brand text-xs tabular-nums text-taupe-ink">
+                      المدة: {toArabicDigits(svc.duration_snapshot)} دقيقة
                     </p>
                   </div>
                   <p className="font-bold text-bronze">
@@ -337,15 +338,16 @@ export function AppointmentDetailsView({
             <CardContent className="space-y-3 text-sm">
               <div className="flex items-center justify-between">
                 <span className="text-taupe-ink">التاريخ</span>
-                <span className="font-bold text-espresso bidi-ltr">
-                  {appointment.appointment_date}
+                <span className="font-brand font-bold tabular-nums text-espresso bidi-ltr">
+                  {toArabicDigits(appointment.appointment_date)}
                 </span>
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-taupe-ink">الوقت</span>
-                <span className="inline-flex items-center gap-1.5 font-bold text-espresso bidi-ltr">
-                  <Clock className="size-3.5 text-gold" />
-                  {appointment.start_time} - {appointment.end_time}
+                <span className="inline-flex items-center gap-1.5 font-brand font-bold tabular-nums text-espresso bidi-ltr">
+                  <Clock className="size-3.5 text-gold" aria-hidden="true" />
+                  {toArabicDigits(appointment.start_time)} -{" "}
+                  {toArabicDigits(appointment.end_time)}
                 </span>
               </div>
               <div className="flex items-center justify-between">
@@ -384,10 +386,10 @@ export function AppointmentDetailsView({
                 </Link>
               </div>
               {appointment.client?.mobile_number && (
-                <div className="flex items-center gap-2 text-espresso">
-                  <Phone className="size-4 text-taupe-ink" />
+                <div className="flex items-center gap-2 font-brand tabular-nums text-espresso">
+                  <Phone className="size-4 text-taupe-ink" aria-hidden="true" />
                   <span className="bidi-ltr">
-                    {appointment.client.mobile_number}
+                    {toArabicDigits(appointment.client.mobile_number)}
                   </span>
                 </div>
               )}
