@@ -248,4 +248,31 @@ export function runMigrations(db: DatabaseSync): void {
       `INSERT OR IGNORE INTO schema_migrations (version, applied_at) VALUES (?, ?)`
     ).run("20261211_0003_pastel_staff_colors", now);
   }
+
+  const pastelV2Mig = db
+    .prepare("SELECT 1 AS applied FROM schema_migrations WHERE version = ?")
+    .get("20261211_0004_refined_pastel_swatches") as { applied?: number } | undefined;
+
+  if (!pastelV2Mig?.applied) {
+    const refineMap: Array<[string, string]> = [
+      ["#F6D2BE", "#F0B78C"],
+      ["#CFE2CE", "#A9C88B"],
+      ["#CDE0EC", "#8FB6DE"],
+      ["#EED9B7", "#E89BAE"],
+      ["#94B7DA", "#8FB6DE"],
+      ["#E5A3B3", "#E89BAE"],
+      ["#A8C686", "#A9C88B"],
+      ["#EBB493", "#F0B78C"],
+      ["#C8ADD9", "#C7AEE0"],
+    ];
+    const updateStaffColor = db.prepare(
+      `UPDATE staff SET calendar_color = ?, updated_at = ? WHERE upper(calendar_color) = ?`
+    );
+    for (const [prevHex, refinedHex] of refineMap) {
+      updateStaffColor.run(refinedHex, now, prevHex);
+    }
+    db.prepare(
+      `INSERT OR IGNORE INTO schema_migrations (version, applied_at) VALUES (?, ?)`
+    ).run("20261211_0004_refined_pastel_swatches", now);
+  }
 }

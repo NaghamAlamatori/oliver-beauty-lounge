@@ -29,102 +29,98 @@ function SidebarContent({
   const { staffLegend } = useShellContext();
 
   return (
-    <div className="flex h-full flex-col justify-between gap-6 p-5">
-      <div className="space-y-6">
-        <div className="flex items-center justify-between gap-2">
+    <div className="flex h-full flex-col justify-between gap-5 p-5">
+      <div className="space-y-5">
+        <div className="border-b border-border/70 pb-4">
           <OliverLogo />
         </div>
 
-        <Link
-          to="/appointments/new"
-          onClick={onNavigate}
-          className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-bronze px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors duration-150 hover:bg-bronze-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
-        >
-          <Plus className="size-4" aria-hidden="true" />
-          <span>موعد جديد</span>
-        </Link>
-
-        <div className="space-y-1.5">
-          <p className="px-2 text-[11px] font-semibold text-taupe-ink">
-            القائمة الرئيسية
-          </p>
-          <nav aria-label="التنقل الرئيسي" className="space-y-1">
-            {MAIN_NAV_ITEMS.map((item) => {
-              const Icon = item.icon;
-              const active = isRouteActive(
-                pathname,
-                item.href,
-                item.matchPrefix
-              );
-              return (
-                <Link
-                  key={item.href}
-                  to={item.href}
-                  onClick={onNavigate}
-                  aria-current={active ? "page" : undefined}
-                  className={cn(
-                    "flex min-h-11 items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2",
-                    active
-                      ? "bg-ivory-active text-bronze shadow-[inset_0_0_0_1px_rgba(167,122,67,0.22)]"
-                      : "text-espresso hover:bg-ivory-soft"
-                  )}
-                >
-                  <Icon
-                    aria-hidden="true"
-                    className={cn(
-                      "size-[18px] shrink-0",
-                      active ? "text-bronze" : "text-taupe-ink"
-                    )}
-                  />
-                  <span>{item.label}</span>
-                </Link>
-              );
-            })}
-            <Link
-              to="/off-days/new"
-              onClick={onNavigate}
-              aria-current={pathname.startsWith("/off-days") ? "page" : undefined}
-              className={cn(
-                "flex min-h-11 items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2",
-                pathname.startsWith("/off-days")
-                  ? "bg-ivory-active text-bronze shadow-[inset_0_0_0_1px_rgba(167,122,67,0.22)]"
-                  : "text-espresso hover:bg-ivory-soft"
-              )}
-            >
-              <CalendarOff
-                aria-hidden="true"
+        <nav aria-label="التنقل الرئيسي" className="space-y-1">
+          {MAIN_NAV_ITEMS.map((item) => {
+            const Icon = item.icon;
+            const active = isRouteActive(
+              pathname,
+              item.href,
+              item.matchPrefix
+            );
+            return (
+              <Link
+                key={item.href}
+                to={item.href}
+                onClick={onNavigate}
+                aria-current={active ? "page" : undefined}
                 className={cn(
-                  "size-[18px] shrink-0",
-                  pathname.startsWith("/off-days")
-                    ? "text-bronze"
-                    : "text-taupe-ink"
+                  "flex min-h-10 items-center gap-3 rounded-xl px-3.5 py-2 text-sm font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2",
+                  active
+                    ? "bg-[#F3E7D7] text-bronze"
+                    : "text-espresso hover:bg-ivory-soft"
                 )}
-              />
-              <span>إضافة يوم عطلة</span>
-            </Link>
-          </nav>
-        </div>
+              >
+                <Icon
+                  aria-hidden="true"
+                  className={cn(
+                    "size-[18px] shrink-0",
+                    active ? "text-bronze" : "text-taupe-ink"
+                  )}
+                />
+                <span>{item.label}</span>
+              </Link>
+            );
+          })}
+          <Link
+            to="/off-days/new"
+            onClick={onNavigate}
+            aria-current={pathname.startsWith("/off-days") ? "page" : undefined}
+            className={cn(
+              "flex min-h-10 items-center gap-3 rounded-xl px-3.5 py-2 text-sm font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2",
+              pathname.startsWith("/off-days")
+                ? "bg-[#F3E7D7] text-bronze"
+                : "text-espresso hover:bg-ivory-soft"
+            )}
+          >
+            <CalendarOff
+              aria-hidden="true"
+              className={cn(
+                "size-[18px] shrink-0",
+                pathname.startsWith("/off-days")
+                  ? "text-bronze"
+                  : "text-taupe-ink"
+              )}
+            />
+            <span>إضافة يوم عطلة</span>
+          </Link>
+        </nav>
       </div>
 
       {staffLegend.length > 0 && (
-        <div className="rounded-2xl border border-border/80 bg-ivory/70 p-3.5">
-          <p className="mb-2.5 text-xs font-bold text-espresso">
-            الموظفون النشطون
-          </p>
-          <ul className="space-y-2">
+        <div className="border-t border-border/70 pt-4">
+          <div className="mb-3 flex items-center justify-between gap-2 px-1">
+            <p className="text-xs font-bold text-espresso">الموظفون</p>
+            <Link
+              to="/staff"
+              onClick={onNavigate}
+              className="text-[11px] font-semibold text-taupe-ink hover:text-bronze focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            >
+              عرض الكل
+            </Link>
+          </div>
+          <ul className="space-y-1.5">
             {staffLegend
               .filter((s) => s.is_active)
               .map((member) => (
-                <li
-                  key={member.id}
-                  className="flex items-center gap-2.5 text-xs font-medium text-espresso"
-                >
-                  <span
-                    className="size-3.5 shrink-0 rounded-full border border-black/10"
-                    style={{ backgroundColor: member.calendar_color }}
-                    aria-hidden="true"
-                  />
-                  <span className="truncate">{member.full_name}</span>
+                <li key={member.id}>
+                  <Link
+                    to={`/staff/${member.id}`}
+                    onClick={onNavigate}
+                    className="flex items-center justify-between gap-2.5 rounded-lg px-2 py-1.5 text-xs font-medium text-espresso transition-colors duration-150 hover:bg-ivory-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                  >
+                    <span className="truncate">{member.full_name}</span>
+                    <span
+                      className="size-3 shrink-0 rounded-full border border-black/10"
+                      style={{ backgroundColor: member.calendar_color }}
+                      aria-hidden="true"
+                    />
+                  </Link>
                 </li>
               ))}
           </ul>
@@ -222,7 +218,7 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
       {/* Desktop + Main Layout */}
       <div className="mx-auto flex min-h-dvh max-w-[1600px] items-stretch">
         {/* Desktop Right Sidebar (>= 1024px) */}
-        <aside className="hidden w-[256px] shrink-0 border-e border-border bg-white lg:block">
+        <aside className="hidden w-[256px] shrink-0 border-e border-border bg-[#FCF9F4] lg:block">
           <div className="sticky top-0 h-dvh overflow-y-auto">
             <SidebarContent />
           </div>

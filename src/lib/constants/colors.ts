@@ -1,14 +1,14 @@
-export const DEFAULT_STAFF_PASTEL_COLOR = "#94B7DA";
+export const DEFAULT_STAFF_PASTEL_COLOR = "#8FB6DE";
 
 export const STAFF_CALENDAR_COLOR_PRESETS = [
-  { name: "وردي باستيل", hex: "#E5A3B3" },
-  { name: "نعناعي باستيل", hex: "#A8C686" },
-  { name: "خوخي باستيل", hex: "#EBB493" },
-  { name: "سماوي باستيل", hex: "#94B7DA" },
-  { name: "لافندر باستيل", hex: "#C8ADD9" },
-  { name: "ليموني كريمي", hex: "#DFC88E" },
+  { name: "وردي باستيل", hex: "#E89BAE" },
+  { name: "نعناعي باستيل", hex: "#A9C88B" },
+  { name: "خوخي باستيل", hex: "#F0B78C" },
+  { name: "سماوي باستيل", hex: "#8FB6DE" },
+  { name: "لافندر باستيل", hex: "#C7AEE0" },
+  { name: "ليموني كريمي", hex: "#E5CE8E" },
   { name: "فيروزي ناعم", hex: "#95C4BD" },
-  { name: "مرجاني باستيل", hex: "#E2A699" },
+  { name: "مرجاني باستيل", hex: "#E4A599" },
 ] as const;
 
 function parseHex(hex: string): [number, number, number] {
@@ -51,11 +51,11 @@ export function getPastelCardStyles(staffHex?: string | null) {
 
   return {
     swatch,
-    cardBg: mixHex(swatch, "#FFFFFF", isAlreadyLight ? 0.65 : 0.30),
+    cardBg: mixHex(swatch, "#FFFFFF", isAlreadyLight ? 0.62 : 0.25),
     cardBorder: isAlreadyLight
       ? mixHex(swatch, "#8A7661", 0.78)
-      : mixHex(swatch, "#FFFFFF", 0.55),
+      : mixHex(swatch, "#FFFFFF", 0.50),
     accentBar: isAlreadyLight ? mixHex(swatch, "#76502D", 0.72) : swatch,
-    accentInk: mixHex(swatch, "#241811", isAlreadyLight ? 0.25 : 0.32),
+    accentInk: mixHex(swatch, "#241811", isAlreadyLight ? 0.25 : 0.30),
   };
 }

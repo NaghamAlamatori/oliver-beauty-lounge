@@ -23,13 +23,13 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock,
+  Coins,
   Plus,
   Search,
-  UserCheck,
   Users,
   X,
 } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { useShellContext } from "@/components/layout/ShellContext";
@@ -358,20 +358,19 @@ export function SalonCalendarDashboard({
 
       return (
         <div
-          className="flex h-full w-full flex-col justify-start gap-1 overflow-hidden rounded-lg px-2.5 py-1.5 text-start leading-snug text-espresso"
+          className="flex h-full w-full flex-col justify-start gap-0.5 overflow-hidden rounded-[9px] px-2.5 py-1.5 text-start leading-snug text-espresso"
           style={{
             backgroundColor: isCancelled ? "#F3EFEA" : palette.cardBg,
-            borderInlineStartWidth: "3px",
-            borderInlineStartColor: isCancelled ? "#B8ACA0" : palette.accentBar,
           }}
         >
           <div className="flex items-center justify-between gap-1">
             <span
-              className="truncate text-[10px] font-bold"
+              className="truncate text-[10px] font-semibold tabular-nums"
               style={{ color: isCancelled ? "#6B5B4A" : palette.accentInk }}
             >
-              <span className="bidi-ltr">{appt.start_time}</span> •{" "}
-              {appt.staff?.full_name}
+              <span className="bidi-ltr">
+                {appt.start_time} - {appt.end_time}
+              </span>
             </span>
             {appt.status !== "scheduled" && (
               <span
@@ -389,7 +388,7 @@ export function SalonCalendarDashboard({
           </p>
           <p className="truncate pb-0.5 text-[10px] font-medium text-taupe-ink">
             {firstService}
-            {extraCount > 0 ? ` + ${extraCount} خدمات` : ""}
+            {extraCount > 0 ? ` + ${extraCount}` : ""} • {appt.staff?.full_name}
           </p>
         </div>
       );
@@ -424,15 +423,17 @@ export function SalonCalendarDashboard({
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <h1 className="text-xl font-bold text-espresso sm:text-2xl">
-            لوحة المواعيد
+            <span className="font-brand text-gold-ink">OLIVER BEAUTY LOUNGE</span>
+            <span className="mx-1.5 text-taupe-ink">•</span>
+            <span>لوحة المواعيد</span>
           </h1>
-          <p className="mt-0.5 text-xs text-taupe-ink sm:text-sm">
-            {todayFormattedHeader}
+          <p className="mt-0.5 text-xs text-taupe-ink tabular-nums sm:text-sm">
+            اليوم • {todayFormattedHeader}
           </p>
         </div>
 
         <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
-          <div className="relative w-full sm:w-80 lg:w-96">
+          <div className="relative w-full sm:w-72 lg:w-80">
             <Search
               className="pointer-events-none absolute top-1/2 start-3.5 size-4 -translate-y-1/2 text-taupe-ink"
               aria-hidden="true"
@@ -440,7 +441,7 @@ export function SalonCalendarDashboard({
             <Input
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="بحث بالاسم أو رقم الهاتف أو الموظف..."
+              placeholder="بحث عن عميل أو موعد..."
               className="bg-white ps-10 pe-9"
               aria-label="بحث في المواعيد"
             />
@@ -448,10 +449,10 @@ export function SalonCalendarDashboard({
               <button
                 type="button"
                 onClick={() => setSearchQuery("")}
-                className="absolute top-1/2 end-2.5 flex size-7 -translate-y-1/2 items-center justify-center rounded-lg text-taupe-ink hover:bg-ivory-soft cursor-pointer"
+                className="absolute top-1/2 end-2.5 flex size-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg text-taupe-ink hover:bg-ivory-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                 aria-label="مسح البحث"
               >
-                <X className="size-3.5" />
+                <X className="size-3.5" aria-hidden="true" />
               </button>
             )}
           </div>
@@ -459,16 +460,16 @@ export function SalonCalendarDashboard({
           <div className="flex items-center gap-2">
             <Link
               to="/off-days/new"
-              className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-champagne bg-white px-3.5 py-2 text-xs font-semibold text-espresso transition-colors hover:bg-ivory-soft sm:flex-none sm:text-sm"
+              className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-champagne bg-white px-3.5 py-2 text-xs font-semibold text-espresso transition-colors duration-150 hover:bg-ivory-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 sm:flex-none sm:text-sm"
             >
-              <CalendarOff className="size-4 text-taupe-ink" />
+              <CalendarOff className="size-4 text-taupe-ink" aria-hidden="true" />
               <span>يوم عطلة</span>
             </Link>
             <Link
               to="/appointments/new"
-              className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-bronze px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-bronze-hover sm:flex-none sm:text-sm"
+              className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-bronze px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors duration-150 hover:bg-bronze-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 sm:flex-none sm:text-sm"
             >
-              <Plus className="size-4" />
+              <Plus className="size-4" aria-hidden="true" />
               <span>موعد جديد</span>
             </Link>
           </div>
@@ -477,80 +478,86 @@ export function SalonCalendarDashboard({
 
       {/* KPI Summary Cards */}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
-        <Card>
-          <CardHeader className="p-4 pb-1.5">
-            <CardTitle className="text-xs font-medium text-taupe-ink">
-              مواعيد اليوم
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="p-4 pt-0">
-            <p className="text-2xl font-bold tabular-nums text-espresso">
-              {stats.todayAppointmentsCount}
-            </p>
-            <p className="mt-1 text-[11px] font-medium text-gold-ink">
-              الجدول اليومي
-            </p>
-          </CardContent>
+        <Card className="p-4">
+          <div className="flex items-center justify-between gap-3">
+            <div className="min-w-0 space-y-0.5">
+              <p className="text-2xl font-bold tabular-nums text-espresso">
+                {stats.todayAppointmentsCount}
+              </p>
+              <p className="text-xs font-semibold text-taupe-ink">مواعيد اليوم</p>
+              <p className="text-[11px] font-medium text-gold-ink">
+                الجدول اليومي
+              </p>
+            </div>
+            <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[#F9EAE4] text-[#9E5B52]">
+              <CalendarDays className="size-5" aria-hidden="true" />
+            </div>
+          </div>
         </Card>
 
-        <Card>
-          <CardHeader className="p-4 pb-1.5">
-            <CardTitle className="text-xs font-medium text-taupe-ink">
-              عملاء جدد
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="p-4 pt-0">
-            <p className="text-2xl font-bold tabular-nums text-espresso">
-              {stats.newClientsThisWeek}
-            </p>
-            <Link
-              to="/clients"
-              className="mt-1 inline-flex items-center gap-1 text-[11px] font-medium text-gold-ink hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-            >
-              <Users className="size-3" aria-hidden="true" />
-              <span>هذا الأسبوع</span>
-            </Link>
-          </CardContent>
+        <Card className="p-4">
+          <div className="flex items-center justify-between gap-3">
+            <div className="min-w-0 space-y-0.5">
+              <p className="text-2xl font-bold tabular-nums text-espresso">
+                {stats.newClientsThisWeek}
+              </p>
+              <p className="text-xs font-semibold text-taupe-ink">عملاء جدد</p>
+              <Link
+                to="/clients"
+                className="inline-flex items-center gap-1 text-[11px] font-medium text-gold-ink hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              >
+                <span>هذا الأسبوع</span>
+              </Link>
+            </div>
+            <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[#F3EAE0] text-bronze">
+              <Users className="size-5" aria-hidden="true" />
+            </div>
+          </div>
         </Card>
 
-        <Card>
-          <CardHeader className="p-4 pb-1.5">
-            <CardTitle className="text-xs font-medium text-taupe-ink">
-              الإيرادات المتوقعة
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="p-4 pt-0">
-            <p className="text-xl font-bold tabular-nums text-espresso sm:text-2xl">
-              <CurrencyText
-                amount={stats.expectedTodayRevenue}
-                symbol={settings.currency_symbol}
-                symbolClassName="text-taupe-ink"
-              />
-            </p>
-            <p className="mt-1 text-[11px] font-medium text-gold-ink">
-              مواعيد اليوم بعد الخصم
-            </p>
-          </CardContent>
+        <Card className="p-4">
+          <div className="flex items-center justify-between gap-3">
+            <div className="min-w-0 space-y-0.5">
+              <p className="text-xl font-bold tabular-nums text-espresso sm:text-2xl">
+                <CurrencyText
+                  amount={stats.expectedTodayRevenue}
+                  symbol={settings.currency_symbol}
+                  symbolClassName="text-taupe-ink"
+                />
+              </p>
+              <p className="text-xs font-semibold text-taupe-ink">
+                الإيرادات المتوقعة
+              </p>
+              <p className="text-[11px] font-medium text-gold-ink">
+                مواعيد اليوم بعد الخصم
+              </p>
+            </div>
+            <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[#F6EEDB] text-gold-ink">
+              <Coins className="size-5" aria-hidden="true" />
+            </div>
+          </div>
         </Card>
 
-        <Card>
-          <CardHeader className="p-4 pb-1.5">
-            <CardTitle className="text-xs font-medium text-taupe-ink">
-              الموظفون بإجازة
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="p-4 pt-0">
-            <p className="text-2xl font-bold tabular-nums text-espresso">
-              {stats.staffOffTodayCount}
-            </p>
-            <Link
-              to="/staff"
-              className="mt-1 inline-flex items-center gap-1 text-[11px] font-medium text-gold hover:underline"
-            >
-              <UserCheck className="size-3" />
-              <span>اليوم</span>
-            </Link>
-          </CardContent>
+        <Card className="p-4">
+          <div className="flex items-center justify-between gap-3">
+            <div className="min-w-0 space-y-0.5">
+              <p className="text-2xl font-bold tabular-nums text-espresso">
+                {stats.staffOffTodayCount}
+              </p>
+              <p className="text-xs font-semibold text-taupe-ink">
+                الموظفون بإجازة
+              </p>
+              <Link
+                to="/staff"
+                className="inline-flex items-center gap-1 text-[11px] font-medium text-gold-ink hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              >
+                <span>اليوم</span>
+              </Link>
+            </div>
+            <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[#F4E7EA] text-[#8E5763]">
+              <CalendarOff className="size-5" aria-hidden="true" />
+            </div>
+          </div>
         </Card>
       </div>
 
@@ -766,7 +773,7 @@ export function SalonCalendarDashboard({
                             <Link
                               key={appt.id}
                               to={`/appointments/${appt.id}`}
-                              className="block rounded-xl border p-3.5 shadow-xs transition-colors duration-150"
+                              className="block rounded-xl border p-3.5 transition-colors duration-150"
                               style={{
                                 backgroundColor: isCancelled
                                   ? "#F3EFEA"
@@ -774,10 +781,6 @@ export function SalonCalendarDashboard({
                                 borderColor: isCancelled
                                   ? "#D8CFC3"
                                   : palette.cardBorder,
-                                borderInlineStartWidth: "3px",
-                                borderInlineStartColor: isCancelled
-                                  ? "#B8ACA0"
-                                  : palette.accentBar,
                               }}
                             >
                               <div className="flex items-start justify-between gap-2">
