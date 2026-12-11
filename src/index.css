@@ -102,7 +102,7 @@
 .oliver-fc {
   --fc-classic-primary: #76502D;
   --fc-classic-primary-foreground: #FFFFFF;
-  --fc-classic-event: #A77A43;
+  --fc-classic-event: transparent;
   --fc-classic-event-contrast: #3A2A1D;
   --fc-classic-highlight: rgba(219, 199, 182, 0.35);
   --fc-classic-today: rgba(240, 228, 210, 0.45);
@@ -167,17 +167,17 @@
   background-color: rgba(243, 233, 218, 0.55);
 }
 
-.oliver-fc .fc-event {
+.oliver-fc .oliver-fc-event {
   border-radius: 10px;
   border-width: 1px;
-  background-color: transparent;
-  color: #3A2A1D;
+  border-style: solid;
   box-shadow: none;
+  padding: 0;
   cursor: pointer;
   overflow: hidden;
 }
 
-.oliver-fc .fc-timegrid-event .fc-event-main {
+.oliver-fc .oliver-fc-event > div {
   padding: 0;
 }
 

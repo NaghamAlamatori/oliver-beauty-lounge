@@ -241,17 +241,23 @@ export function SalonCalendarDashboard({
     const apptEvents: EventInput[] = filteredAppointments.map((appt) => {
       const palette = getPastelCardStyles(appt.staff?.calendar_color);
       const isCancelled = appt.status === "cancelled";
+      const cardBg = isCancelled ? "#F3EFEA" : palette.cardBg;
+      const cardBorder = isCancelled ? "#D8CFC3" : palette.cardBorder;
       return {
         id: `appt:${appt.id}`,
         title: appt.client?.full_name ?? "عميل",
         start: `${appt.appointment_date}T${appt.start_time}:00`,
         end: `${appt.appointment_date}T${appt.end_time}:00`,
-        backgroundColor: isCancelled ? "#F3EFEA" : palette.cardBg,
-        borderColor: isCancelled ? "#D8CFC3" : palette.cardBorder,
+        color: cardBg,
+        backgroundColor: cardBg,
+        borderColor: cardBorder,
         textColor: "#3A2A1D",
+        classNames: ["oliver-fc-event"],
         extendedProps: {
           kind: "appointment",
           appointment: appt,
+          cardBg,
+          cardBorder,
         },
       };
     });
@@ -262,12 +268,16 @@ export function SalonCalendarDashboard({
       start: off.start_date,
       end: addDaysToIsoDate(off.end_date, 1),
       allDay: true,
+      color: "#E8DDCE",
       backgroundColor: "#E8DDCE",
-      borderColor: "#8A7661",
+      borderColor: "#D2C4B0",
       textColor: "#3A2A1D",
+      classNames: ["oliver-fc-event"],
       extendedProps: {
         kind: "offday",
         offDay: off,
+        cardBg: "#E8DDCE",
+        cardBorder: "#D2C4B0",
       },
     }));
 
@@ -333,11 +343,11 @@ export function SalonCalendarDashboard({
 
     if (props.kind === "offday" && props.offDay) {
       return (
-        <div className="flex h-full w-full flex-col gap-0.5 rounded-lg bg-[#E8DDCE] px-2 py-1.5 text-start leading-snug text-espresso">
-          <span className="text-[11px] font-bold text-espresso">
+        <div className="flex h-full w-full flex-col gap-0.5 px-2.5 py-1.5 text-start leading-snug text-espresso">
+          <span className="truncate text-[11px] font-bold text-espresso">
             إجازة • {props.offDay.staff?.full_name ?? "موظف"}
           </span>
-          <span className="text-[10px] font-medium text-taupe-ink">
+          <span className="truncate font-brand text-[10px] font-medium tabular-nums text-taupe-ink">
             يوم عطلة ({props.offDay.start_date}
             {props.offDay.end_date !== props.offDay.start_date
               ? ` ← ${props.offDay.end_date}`
@@ -357,20 +367,15 @@ export function SalonCalendarDashboard({
       const statusBadge = STATUS_BADGE_MAP[appt.status];
 
       return (
-        <div
-          className="flex h-full w-full flex-col justify-start gap-0.5 overflow-hidden rounded-[9px] px-2.5 py-1.5 text-start leading-snug text-espresso"
-          style={{
-            backgroundColor: isCancelled ? "#F3EFEA" : palette.cardBg,
-          }}
-        >
+        <div className="flex h-full w-full flex-col justify-start gap-0.5 overflow-hidden px-2 py-1.5 text-start leading-snug text-espresso">
           <div className="flex items-center justify-between gap-1">
             <span
-              className="truncate text-[10px] font-semibold tabular-nums"
+              className="font-brand block min-w-0 truncate text-[10px] font-semibold tabular-nums"
               style={{ color: isCancelled ? "#6B5B4A" : palette.accentInk }}
             >
-              <span className="bidi-ltr">
+              <bdi dir="ltr">
                 {appt.start_time} - {appt.end_time}
-              </span>
+              </bdi>
             </span>
             {appt.status !== "scheduled" && (
               <span
@@ -423,8 +428,6 @@ export function SalonCalendarDashboard({
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <h1 className="text-xl font-bold text-espresso sm:text-2xl">
-            <span className="font-brand text-gold-ink">OLIVER BEAUTY LOUNGE</span>
-            <span className="mx-1.5 text-taupe-ink">•</span>
             <span>لوحة المواعيد</span>
           </h1>
           <p className="mt-0.5 text-xs text-taupe-ink tabular-nums sm:text-sm">
@@ -846,6 +849,23 @@ export function SalonCalendarDashboard({
                 headerToolbar={false}
                 events={events}
                 eventContent={renderEventContent}
+                eventDidMount={(info) => {
+                  const bg = info.event.extendedProps?.cardBg as
+                    | string
+                    | undefined;
+                  const border = info.event.extendedProps?.cardBorder as
+                    | string
+                    | undefined;
+                  if (bg) {
+                    info.el.style.setProperty("--fc-event-color", bg);
+                    info.el.style.backgroundColor = bg;
+                  }
+                  if (border) {
+                    info.el.style.borderColor = border;
+                  }
+                  info.el.style.borderRadius = "10px";
+                }}
+                slotEventOverlap={false}
                 dateClick={handleDateClick}
                 eventClick={handleEventClick}
                 datesSet={handleDatesSet}
