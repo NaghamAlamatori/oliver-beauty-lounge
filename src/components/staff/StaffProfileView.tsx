@@ -174,7 +174,6 @@ export function StaffProfileView({
               <CurrencyText
                 amount={stats.totalRevenue}
                 symbol={settings.currency_symbol}
-                symbolClassName="text-taupe-ink"
               />
             </p>
           </CardContent>

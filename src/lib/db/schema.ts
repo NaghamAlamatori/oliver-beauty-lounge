@@ -232,7 +232,7 @@ export function runMigrations(db: DatabaseSync): void {
 
   if (!pastelMig?.applied) {
     const legacyToPastel: Array<[string, string]> = [
-      ["#76502D", "#94B7DA"],
+      ["#76502d", "#94B7DA"],
       ["#A77A43", "#E5A3B3"],
       ["#8C7A5B", "#A8C686"],
       ["#9C6B4E", "#EBB493"],

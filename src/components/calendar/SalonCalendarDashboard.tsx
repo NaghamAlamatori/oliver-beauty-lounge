@@ -241,23 +241,17 @@ export function SalonCalendarDashboard({
     const apptEvents: EventInput[] = filteredAppointments.map((appt) => {
       const palette = getPastelCardStyles(appt.staff?.calendar_color);
       const isCancelled = appt.status === "cancelled";
-      const cardBg = isCancelled ? "#F3EFEA" : palette.cardBg;
-      const cardBorder = isCancelled ? "#D8CFC3" : palette.cardBorder;
       return {
         id: `appt:${appt.id}`,
         title: appt.client?.full_name ?? "عميل",
         start: `${appt.appointment_date}T${appt.start_time}:00`,
         end: `${appt.appointment_date}T${appt.end_time}:00`,
-        color: cardBg,
-        backgroundColor: cardBg,
-        borderColor: cardBorder,
+        backgroundColor: isCancelled ? "#F3EFEA" : palette.cardBg,
+        borderColor: isCancelled ? "#D8CFC3" : palette.cardBorder,
         textColor: "#3A2A1D",
-        classNames: ["oliver-fc-event"],
         extendedProps: {
           kind: "appointment",
           appointment: appt,
-          cardBg,
-          cardBorder,
         },
       };
     });
@@ -268,16 +262,12 @@ export function SalonCalendarDashboard({
       start: off.start_date,
       end: addDaysToIsoDate(off.end_date, 1),
       allDay: true,
-      color: "#E8DDCE",
       backgroundColor: "#E8DDCE",
-      borderColor: "#D2C4B0",
+      borderColor: "#8A7661",
       textColor: "#3A2A1D",
-      classNames: ["oliver-fc-event"],
       extendedProps: {
         kind: "offday",
         offDay: off,
-        cardBg: "#E8DDCE",
-        cardBorder: "#D2C4B0",
       },
     }));
 
@@ -343,11 +333,11 @@ export function SalonCalendarDashboard({
 
     if (props.kind === "offday" && props.offDay) {
       return (
-        <div className="flex h-full w-full flex-col gap-0.5 px-2.5 py-1.5 text-start leading-snug text-espresso">
-          <span className="truncate text-[11px] font-bold text-espresso">
+        <div className="flex h-full w-full flex-col gap-0.5 rounded-lg bg-[#E8DDCE] px-2 py-1.5 text-start leading-snug text-espresso">
+          <span className="text-[11px] font-bold text-espresso">
             إجازة • {props.offDay.staff?.full_name ?? "موظف"}
           </span>
-          <span className="truncate font-brand text-[10px] font-medium tabular-nums text-taupe-ink">
+          <span className="text-[10px] font-medium text-taupe-ink">
             يوم عطلة ({props.offDay.start_date}
             {props.offDay.end_date !== props.offDay.start_date
               ? ` ← ${props.offDay.end_date}`
@@ -367,15 +357,20 @@ export function SalonCalendarDashboard({
       const statusBadge = STATUS_BADGE_MAP[appt.status];
 
       return (
-        <div className="flex h-full w-full flex-col justify-start gap-0.5 overflow-hidden px-2 py-1.5 text-start leading-snug text-espresso">
+        <div
+          className="flex h-full w-full flex-col justify-start gap-0.5 overflow-hidden rounded-[9px] px-2.5 py-1.5 text-start leading-snug text-espresso"
+          style={{
+            backgroundColor: isCancelled ? "#F3EFEA" : palette.cardBg,
+          }}
+        >
           <div className="flex items-center justify-between gap-1">
             <span
-              className="font-brand block min-w-0 truncate text-[10px] font-semibold tabular-nums"
+              className="truncate text-[10px] font-semibold tabular-nums"
               style={{ color: isCancelled ? "#6B5B4A" : palette.accentInk }}
             >
-              <bdi dir="ltr">
+              <span className="bidi-ltr">
                 {appt.start_time} - {appt.end_time}
-              </bdi>
+              </span>
             </span>
             {appt.status !== "scheduled" && (
               <span
@@ -849,23 +844,6 @@ export function SalonCalendarDashboard({
                 headerToolbar={false}
                 events={events}
                 eventContent={renderEventContent}
-                eventDidMount={(info) => {
-                  const bg = info.event.extendedProps?.cardBg as
-                    | string
-                    | undefined;
-                  const border = info.event.extendedProps?.cardBorder as
-                    | string
-                    | undefined;
-                  if (bg) {
-                    info.el.style.setProperty("--fc-event-color", bg);
-                    info.el.style.backgroundColor = bg;
-                  }
-                  if (border) {
-                    info.el.style.borderColor = border;
-                  }
-                  info.el.style.borderRadius = "10px";
-                }}
-                slotEventOverlap={false}
                 dateClick={handleDateClick}
                 eventClick={handleEventClick}
                 datesSet={handleDatesSet}

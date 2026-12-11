@@ -89,7 +89,7 @@ test("Phase 1: staff, client duplicate protection, services, appointments, confl
   // 1. Staff CRUD
   const staff1 = createStaff({
     full_name: "سارة العتيبي",
-    calendar_color: "#76502D",
+    calendar_color: "#76502d",
     mobile_number: "0551001001",
   });
   const staff2 = createStaff({

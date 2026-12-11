@@ -14,17 +14,17 @@ export function CurrencyText({
   className,
 }: CurrencyTextProps) {
   const safe = Number.isFinite(amount) ? amount : 0;
-  const formatted = new Intl.NumberFormat("ar-SY", {
+  const formatted = new Intl.NumberFormat("ar-SA-u-nu-latn", {
     minimumFractionDigits: safe % 1 === 0 ? 0 : 2,
     maximumFractionDigits: 2,
   }).format(safe);
 
   return (
-    <span className={cn("inline-flex items-baseline gap-1 tabular-nums", className)}>
+    <span className={cn("font-brand inline-flex items-baseline gap-1 tabular-nums", className)}>
       <span>{formatted}</span>
       <span
         className={cn(
-          "text-[0.55em] font-semibold leading-none",
+          "font-sans text-[0.55em] font-semibold leading-none",
           symbolClassName
         )}
       >

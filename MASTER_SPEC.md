@@ -16,8 +16,8 @@ An internal, single-operator salon management web application for **OLIVER BEAUT
 | `--color-champagne` | Champagne Beige | `#DBC7B6` | Subtle borders, secondary accents, active pills |
 | `--color-ivory` | Warm Ivory | `#F7F1E8` | Global page background, warm surfaces |
 | `--color-gold` | Metallic Gold | `#A77A43` | Important accents, highlights, icons |
-| `--color-bronze` | Deep Bronze | `#76502D` | Primary actions, active states, hover accents |
-| `--color-espresso` | Dark Espresso | `#3A2A1D` | Primary readable text & headings |
+| `--color-bronze` | Deep Bronze | `#76502d` | Primary actions, active states, hover accents |
+| `--color-espresso` | Dark Espresso | `#76502d` | Primary readable text & headings |
 | `--color-taupe` | Soft Taupe | `#8A7661` | Secondary labels, muted metadata, placeholders |
 | `--color-offday` | Off-day Neutral | `#D8CFC3` | Staff off-day blocks & neutral badges |
 | `--color-white` | White | `#FFFFFF` | Primary cards, dialogs, elevated panels |

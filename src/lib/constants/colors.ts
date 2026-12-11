@@ -55,7 +55,7 @@ export function getPastelCardStyles(staffHex?: string | null) {
     cardBorder: isAlreadyLight
       ? mixHex(swatch, "#8A7661", 0.78)
       : mixHex(swatch, "#FFFFFF", 0.50),
-    accentBar: isAlreadyLight ? mixHex(swatch, "#76502D", 0.72) : swatch,
+    accentBar: isAlreadyLight ? mixHex(swatch, "#76502d", 0.72) : swatch,
     accentInk: mixHex(swatch, "#241811", isAlreadyLight ? 0.25 : 0.30),
   };
 }

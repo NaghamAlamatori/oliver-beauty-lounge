@@ -274,7 +274,6 @@ export function ReportsDashboard({
               <CurrencyText
                 amount={summary.totalRevenue}
                 symbol={settings.currency_symbol}
-                symbolClassName="text-taupe-ink"
               />
             </p>
           </CardContent>
@@ -291,7 +290,6 @@ export function ReportsDashboard({
               <CurrencyText
                 amount={summary.totalDiscounts}
                 symbol={settings.currency_symbol}
-                symbolClassName="text-taupe-ink"
               />
             </p>
           </CardContent>

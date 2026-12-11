@@ -207,7 +207,6 @@ export function ClientProfileView({
               <CurrencyText
                 amount={stats.totalSpent}
                 symbol={settings.currency_symbol}
-                symbolClassName="text-taupe-ink"
               />
             </p>
           </CardContent>
