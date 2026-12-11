@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "concurrently -n api,web \"node --import ./server/register-alias.mjs --watch server/index.ts\" \"vite\"",
+    "dev": "concurrently -k -n api,web \"node --import ./server/register-alias.mjs --watch server/index.ts\" \"vite\"",
     "dev:api": "node --import ./server/register-alias.mjs server/index.ts",
     "build": "vite build",
     "start": "node --import ./server/register-alias.mjs server/index.ts",
