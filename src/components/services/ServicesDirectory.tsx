@@ -1,7 +1,4 @@
-"use client";
-
 import * as React from "react";
-import { useRouter } from "next/navigation";
 import {
   Archive,
   ArchiveRestore,
@@ -32,7 +29,6 @@ export function ServicesDirectory({
   initialServices: Service[];
   settings: SalonSettings;
 }) {
-  const router = useRouter();
   const [services, setServices] = React.useState<Service[]>(initialServices);
   const [searchQuery, setSearchQuery] = React.useState("");
   const [showArchived, setShowArchived] = React.useState(true);
@@ -125,7 +121,6 @@ export function ServicesDirectory({
       await reloadServices();
       broadcastSalonChange("services");
       setDialogOpen(false);
-      router.refresh();
     } catch {
       setFormError("تعذر الاتصال بالخادم.");
     } finally {
@@ -144,7 +139,6 @@ export function ServicesDirectory({
       if (res.ok) {
         await reloadServices();
         broadcastSalonChange("services");
-        router.refresh();
       }
     } finally {
       setTogglingId(null);

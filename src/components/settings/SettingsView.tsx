@@ -1,7 +1,4 @@
-"use client";
-
 import * as React from "react";
-import { useRouter } from "next/navigation";
 import {
   CheckCircle2,
   DatabaseBackup,
@@ -29,8 +26,6 @@ export function SettingsView({
   initialSettings: SalonSettings;
   initialStaff: Staff[];
 }) {
-  const router = useRouter();
-
   const [loungeName, setLoungeName] = React.useState(
     initialSettings.lounge_name
   );
@@ -79,7 +74,6 @@ export function SettingsView({
 
       broadcastSalonChange("settings");
       setSuccessMsg("تم حفظ إعدادات الصالون بنجاح.");
-      router.refresh();
     } catch {
       setErrorMsg("تعذر الاتصال بالخادم.");
     } finally {
@@ -102,7 +96,6 @@ export function SettingsView({
       });
       if (res.ok) {
         broadcastSalonChange("staff");
-        router.refresh();
       }
     } finally {
       setSavingStaffId(null);

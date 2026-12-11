@@ -11,22 +11,26 @@
 - **التقارير والإعدادات:** إحصائيات الإيرادات من المواعيد المكتملة فقط، تصدير CSV/Excel، وإعدادات العملة والمنطقة الزمنية وساعات العمل والنسخ الاحتياطي.
 
 ## المكدس التقني
-- **الواجهة الأمامية:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, Lucide Icons, FullCalendar Standard
-- **قاعدة البيانات والخلفية:** SQLite (`node:sqlite` في Node.js 24+) عبر طبقة وصول خادمية آمنة + تحديثات فورية (SSE + BroadcastChannel)
+- **الواجهة الأمامية:** React 19 (SPA عبر Vite + React Router), TypeScript, Tailwind CSS v4, Lucide Icons, FullCalendar Standard
+- **قاعدة البيانات والخلفية:** خادم Node.js 24+ مع SQLite (`node:sqlite`) عبر طبقة وصول خادمية آمنة + تحديثات فورية (SSE + BroadcastChannel)
 
 ## التشغيل المحلي
 1. تأكد من استخدام Node.js 24+:
    ```bash
    node -v
    ```
-2. انسخ ملف البيئة (اختياري):
-   ```bash
-   cp .env.example .env.local
-   ```
-3. ثبّت الحزم وشغّل الخادم:
+2. ثبّت الحزم:
    ```bash
    npm install
+   ```
+3. شغّل الخادم والواجهة (وضع التطوير):
+   ```bash
    npm run dev
+   ```
+   أو ابنِ الواجهة وشغّل الإنتاج مباشرة:
+   ```bash
+   npm run build
+   npm run start
    ```
    يتم إنشاء قاعدة البيانات `data/oliver-beauty-lounge.db` وتهيئتها تلقائياً عند التشغيل الأول.
 

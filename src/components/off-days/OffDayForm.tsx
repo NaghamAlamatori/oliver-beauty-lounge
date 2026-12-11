@@ -1,8 +1,5 @@
-"use client";
-
 import * as React from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { Link, useNavigate } from "react-router-dom";
 import { AlertTriangle, CalendarOff, Loader2, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -37,7 +34,7 @@ export function OffDayForm({
   onCancel,
   embedded = false,
 }: OffDayFormProps) {
-  const router = useRouter();
+  const navigate = useNavigate();
   const isEditing = Boolean(existingOffDay);
 
   const todayFallback = React.useMemo(
@@ -138,8 +135,7 @@ export function OffDayForm({
       }
 
       broadcastSalonChange("off_days");
-      router.push("/");
-      router.refresh();
+      navigate("/");
     } catch {
       setErrorMessage("حدث خطأ أثناء الاتصال بالخادم.");
     } finally {
@@ -162,8 +158,7 @@ export function OffDayForm({
         return;
       }
       broadcastSalonChange("off_days");
-      router.push("/");
-      router.refresh();
+      navigate("/");
     } catch {
       setErrorMessage("حدث خطأ أثناء حذف يوم العطلة.");
     } finally {
@@ -266,7 +261,7 @@ export function OffDayForm({
                       )
                     </span>
                     <Link
-                      href={`/appointments/${c.id}`}
+                      to={`/appointments/${c.id}`}
                       className="font-bold text-bronze underline"
                     >
                       عرض / تعديل الموعد
@@ -301,7 +296,7 @@ export function OffDayForm({
           <Button
             type="button"
             variant="secondary"
-            onClick={() => (onCancel ? onCancel() : router.push("/"))}
+            onClick={() => (onCancel ? onCancel() : navigate("/"))}
           >
             إلغاء
           </Button>

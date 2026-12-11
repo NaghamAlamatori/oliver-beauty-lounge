@@ -1,8 +1,5 @@
-"use client";
-
 import * as React from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Link, useLocation } from "react-router-dom";
 import { CalendarOff, Menu, Plus, X } from "lucide-react";
 import { MAIN_NAV_ITEMS } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
@@ -28,7 +25,7 @@ function SidebarContent({
 }: {
   onNavigate?: () => void;
 }) {
-  const pathname = usePathname();
+  const { pathname } = useLocation();
   const { staffLegend } = useShellContext();
 
   return (
@@ -39,7 +36,7 @@ function SidebarContent({
         </div>
 
         <Link
-          href="/appointments/new"
+          to="/appointments/new"
           onClick={onNavigate}
           className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-bronze px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-bronze-hover"
         >
@@ -62,7 +59,7 @@ function SidebarContent({
               return (
                 <Link
                   key={item.href}
-                  href={item.href}
+                  to={item.href}
                   onClick={onNavigate}
                   className={cn(
                     "flex min-h-11 items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors",
@@ -82,7 +79,7 @@ function SidebarContent({
               );
             })}
             <Link
-              href="/off-days/new"
+              to="/off-days/new"
               onClick={onNavigate}
               className={cn(
                 "flex min-h-11 items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors",
@@ -134,7 +131,7 @@ function SidebarContent({
 }
 
 function AppShellInner({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname();
+  const { pathname } = useLocation();
   const [drawerPath, setDrawerPath] = React.useState<string | null>(null);
   const drawerOpen = drawerPath === pathname;
   const openDrawer = () => setDrawerPath(pathname);
@@ -159,7 +156,7 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
         </div>
 
         <Link
-          href="/appointments/new"
+          to="/appointments/new"
           className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-bronze px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-bronze-hover"
         >
           <Plus className="size-4" />
@@ -227,7 +224,7 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
             return (
               <Link
                 key={item.href}
-                href={item.href}
+                to={item.href}
                 className={cn(
                   "flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1 text-[11px] font-semibold transition-colors",
                   active ? "bg-ivory-active text-bronze" : "text-taupe"
@@ -240,7 +237,7 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
           })}
 
           <Link
-            href="/appointments/new"
+            to="/appointments/new"
             className={cn(
               "flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1 text-[11px] font-semibold transition-colors",
               pathname === "/appointments/new"

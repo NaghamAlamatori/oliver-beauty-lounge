@@ -27,22 +27,20 @@ async function waitForServer(url: string, timeoutMs = 20000): Promise<void> {
 }
 
 test.before(async () => {
-  const nextBin = path.resolve(
-    process.cwd(),
-    "node_modules",
-    "next",
-    "dist",
-    "bin",
-    "next"
+  const serverEntry = path.resolve(process.cwd(), "server", "index.ts");
+  serverProc = spawn(
+    process.execPath,
+    ["--import", "./server/register-alias.mjs", serverEntry],
+    {
+      cwd: process.cwd(),
+      env: {
+        ...process.env,
+        PORT: String(PORT),
+        SQLITE_DB_PATH: tempDbPath,
+      },
+      stdio: "pipe",
+    }
   );
-  serverProc = spawn(process.execPath, [nextBin, "start", "-p", String(PORT)], {
-    cwd: process.cwd(),
-    env: {
-      ...process.env,
-      SQLITE_DB_PATH: tempDbPath,
-    },
-    stdio: "pipe",
-  });
   await waitForServer(`${BASE_URL}/api/calendar`);
 });
 

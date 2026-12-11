@@ -1,8 +1,5 @@
-"use client";
-
 import * as React from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { Link, useNavigate } from "react-router-dom";
 import {
   AlertTriangle,
   CalendarClock,
@@ -60,7 +57,7 @@ export function AppointmentForm({
   initialMode = "appointment",
   existingAppointment,
 }: AppointmentFormProps) {
-  const router = useRouter();
+  const navigate = useNavigate();
   const isEditing = Boolean(existingAppointment);
 
   const [mode, setMode] = React.useState<"appointment" | "offday">(
@@ -397,8 +394,7 @@ export function AppointmentForm({
       }
 
       broadcastSalonChange("appointments");
-      router.push(`/appointments/${data.appointment.id}`);
-      router.refresh();
+      navigate(`/appointments/${data.appointment.id}`);
     } catch {
       setErrorMessage("حدث خطأ أثناء حفظ الموعد.");
     } finally {
@@ -458,7 +454,7 @@ export function AppointmentForm({
               staff={staff}
               initialDate={appointmentDate}
               embedded
-              onCancel={() => router.push("/")}
+              onCancel={() => navigate("/")}
             />
           ) : (
             <form onSubmit={handleSubmit} className="space-y-6">
@@ -471,7 +467,7 @@ export function AppointmentForm({
                   <div className="flex items-center gap-2">
                     {selectedClient && (
                       <Link
-                        href={`/clients/${selectedClient.id}`}
+                        to={`/clients/${selectedClient.id}`}
                         className="inline-flex items-center gap-1 text-xs font-semibold text-gold hover:underline"
                       >
                         <ExternalLink className="size-3.5" />
@@ -888,7 +884,7 @@ export function AppointmentForm({
                   type="button"
                   variant="secondary"
                   onClick={() =>
-                    router.push(
+                    navigate(
                       isEditing
                         ? `/appointments/${existingAppointment!.id}`
                         : "/"

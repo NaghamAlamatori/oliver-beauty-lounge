@@ -1,8 +1,5 @@
-"use client";
-
 import * as React from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { Link, useNavigate } from "react-router-dom";
 import FullCalendar, {
   type CalendarRef,
   type DateClickInfo,
@@ -111,7 +108,7 @@ export function SalonCalendarDashboard({
   initialStats,
   initialToday,
 }: SalonCalendarDashboardProps) {
-  const router = useRouter();
+  const navigate = useNavigate();
   const calendarRef = React.useRef<CalendarRef | null>(null);
   const { setStaffLegend } = useShellContext();
 
@@ -281,7 +278,7 @@ export function SalonCalendarDashboard({
     const timeStr = hasTime
       ? info.dateStr.slice(11, 16)
       : settings.work_start_time.slice(0, 5);
-    router.push(`/appointments/new?date=${dateStr}&time=${timeStr}`);
+    navigate(`/appointments/new?date=${dateStr}&time=${timeStr}`);
   };
 
   const handleEventClick = (info: EventClickInfo) => {
@@ -291,9 +288,9 @@ export function SalonCalendarDashboard({
       offDay?: StaffOffDay;
     };
     if (props.kind === "appointment" && props.appointment) {
-      router.push(`/appointments/${props.appointment.id}`);
+      navigate(`/appointments/${props.appointment.id}`);
     } else if (props.kind === "offday" && props.offDay) {
-      router.push(`/off-days/${props.offDay.id}/edit`);
+      navigate(`/off-days/${props.offDay.id}/edit`);
     }
   };
 
@@ -457,14 +454,14 @@ export function SalonCalendarDashboard({
 
           <div className="flex items-center gap-2">
             <Link
-              href="/off-days/new"
+              to="/off-days/new"
               className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-champagne bg-white px-3.5 py-2 text-xs font-semibold text-espresso transition-colors hover:bg-ivory-soft sm:flex-none sm:text-sm"
             >
               <CalendarOff className="size-4 text-taupe" />
               <span>يوم عطلة</span>
             </Link>
             <Link
-              href="/appointments/new"
+              to="/appointments/new"
               className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-bronze px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-bronze-hover sm:flex-none sm:text-sm"
             >
               <Plus className="size-4" />
@@ -503,7 +500,7 @@ export function SalonCalendarDashboard({
               {stats.newClientsThisWeek}
             </p>
             <Link
-              href="/clients"
+              to="/clients"
               className="mt-1 inline-flex items-center gap-1 text-[11px] font-medium text-gold hover:underline"
             >
               <Users className="size-3" />
@@ -542,7 +539,7 @@ export function SalonCalendarDashboard({
               {stats.staffOffTodayCount}
             </p>
             <Link
-              href="/staff"
+              to="/staff"
               className="mt-1 inline-flex items-center gap-1 text-[11px] font-medium text-gold hover:underline"
             >
               <UserCheck className="size-3" />
@@ -711,7 +708,7 @@ export function SalonCalendarDashboard({
                         </p>
                       </div>
                       <Link
-                        href={`/appointments/new?date=${dateStr}&time=${settings.work_start_time.slice(0, 5)}`}
+                        to={`/appointments/new?date=${dateStr}&time=${settings.work_start_time.slice(0, 5)}`}
                         className="inline-flex min-h-11 items-center gap-1 rounded-xl bg-bronze px-3.5 py-2 text-xs font-semibold text-white"
                       >
                         <Plus className="size-3.5" />
@@ -724,7 +721,7 @@ export function SalonCalendarDashboard({
                         {dayOffDays.map((off) => (
                           <Link
                             key={off.id}
-                            href={`/off-days/${off.id}/edit`}
+                            to={`/off-days/${off.id}/edit`}
                             className="flex items-center justify-between rounded-xl border border-taupe/40 bg-offday-surface px-3 py-2.5 text-xs"
                           >
                             <div>
@@ -758,7 +755,7 @@ export function SalonCalendarDashboard({
                           return (
                             <Link
                               key={appt.id}
-                              href={`/appointments/${appt.id}`}
+                              to={`/appointments/${appt.id}`}
                               className="block rounded-xl border border-border bg-white p-3.5 shadow-xs transition-colors hover:bg-ivory-soft/50"
                               style={{
                                 borderInlineStartWidth: "4px",

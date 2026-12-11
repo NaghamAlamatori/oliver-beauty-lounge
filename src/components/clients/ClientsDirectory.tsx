@@ -1,8 +1,5 @@
-"use client";
-
 import * as React from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { Link } from "react-router-dom";
 import {
   AlertCircle,
   Loader2,
@@ -30,7 +27,6 @@ interface ClientsDirectoryProps {
 }
 
 export function ClientsDirectory({ initialClients }: ClientsDirectoryProps) {
-  const router = useRouter();
   const [clients, setClients] =
     React.useState<ClientWithSummary[]>(initialClients);
   const [searchQuery, setSearchQuery] = React.useState("");
@@ -120,7 +116,6 @@ export function ClientsDirectory({ initialClients }: ClientsDirectoryProps) {
       setDateOfBirth("");
       setNotes("");
       await loadClients(searchQuery, includeArchived);
-      router.refresh();
     } catch {
       setFormError("تعذر الاتصال بالخادم.");
     } finally {
@@ -252,7 +247,7 @@ export function ClientsDirectory({ initialClients }: ClientsDirectoryProps) {
                         <td className="rounded-s-xl border-y border-s border-border/70 px-4 py-3.5 font-bold text-espresso">
                           <div className="flex items-center gap-2">
                             <Link
-                              href={`/clients/${client.id}`}
+                              to={`/clients/${client.id}`}
                               className="hover:text-bronze hover:underline"
                             >
                               {client.full_name}
@@ -293,7 +288,7 @@ export function ClientsDirectory({ initialClients }: ClientsDirectoryProps) {
                         </td>
                         <td className="rounded-e-xl border-y border-e border-border/70 px-4 py-3.5 text-end">
                           <Link
-                            href={`/clients/${client.id}`}
+                            to={`/clients/${client.id}`}
                             className="inline-flex min-h-9 items-center rounded-lg bg-ivory-active px-3 py-1.5 text-xs font-semibold text-bronze hover:bg-champagne/60"
                           >
                             عرض الملف
@@ -310,7 +305,7 @@ export function ClientsDirectory({ initialClients }: ClientsDirectoryProps) {
                 {clients.map((client) => (
                   <Link
                     key={client.id}
-                    href={`/clients/${client.id}`}
+                    to={`/clients/${client.id}`}
                     className="block rounded-2xl border border-border bg-white p-4 shadow-xs transition-colors hover:bg-ivory-soft/50"
                   >
                     <div className="flex items-start justify-between gap-2">

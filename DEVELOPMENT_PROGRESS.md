@@ -42,11 +42,12 @@
 - **Completed Tasks:**
   - Conducted code-level logical CSS audit and live multi-viewport browser audit.
   - Resolved all 4 visual/touch-target defects discovered during browser testing.
-  - Built and executed `tests/phase11-e2e.test.ts` against `next start` with an isolated SQLite database.
-  - Verified full clean build (`next build` Turbopack) after final edits.
+  - Built and executed `tests/phase11-e2e.test.ts` against the pure Node.js (`server/index.ts`) + React Vite SPA build with an isolated SQLite database.
+  - Migrated frontend completely from Next.js to pure React 19 + Vite + React Router DOM + standalone Node.js 24 (`node:http` + `node:sqlite`) API/static server.
 - **Database Changes:** None (schema and triggers stable since Phase 1).
 - **Technical Decisions:**
+  - Removed Next.js completely (`next`, `src/app/`, `next.config.ts`) per user request in favor of pure React SPA (`index.html`, `src/main.tsx`, `src/App.tsx`, `src/pages/*`) plus `server/index.ts` serving `/api/*` and `dist/`.
   - Removed custom `<ChevronDown>` overlay from `Select` so browsers render a single crisp native RTL dropdown indicator without double-arrow artifacts.
   - Added `maxRetries` cleanup in `tests/phase11-e2e.test.ts` after `SIGTERM` exit to handle Windows file-handle release cleanly.
 - **Next Steps for Production Launch:**
-  - Deploy Node.js 24+ process with persistent `/data` storage behind Cloudflare Access / Tailscale / reverse-proxy auth as documented in `DEPLOYMENT.md`.
+  - Build with `npm run build` and deploy Node.js 24+ process (`npm run start`) with persistent `/data` storage behind Cloudflare Access / Tailscale / reverse-proxy auth as documented in `DEPLOYMENT.md`.

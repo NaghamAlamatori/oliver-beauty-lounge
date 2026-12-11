@@ -1,8 +1,5 @@
-"use client";
-
 import * as React from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { Link } from "react-router-dom";
 import {
   ArrowRight,
   CalendarDays,
@@ -58,7 +55,6 @@ export function StaffProfileView({
   settings,
   today,
 }: StaffProfileViewProps) {
-  const router = useRouter();
   const [staffMember, setStaffMember] = React.useState<Staff>(initialStaff);
   const [toggling, setToggling] = React.useState(false);
 
@@ -78,7 +74,6 @@ export function StaffProfileView({
       if (res.ok) {
         setStaffMember(data.staff);
         broadcastSalonChange("staff");
-        router.refresh();
       }
     } finally {
       setToggling(false);
@@ -90,7 +85,7 @@ export function StaffProfileView({
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
           <Link
-            href="/staff"
+            to="/staff"
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-taupe hover:text-bronze"
           >
             <ArrowRight className="size-3.5" />
@@ -238,7 +233,7 @@ export function StaffProfileView({
                 offDays.map((off) => (
                   <Link
                     key={off.id}
-                    href={`/off-days/${off.id}/edit`}
+                    to={`/off-days/${off.id}/edit`}
                     className="block rounded-xl border border-border bg-ivory/60 p-3 text-xs hover:bg-ivory-soft"
                   >
                     <p className="font-bold text-espresso bidi-ltr">
@@ -273,7 +268,7 @@ export function StaffProfileView({
                 return (
                   <Link
                     key={appt.id}
-                    href={`/appointments/${appt.id}`}
+                    to={`/appointments/${appt.id}`}
                     className="flex flex-col gap-2 rounded-xl border border-border bg-white p-4 transition-colors hover:bg-ivory-soft/50 sm:flex-row sm:items-center sm:justify-between"
                   >
                     <div className="space-y-1">

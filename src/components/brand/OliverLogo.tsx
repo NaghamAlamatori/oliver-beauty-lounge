@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
 
 interface OliverLogoProps {
@@ -10,7 +10,7 @@ export function OliverLogo({ compact = false, className }: OliverLogoProps) {
   if (compact) {
     return (
       <Link
-        href="/"
+        to="/"
         className={cn(
           "group inline-flex items-center gap-2.5 focus:outline-none",
           className
@@ -18,7 +18,6 @@ export function OliverLogo({ compact = false, className }: OliverLogoProps) {
         aria-label="OLIVER BEAUTY LOUNGE — الصفحة الرئيسية"
       >
         <span className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-champagne bg-[#EADBC8] shadow-xs">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/images/oliver-logo.jpg"
             alt="شعار OLIVER BEAUTY LOUNGE"
@@ -39,7 +38,7 @@ export function OliverLogo({ compact = false, className }: OliverLogoProps) {
 
   return (
     <Link
-      href="/"
+      to="/"
       className={cn(
         "group block w-full overflow-hidden rounded-2xl border border-champagne/80 bg-[#EADBC8] p-2.5 shadow-xs transition-colors hover:border-gold focus:outline-none",
         className
@@ -48,7 +47,6 @@ export function OliverLogo({ compact = false, className }: OliverLogoProps) {
     >
       <div className="flex items-center gap-3">
         <div className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-champagne/70 bg-[#EADBC8]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/images/oliver-logo.jpg"
             alt="شعار OLIVER BEAUTY LOUNGE"

@@ -1,8 +1,5 @@
-"use client";
-
 import * as React from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { Link } from "react-router-dom";
 import {
   Edit,
   Loader2,
@@ -27,7 +24,6 @@ import { cn } from "@/lib/utils";
 import type { Staff } from "@/types/database";
 
 export function StaffDirectory({ initialStaff }: { initialStaff: Staff[] }) {
-  const router = useRouter();
   const { setStaffLegend } = useShellContext();
   const [staffList, setStaffList] = React.useState<Staff[]>(initialStaff);
 
@@ -127,7 +123,6 @@ export function StaffDirectory({ initialStaff }: { initialStaff: Staff[] }) {
       await reloadStaff();
       broadcastSalonChange("staff");
       setDialogOpen(false);
-      router.refresh();
     } catch {
       setFormError("تعذر الاتصال بالخادم.");
     } finally {
@@ -146,7 +141,6 @@ export function StaffDirectory({ initialStaff }: { initialStaff: Staff[] }) {
       if (res.ok) {
         await reloadStaff();
         broadcastSalonChange("staff");
-        router.refresh();
       }
     } finally {
       setTogglingId(null);
@@ -210,7 +204,7 @@ export function StaffDirectory({ initialStaff }: { initialStaff: Staff[] }) {
                       >
                         <td className="rounded-s-xl border-y border-s border-border/70 px-4 py-3.5 font-bold text-espresso">
                           <Link
-                            href={`/staff/${member.id}`}
+                            to={`/staff/${member.id}`}
                             className="hover:text-bronze hover:underline"
                           >
                             {member.full_name}
@@ -262,7 +256,7 @@ export function StaffDirectory({ initialStaff }: { initialStaff: Staff[] }) {
                         <td className="rounded-e-xl border-y border-e border-border/70 px-4 py-3.5 text-end">
                           <div className="inline-flex items-center gap-1.5">
                             <Link
-                              href={`/staff/${member.id}`}
+                              to={`/staff/${member.id}`}
                               className="inline-flex min-h-9 items-center rounded-lg bg-ivory-soft px-3 py-1.5 text-xs font-semibold text-espresso hover:bg-ivory-active"
                             >
                               الملف
@@ -317,7 +311,7 @@ export function StaffDirectory({ initialStaff }: { initialStaff: Staff[] }) {
                     <div className="flex items-start justify-between gap-2">
                       <div className="space-y-1">
                         <Link
-                          href={`/staff/${member.id}`}
+                          to={`/staff/${member.id}`}
                           className="text-sm font-bold text-espresso hover:text-bronze"
                         >
                           {member.full_name}
@@ -344,7 +338,7 @@ export function StaffDirectory({ initialStaff }: { initialStaff: Staff[] }) {
 
                     <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-border/70 pt-3">
                       <Link
-                        href={`/staff/${member.id}`}
+                        to={`/staff/${member.id}`}
                         className="inline-flex min-h-9 flex-1 items-center justify-center rounded-xl bg-ivory-soft px-3 py-1.5 text-xs font-semibold text-espresso"
                       >
                         عرض الملف

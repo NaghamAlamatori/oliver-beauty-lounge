@@ -1,8 +1,5 @@
-"use client";
-
 import * as React from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { Link } from "react-router-dom";
 import {
   Archive,
   ArchiveRestore,
@@ -59,7 +56,6 @@ export function ClientProfileView({
   settings,
   today,
 }: ClientProfileViewProps) {
-  const router = useRouter();
   const [client, setClient] = React.useState<Client>(initialClient);
   const [editOpen, setEditOpen] = React.useState(false);
 
@@ -104,7 +100,6 @@ export function ClientProfileView({
       setClient(data.client);
       setEditOpen(false);
       broadcastSalonChange("clients");
-      router.refresh();
     } catch {
       setErrorMessage("حدث خطأ أثناء حفظ التعديلات.");
     } finally {
@@ -124,7 +119,6 @@ export function ClientProfileView({
       if (res.ok) {
         setClient(data.client);
         broadcastSalonChange("clients");
-        router.refresh();
       }
     } finally {
       setArchiving(false);
@@ -136,7 +130,7 @@ export function ClientProfileView({
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
           <Link
-            href="/clients"
+            to="/clients"
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-taupe hover:text-bronze"
           >
             <ArrowRight className="size-3.5" />
@@ -152,7 +146,7 @@ export function ClientProfileView({
 
         <div className="flex flex-wrap items-center gap-2">
           <Link
-            href="/appointments/new"
+            to="/appointments/new"
             className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-bronze px-4 py-2 text-sm font-semibold text-white shadow-xs hover:bg-bronze-hover"
           >
             <Plus className="size-4" />
@@ -298,7 +292,7 @@ export function ClientProfileView({
                   return (
                     <Link
                       key={appt.id}
-                      href={`/appointments/${appt.id}`}
+                      to={`/appointments/${appt.id}`}
                       className="flex flex-col gap-2 rounded-xl border border-border bg-white p-4 transition-colors hover:bg-ivory-soft/50 sm:flex-row sm:items-center sm:justify-between"
                     >
                       <div className="space-y-1">

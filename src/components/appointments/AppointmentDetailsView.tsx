@@ -1,8 +1,5 @@
-"use client";
-
 import * as React from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { Link, useNavigate } from "react-router-dom";
 import {
   ArrowRight,
   Ban,
@@ -54,7 +51,7 @@ export function AppointmentDetailsView({
   appointment: AppointmentWithRelations;
   settings: SalonSettings;
 }) {
-  const router = useRouter();
+  const navigate = useNavigate();
   const [appointment, setAppointment] =
     React.useState<AppointmentWithRelations>(initialAppointment);
   const [updatingStatus, setUpdatingStatus] =
@@ -81,7 +78,6 @@ export function AppointmentDetailsView({
       }
       setAppointment(data.appointment);
       broadcastSalonChange("appointments");
-      router.refresh();
     } catch {
       setErrorMessage("حدث خطأ أثناء تحديث حالة الموعد.");
     } finally {
@@ -103,8 +99,7 @@ export function AppointmentDetailsView({
         return;
       }
       broadcastSalonChange("appointments");
-      router.push("/");
-      router.refresh();
+      navigate("/");
     } catch {
       setErrorMessage("حدث خطأ أثناء الحذف.");
     } finally {
@@ -118,7 +113,7 @@ export function AppointmentDetailsView({
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
           <Link
-            href="/"
+            to="/"
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-taupe hover:text-bronze"
           >
             <ArrowRight className="size-3.5" />
@@ -134,7 +129,7 @@ export function AppointmentDetailsView({
 
         <div className="flex flex-wrap items-center gap-2">
           <Link
-            href={`/appointments/${appointment.id}/edit`}
+            to={`/appointments/${appointment.id}/edit`}
             className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-champagne bg-white px-4 py-2 text-sm font-semibold text-espresso transition-colors hover:bg-ivory-soft"
           >
             <Edit className="size-4 text-gold" />
@@ -356,7 +351,7 @@ export function AppointmentDetailsView({
               <div className="flex items-center justify-between">
                 <span className="text-taupe">الموظف</span>
                 <Link
-                  href={`/staff/${appointment.staff_id}`}
+                  to={`/staff/${appointment.staff_id}`}
                   className="inline-flex items-center gap-2 font-bold text-bronze hover:underline"
                 >
                   <span
@@ -382,7 +377,7 @@ export function AppointmentDetailsView({
             <CardContent className="space-y-3 text-sm">
               <div>
                 <Link
-                  href={`/clients/${appointment.client_id}`}
+                  to={`/clients/${appointment.client_id}`}
                   className="text-base font-bold text-bronze hover:underline"
                 >
                   {appointment.client?.full_name}

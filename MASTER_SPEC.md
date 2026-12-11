@@ -22,15 +22,15 @@ An internal, single-operator salon management web application for **OLIVER BEAUT
 | `--color-offday` | Off-day Neutral | `#D8CFC3` | Staff off-day blocks & neutral badges |
 | `--color-white` | White | `#FFFFFF` | Primary cards, dialogs, elevated panels |
 
-- **Typography:** `Cairo` (primary) and `Tajawal` (secondary) via `next/font/google`, with proper bidirectional (`dir="ltr"` / `unicode-bidi`) handling for phone numbers, emails, times, and mixed Latin/Arabic strings.
+- **Typography:** `Cairo` (primary) and `Tajawal` (secondary), with proper bidirectional (`dir="ltr"` / `unicode-bidi`) handling for phone numbers, emails, times, and mixed Latin/Arabic strings.
 - **Logical CSS:** Use CSS logical properties (`ms-*`, `me-*`, `ps-*`, `pe-*`, `start-*`, `end-*`, `margin-inline-start`, etc.) everywhere instead of hardcoded left/right offsets.
 
 ---
 
 ## 3. Technology Stack
-- **Frontend:** Next.js (App Router), React, TypeScript, Tailwind CSS, shadcn/ui-style accessible primitives, Lucide Icons.
+- **Frontend:** Pure React 19 SPA (Vite + React Router), TypeScript, Tailwind CSS v4, shadcn/ui-style accessible primitives, Lucide Icons.
 - **Calendar:** FullCalendar Standard (`@fullcalendar/react`, `@fullcalendar/daygrid`, `@fullcalendar/timegrid`, `@fullcalendar/interaction`, `@fullcalendar/list`) with Arabic locale (`ar`) and `direction: "rtl"` (zero paid Scheduler plugins).
-- **Database & Backend:** SQLite (`node:sqlite` in Node.js 24+, file-backed `data/oliver-beauty-lounge.db`) accessed exclusively via Next.js Server Components, Route Handlers, and Server Actions, with Server-Sent Events (SSE) + `BroadcastChannel` for real-time updates.
+- **Database & Backend:** SQLite (`node:sqlite` in Node.js 24+, file-backed `data/oliver-beauty-lounge.db`) accessed exclusively via the standalone Node.js HTTP API (`server/index.ts`), with Server-Sent Events (SSE) + `BroadcastChannel` for real-time updates.
 
 ---
 
