@@ -25,7 +25,7 @@ export function PageHeader({
         <h1 className="text-xl font-bold text-espresso sm:text-2xl">
           {title}
         </h1>
-        {subtitle && <p className="text-xs text-taupe sm:text-sm">{subtitle}</p>}
+        {subtitle && <p className="text-xs text-taupe-ink sm:text-sm">{subtitle}</p>}
       </div>
       {actions && (
         <div className="flex flex-wrap items-center gap-2.5">{actions}</div>

@@ -114,7 +114,7 @@ export function AppointmentDetailsView({
         <div className="space-y-1">
           <Link
             to="/"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-taupe hover:text-bronze"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-taupe-ink hover:text-bronze"
           >
             <ArrowRight className="size-3.5" />
             <span>العودة إلى التقويم</span>
@@ -158,7 +158,7 @@ export function AppointmentDetailsView({
       {/* Status Management Bar */}
       <Card>
         <CardContent className="flex flex-wrap items-center gap-2.5 p-4">
-          <span className="text-xs font-bold text-taupe me-2">
+          <span className="text-xs font-bold text-taupe-ink me-2">
             تغيير حالة الموعد:
           </span>
           <Button
@@ -248,7 +248,7 @@ export function AppointmentDetailsView({
                     <p className="font-bold text-espresso">
                       {svc.service_name_snapshot}
                     </p>
-                    <p className="text-xs text-taupe">
+                    <p className="text-xs text-taupe-ink">
                       المدة: {svc.duration_snapshot} دقيقة
                     </p>
                   </div>
@@ -263,7 +263,7 @@ export function AppointmentDetailsView({
             </div>
 
             <div className="space-y-2 rounded-xl bg-ivory-soft p-4 text-sm">
-              <div className="flex items-center justify-between text-taupe">
+              <div className="flex items-center justify-between text-taupe-ink">
                 <span>السعر الإجمالي</span>
                 <span>
                   {formatCurrency(
@@ -272,7 +272,7 @@ export function AppointmentDetailsView({
                   )}
                 </span>
               </div>
-              <div className="flex items-center justify-between text-taupe">
+              <div className="flex items-center justify-between text-taupe-ink">
                 <span>الخصم</span>
                 <span>
                   {formatCurrency(
@@ -298,7 +298,7 @@ export function AppointmentDetailsView({
               <div className="space-y-3 border-t border-border pt-4 text-sm">
                 {appointment.hair_length && (
                   <p>
-                    <span className="font-bold text-taupe">طول الشعر: </span>
+                    <span className="font-bold text-taupe-ink">طول الشعر: </span>
                     <span className="font-semibold text-espresso">
                       {HAIR_LENGTH_LABELS[appointment.hair_length]}
                     </span>
@@ -306,7 +306,7 @@ export function AppointmentDetailsView({
                 )}
                 {appointment.future_plan && (
                   <p>
-                    <span className="font-bold text-taupe">
+                    <span className="font-bold text-taupe-ink">
                       الخطة المستقبلية:{" "}
                     </span>
                     <span className="text-espresso">
@@ -316,7 +316,7 @@ export function AppointmentDetailsView({
                 )}
                 {appointment.notes && (
                   <p>
-                    <span className="font-bold text-taupe">ملاحظات: </span>
+                    <span className="font-bold text-taupe-ink">ملاحظات: </span>
                     <span className="text-espresso">{appointment.notes}</span>
                   </p>
                 )}
@@ -336,20 +336,20 @@ export function AppointmentDetailsView({
             </CardHeader>
             <CardContent className="space-y-3 text-sm">
               <div className="flex items-center justify-between">
-                <span className="text-taupe">التاريخ</span>
+                <span className="text-taupe-ink">التاريخ</span>
                 <span className="font-bold text-espresso bidi-ltr">
                   {appointment.appointment_date}
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-taupe">الوقت</span>
+                <span className="text-taupe-ink">الوقت</span>
                 <span className="inline-flex items-center gap-1.5 font-bold text-espresso bidi-ltr">
                   <Clock className="size-3.5 text-gold" />
                   {appointment.start_time} - {appointment.end_time}
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-taupe">الموظف</span>
+                <span className="text-taupe-ink">الموظف</span>
                 <Link
                   to={`/staff/${appointment.staff_id}`}
                   className="inline-flex items-center gap-2 font-bold text-bronze hover:underline"
@@ -385,14 +385,14 @@ export function AppointmentDetailsView({
               </div>
               {appointment.client?.mobile_number && (
                 <div className="flex items-center gap-2 text-espresso">
-                  <Phone className="size-4 text-taupe" />
+                  <Phone className="size-4 text-taupe-ink" />
                   <span className="bidi-ltr">
                     {appointment.client.mobile_number}
                   </span>
                 </div>
               )}
               {appointment.client?.email && (
-                <p className="text-xs text-taupe bidi-ltr">
+                <p className="text-xs text-taupe-ink bidi-ltr">
                   {appointment.client.email}
                 </p>
               )}

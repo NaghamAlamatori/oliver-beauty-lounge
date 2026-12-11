@@ -28,7 +28,7 @@ export function OliverLogo({ compact = false, className }: OliverLogoProps) {
           <span className="text-base font-bold tracking-[0.14em] text-bronze">
             OLIVER
           </span>
-          <span className="mt-0.5 text-[9px] font-semibold tracking-[0.18em] text-taupe">
+          <span className="mt-0.5 text-[9px] font-semibold tracking-[0.18em] text-taupe-ink">
             BEAUTY LOUNGE
           </span>
         </span>
@@ -57,7 +57,7 @@ export function OliverLogo({ compact = false, className }: OliverLogoProps) {
           <span className="text-xl font-bold tracking-[0.14em] text-bronze">
             OLIVER
           </span>
-          <span className="mt-1.5 text-[10px] font-semibold tracking-[0.18em] text-taupe">
+          <span className="mt-1.5 text-[10px] font-semibold tracking-[0.18em] text-taupe-ink">
             BEAUTY LOUNGE
           </span>
         </div>

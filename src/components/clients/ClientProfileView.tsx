@@ -131,7 +131,7 @@ export function ClientProfileView({
         <div className="space-y-1">
           <Link
             to="/clients"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-taupe hover:text-bronze"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-taupe-ink hover:text-bronze"
           >
             <ArrowRight className="size-3.5" />
             <span>العودة إلى دليل العملاء</span>
@@ -185,7 +185,7 @@ export function ClientProfileView({
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
         <Card>
           <CardHeader className="p-4 pb-1">
-            <CardTitle className="text-xs font-medium text-taupe">
+            <CardTitle className="text-xs font-medium text-taupe-ink">
               إجمالي المواعيد
             </CardTitle>
           </CardHeader>
@@ -198,7 +198,7 @@ export function ClientProfileView({
 
         <Card>
           <CardHeader className="p-4 pb-1">
-            <CardTitle className="text-xs font-medium text-taupe">
+            <CardTitle className="text-xs font-medium text-taupe-ink">
               إجمالي الإنفاق التاريخي
             </CardTitle>
           </CardHeader>
@@ -211,7 +211,7 @@ export function ClientProfileView({
 
         <Card>
           <CardHeader className="p-4 pb-1">
-            <CardTitle className="text-xs font-medium text-taupe">
+            <CardTitle className="text-xs font-medium text-taupe-ink">
               آخر زيارة مكتملة
             </CardTitle>
           </CardHeader>
@@ -224,7 +224,7 @@ export function ClientProfileView({
 
         <Card>
           <CardHeader className="p-4 pb-1">
-            <CardTitle className="text-xs font-medium text-taupe">
+            <CardTitle className="text-xs font-medium text-taupe-ink">
               المواعيد القادمة
             </CardTitle>
           </CardHeader>
@@ -244,27 +244,27 @@ export function ClientProfileView({
           </CardHeader>
           <CardContent className="space-y-3 text-sm">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-taupe">رقم الهاتف</span>
+              <span className="text-taupe-ink">رقم الهاتف</span>
               <span className="inline-flex items-center gap-1.5 font-semibold text-espresso bidi-ltr">
                 <Phone className="size-3.5 text-gold" />
                 {client.mobile_number}
               </span>
             </div>
             <div className="flex items-center justify-between gap-2">
-              <span className="text-taupe">البريد الإلكتروني</span>
+              <span className="text-taupe-ink">البريد الإلكتروني</span>
               <span className="inline-flex items-center gap-1.5 text-xs text-espresso bidi-ltr">
-                <Mail className="size-3.5 text-taupe" />
+                <Mail className="size-3.5 text-taupe-ink" />
                 {client.email ?? "—"}
               </span>
             </div>
             <div className="flex items-center justify-between gap-2">
-              <span className="text-taupe">تاريخ الميلاد</span>
+              <span className="text-taupe-ink">تاريخ الميلاد</span>
               <span className="text-espresso bidi-ltr">
                 {client.date_of_birth ?? "—"}
               </span>
             </div>
             <div className="border-t border-border pt-3">
-              <p className="mb-1 text-xs font-semibold text-taupe">ملاحظات</p>
+              <p className="mb-1 text-xs font-semibold text-taupe-ink">ملاحظات</p>
               <p className="rounded-xl bg-ivory-soft p-3 text-xs text-espresso">
                 {client.notes || "لا توجد ملاحظات مسجلة."}
               </p>
@@ -282,7 +282,7 @@ export function ClientProfileView({
           </CardHeader>
           <CardContent>
             {historyAppointments.length === 0 ? (
-              <p className="rounded-xl bg-ivory-soft p-6 text-center text-xs text-taupe">
+              <p className="rounded-xl bg-ivory-soft p-6 text-center text-xs text-taupe-ink">
                 لا توجد مواعيد مسجلة لهذا العميل حتى الآن.
               </p>
             ) : (
@@ -300,8 +300,8 @@ export function ClientProfileView({
                           <span className="bidi-ltr text-espresso">
                             {appt.appointment_date}
                           </span>
-                          <span className="text-taupe">•</span>
-                          <span className="bidi-ltr text-taupe">
+                          <span className="text-taupe-ink">•</span>
+                          <span className="bidi-ltr text-taupe-ink">
                             {appt.start_time} - {appt.end_time}
                           </span>
                           <Badge variant={meta.variant}>{meta.label}</Badge>
@@ -311,7 +311,7 @@ export function ClientProfileView({
                             .map((s) => s.service_name_snapshot)
                             .join(" + ")}
                         </p>
-                        <p className="text-xs text-taupe">
+                        <p className="text-xs text-taupe-ink">
                           الموظف: {appt.staff?.full_name}
                         </p>
                       </div>
@@ -324,7 +324,7 @@ export function ClientProfileView({
                           )}
                         </p>
                         {appt.discount > 0 && (
-                          <p className="text-[11px] text-taupe">
+                          <p className="text-[11px] text-taupe-ink">
                             خصم:{" "}
                             {formatCurrency(
                               appt.discount,

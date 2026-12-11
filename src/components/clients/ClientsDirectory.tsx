@@ -141,7 +141,7 @@ export function ClientsDirectory({ initialClients }: ClientsDirectoryProps) {
           {/* Search & Filter Bar */}
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="relative flex-1 sm:max-w-md">
-              <Search className="pointer-events-none absolute top-1/2 start-3.5 size-4 -translate-y-1/2 text-taupe" />
+              <Search className="pointer-events-none absolute top-1/2 start-3.5 size-4 -translate-y-1/2 text-taupe-ink" />
               <Input
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -153,7 +153,7 @@ export function ClientsDirectory({ initialClients }: ClientsDirectoryProps) {
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
-                  className="absolute top-1/2 end-2.5 flex size-7 -translate-y-1/2 items-center justify-center rounded-lg text-taupe hover:bg-ivory-soft cursor-pointer"
+                  className="absolute top-1/2 end-2.5 flex size-7 -translate-y-1/2 items-center justify-center rounded-lg text-taupe-ink hover:bg-ivory-soft cursor-pointer"
                   aria-label="مسح البحث"
                 >
                   <X className="size-3.5" />
@@ -161,7 +161,7 @@ export function ClientsDirectory({ initialClients }: ClientsDirectoryProps) {
               )}
             </div>
 
-            <label className="inline-flex min-h-10 items-center gap-2 text-xs font-semibold text-taupe cursor-pointer">
+            <label className="inline-flex min-h-10 items-center gap-2 text-xs font-semibold text-taupe-ink cursor-pointer">
               <input
                 type="checkbox"
                 checked={includeArchived}
@@ -174,7 +174,7 @@ export function ClientsDirectory({ initialClients }: ClientsDirectoryProps) {
 
           {/* Loading / Error / Empty */}
           {loading && (
-            <div className="flex items-center gap-2 rounded-xl bg-ivory-soft px-4 py-3 text-xs font-medium text-taupe">
+            <div className="flex items-center gap-2 rounded-xl bg-ivory-soft px-4 py-3 text-xs font-medium text-taupe-ink">
               <Loader2 className="size-4 animate-spin text-gold" />
               <span>جاري تحديث قائمة العملاء...</span>
             </div>
@@ -192,12 +192,12 @@ export function ClientsDirectory({ initialClients }: ClientsDirectoryProps) {
 
           {!loading && !errorMessage && clients.length === 0 ? (
             <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-champagne bg-ivory/40 px-4 py-12 text-center">
-              <Users className="size-8 text-taupe" />
+              <Users className="size-8 text-taupe-ink" />
               <div className="space-y-1">
                 <p className="text-sm font-bold text-espresso">
                   لا يوجد عملاء مطابقون
                 </p>
-                <p className="text-xs text-taupe">
+                <p className="text-xs text-taupe-ink">
                   {searchQuery
                     ? "يمكن تجربة البحث باسم أو رقم هاتف آخر، أو إضافة عميل جديد."
                     : "البدء بإضافة أول عميل إلى دليل الصالون."}
@@ -214,26 +214,26 @@ export function ClientsDirectory({ initialClients }: ClientsDirectoryProps) {
               <div className="hidden overflow-x-auto md:block">
                 <table className="w-full border-separate border-spacing-y-2 text-start text-sm">
                   <thead>
-                    <tr className="text-xs font-semibold text-taupe">
-                      <th className="rounded-s-xl bg-ivory-soft px-4 py-3 text-start">
+                    <tr className="text-xs font-semibold text-taupe-ink">
+                      <th scope="col" className="rounded-s-xl bg-ivory-soft px-4 py-3 text-start">
                         الاسم
                       </th>
-                      <th className="bg-ivory-soft px-4 py-3 text-start">
+                      <th scope="col" className="bg-ivory-soft px-4 py-3 text-start">
                         رقم الهاتف
                       </th>
-                      <th className="bg-ivory-soft px-4 py-3 text-start">
+                      <th scope="col" className="bg-ivory-soft px-4 py-3 text-start">
                         البريد الإلكتروني
                       </th>
-                      <th className="bg-ivory-soft px-4 py-3 text-start">
+                      <th scope="col" className="bg-ivory-soft px-4 py-3 text-start">
                         تاريخ الميلاد
                       </th>
-                      <th className="bg-ivory-soft px-4 py-3 text-start">
+                      <th scope="col" className="bg-ivory-soft px-4 py-3 text-start">
                         آخر زيارة
                       </th>
-                      <th className="bg-ivory-soft px-4 py-3 text-start">
+                      <th scope="col" className="bg-ivory-soft px-4 py-3 text-start">
                         ملاحظات
                       </th>
-                      <th className="rounded-e-xl bg-ivory-soft px-4 py-3 text-end">
+                      <th scope="col" className="rounded-e-xl bg-ivory-soft px-4 py-3 text-end">
                         الملف
                       </th>
                     </tr>
@@ -260,7 +260,7 @@ export function ClientsDirectory({ initialClients }: ClientsDirectoryProps) {
                         <td className="border-y border-border/70 px-4 py-3.5 text-espresso">
                           <span className="bidi-ltr">{client.mobile_number}</span>
                         </td>
-                        <td className="border-y border-border/70 px-4 py-3.5 text-xs text-taupe">
+                        <td className="border-y border-border/70 px-4 py-3.5 text-xs text-taupe-ink">
                           {client.email ? (
                             <span className="bidi-ltr">{client.email}</span>
                           ) : (
@@ -283,7 +283,7 @@ export function ClientsDirectory({ initialClients }: ClientsDirectoryProps) {
                             "لا توجد زيارات"
                           )}
                         </td>
-                        <td className="max-w-[200px] truncate border-y border-border/70 px-4 py-3.5 text-xs text-taupe">
+                        <td className="max-w-[200px] truncate border-y border-border/70 px-4 py-3.5 text-xs text-taupe-ink">
                           {client.notes || "—"}
                         </td>
                         <td className="rounded-e-xl border-y border-e border-border/70 px-4 py-3.5 text-end">
@@ -323,8 +323,8 @@ export function ClientsDirectory({ initialClients }: ClientsDirectoryProps) {
                           <span className="bidi-ltr">{client.mobile_number}</span>
                         </p>
                         {client.email && (
-                          <p className="flex items-center gap-1.5 text-xs text-taupe">
-                            <Mail className="size-3.5 text-taupe" />
+                          <p className="flex items-center gap-1.5 text-xs text-taupe-ink">
+                            <Mail className="size-3.5 text-taupe-ink" />
                             <span className="bidi-ltr">{client.email}</span>
                           </p>
                         )}
@@ -334,7 +334,7 @@ export function ClientsDirectory({ initialClients }: ClientsDirectoryProps) {
                       </Badge>
                     </div>
 
-                    <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-border/70 pt-2.5 text-[11px] text-taupe">
+                    <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-border/70 pt-2.5 text-[11px] text-taupe-ink">
                       <span>
                         آخر زيارة:{" "}
                         <span className="font-semibold text-espresso bidi-ltr">

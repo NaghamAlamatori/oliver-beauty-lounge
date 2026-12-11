@@ -162,7 +162,7 @@ export function ReportsDashboard({
                   "min-h-10 rounded-xl px-4 py-2 text-xs font-semibold transition-colors cursor-pointer",
                   preset === item.id
                     ? "bg-ivory-active text-bronze shadow-[inset_0_0_0_1px_rgba(167,122,67,0.3)]"
-                    : "bg-ivory-soft text-taupe hover:text-espresso"
+                    : "bg-ivory-soft text-taupe-ink hover:text-espresso"
                 )}
               >
                 {item.label}
@@ -170,7 +170,7 @@ export function ReportsDashboard({
             ))}
 
             {loading && (
-              <span className="inline-flex items-center gap-1.5 text-xs text-taupe ms-auto">
+              <span className="inline-flex items-center gap-1.5 text-xs text-taupe-ink ms-auto">
                 <Loader2 className="size-3.5 animate-spin text-gold" />
                 <span>جاري التحديث...</span>
               </span>
@@ -225,7 +225,7 @@ export function ReportsDashboard({
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6 lg:gap-4">
         <Card>
           <CardHeader className="p-4 pb-1">
-            <CardTitle className="text-[11px] font-medium text-taupe">
+            <CardTitle className="text-[11px] font-medium text-taupe-ink">
               إجمالي المواعيد
             </CardTitle>
           </CardHeader>
@@ -238,7 +238,7 @@ export function ReportsDashboard({
 
         <Card>
           <CardHeader className="p-4 pb-1">
-            <CardTitle className="text-[11px] font-medium text-taupe">
+            <CardTitle className="text-[11px] font-medium text-taupe-ink">
               المكتملة
             </CardTitle>
           </CardHeader>
@@ -251,7 +251,7 @@ export function ReportsDashboard({
 
         <Card>
           <CardHeader className="p-4 pb-1">
-            <CardTitle className="text-[11px] font-medium text-taupe">
+            <CardTitle className="text-[11px] font-medium text-taupe-ink">
               الملغاة / عدم الحضور
             </CardTitle>
           </CardHeader>
@@ -264,7 +264,7 @@ export function ReportsDashboard({
 
         <Card>
           <CardHeader className="p-4 pb-1">
-            <CardTitle className="text-[11px] font-medium text-taupe">
+            <CardTitle className="text-[11px] font-medium text-taupe-ink">
               الإيرادات المحققة
             </CardTitle>
           </CardHeader>
@@ -277,7 +277,7 @@ export function ReportsDashboard({
 
         <Card>
           <CardHeader className="p-4 pb-1">
-            <CardTitle className="text-[11px] font-medium text-taupe">
+            <CardTitle className="text-[11px] font-medium text-taupe-ink">
               إجمالي الخصومات
             </CardTitle>
           </CardHeader>
@@ -290,7 +290,7 @@ export function ReportsDashboard({
 
         <Card>
           <CardHeader className="p-4 pb-1">
-            <CardTitle className="text-[11px] font-medium text-taupe">
+            <CardTitle className="text-[11px] font-medium text-taupe-ink">
               عملاء جدد
             </CardTitle>
           </CardHeader>
@@ -314,7 +314,7 @@ export function ReportsDashboard({
           </CardHeader>
           <CardContent>
             {summary.topServices.length === 0 ? (
-              <p className="rounded-xl bg-ivory-soft p-6 text-center text-xs text-taupe">
+              <p className="rounded-xl bg-ivory-soft p-6 text-center text-xs text-taupe-ink">
                 لا توجد خدمات مسجلة في هذه الفترة.
               </p>
             ) : (
@@ -328,7 +328,7 @@ export function ReportsDashboard({
                       <p className="font-bold text-espresso">
                         {item.service_name}
                       </p>
-                      <p className="text-xs text-taupe">
+                      <p className="text-xs text-taupe-ink">
                         عدد الحجوزات: {item.bookings_count}
                       </p>
                     </div>
@@ -352,7 +352,7 @@ export function ReportsDashboard({
           </CardHeader>
           <CardContent>
             {summary.staffBreakdown.length === 0 ? (
-              <p className="rounded-xl bg-ivory-soft p-6 text-center text-xs text-taupe">
+              <p className="rounded-xl bg-ivory-soft p-6 text-center text-xs text-taupe-ink">
                 لا توجد بيانات موظفات في هذه الفترة.
               </p>
             ) : (
@@ -372,7 +372,7 @@ export function ReportsDashboard({
                           {item.staff_name}
                         </span>
                       </div>
-                      <p className="text-xs text-taupe">
+                      <p className="text-xs text-taupe-ink">
                         الإجمالي: {item.total_appointments} • مكتملة:{" "}
                         {item.completed_appointments} • ملغاة:{" "}
                         {item.cancelled_appointments} • عدم حضور:{" "}

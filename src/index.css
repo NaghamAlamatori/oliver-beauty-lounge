@@ -14,6 +14,8 @@
   --color-bronze-hover: #634224;
   --color-espresso: #3A2A1D;
   --color-taupe: #8A7661;
+  --color-taupe-ink: #6B5B4A;
+  --color-gold-ink: #8B6334;
   --color-offday: #D8CFC3;
   --color-offday-surface: #E8DDCE;
   --color-white: #FFFFFF;
@@ -28,7 +30,7 @@
   --color-secondary: var(--color-ivory-soft);
   --color-secondary-foreground: var(--color-espresso);
   --color-muted: var(--color-ivory-soft);
-  --color-muted-foreground: var(--color-taupe);
+  --color-muted-foreground: var(--color-taupe-ink);
   --color-accent: var(--color-gold);
   --color-accent-foreground: var(--color-white);
   --color-border: #E6D8C8;
@@ -91,8 +93,8 @@
   --fc-classic-muted: #F3E9DA;
   --fc-classic-strong: #DBC7B6;
   --fc-classic-foreground: #3A2A1D;
-  --fc-classic-faint-foreground: #8A7661;
-  --fc-classic-muted-foreground: #8A7661;
+  --fc-classic-faint-foreground: #6B5B4A;
+  --fc-classic-muted-foreground: #6B5B4A;
   --fc-classic-border: #EADFD1;
   --fc-classic-strong-border: #DBC7B6;
   direction: rtl;
@@ -127,9 +129,10 @@
 }
 
 .oliver-fc .fc-timegrid-slot-label-cushion {
-  color: #8A7661;
+  color: #6B5B4A;
   font-size: 0.72rem;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 .oliver-fc .fc-timegrid-slot {
@@ -181,4 +184,15 @@
   color: #3A2A1D;
   font-weight: 700;
   font-size: 0.85rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

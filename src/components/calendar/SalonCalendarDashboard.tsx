@@ -335,7 +335,7 @@ export function SalonCalendarDashboard({
           <span className="text-[11px] font-bold text-espresso">
             إجازة • {props.offDay.staff?.full_name ?? "موظف"}
           </span>
-          <span className="text-[10px] font-medium text-taupe">
+          <span className="text-[10px] font-medium text-taupe-ink">
             يوم عطلة ({props.offDay.start_date}
             {props.offDay.end_date !== props.offDay.start_date
               ? ` ← ${props.offDay.end_date}`
@@ -383,7 +383,7 @@ export function SalonCalendarDashboard({
           <p className="truncate text-xs font-bold text-espresso">
             {appt.client?.full_name}
           </p>
-          <p className="truncate pb-0.5 text-[10px] font-medium text-taupe">
+          <p className="truncate pb-0.5 text-[10px] font-medium text-taupe-ink">
             {firstService}
             {extraCount > 0 ? ` + ${extraCount} خدمات` : ""}
           </p>
@@ -422,7 +422,7 @@ export function SalonCalendarDashboard({
           <h1 className="text-xl font-bold text-espresso sm:text-2xl">
             لوحة المواعيد
           </h1>
-          <p className="mt-0.5 text-xs text-taupe sm:text-sm">
+          <p className="mt-0.5 text-xs text-taupe-ink sm:text-sm">
             {todayFormattedHeader}
           </p>
         </div>
@@ -430,7 +430,7 @@ export function SalonCalendarDashboard({
         <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
           <div className="relative w-full sm:w-80 lg:w-96">
             <Search
-              className="pointer-events-none absolute top-1/2 start-3.5 size-4 -translate-y-1/2 text-taupe"
+              className="pointer-events-none absolute top-1/2 start-3.5 size-4 -translate-y-1/2 text-taupe-ink"
               aria-hidden="true"
             />
             <Input
@@ -444,7 +444,7 @@ export function SalonCalendarDashboard({
               <button
                 type="button"
                 onClick={() => setSearchQuery("")}
-                className="absolute top-1/2 end-2.5 flex size-7 -translate-y-1/2 items-center justify-center rounded-lg text-taupe hover:bg-ivory-soft cursor-pointer"
+                className="absolute top-1/2 end-2.5 flex size-7 -translate-y-1/2 items-center justify-center rounded-lg text-taupe-ink hover:bg-ivory-soft cursor-pointer"
                 aria-label="مسح البحث"
               >
                 <X className="size-3.5" />
@@ -457,7 +457,7 @@ export function SalonCalendarDashboard({
               to="/off-days/new"
               className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-champagne bg-white px-3.5 py-2 text-xs font-semibold text-espresso transition-colors hover:bg-ivory-soft sm:flex-none sm:text-sm"
             >
-              <CalendarOff className="size-4 text-taupe" />
+              <CalendarOff className="size-4 text-taupe-ink" />
               <span>يوم عطلة</span>
             </Link>
             <Link
@@ -475,15 +475,15 @@ export function SalonCalendarDashboard({
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
         <Card>
           <CardHeader className="p-4 pb-1.5">
-            <CardTitle className="text-xs font-medium text-taupe">
+            <CardTitle className="text-xs font-medium text-taupe-ink">
               مواعيد اليوم
             </CardTitle>
           </CardHeader>
           <CardContent className="p-4 pt-0">
-            <p className="text-2xl font-bold text-espresso">
+            <p className="text-2xl font-bold tabular-nums text-espresso">
               {stats.todayAppointmentsCount}
             </p>
-            <p className="mt-1 text-[11px] font-medium text-gold">
+            <p className="mt-1 text-[11px] font-medium text-gold-ink">
               الجدول اليومي
             </p>
           </CardContent>
@@ -491,19 +491,19 @@ export function SalonCalendarDashboard({
 
         <Card>
           <CardHeader className="p-4 pb-1.5">
-            <CardTitle className="text-xs font-medium text-taupe">
+            <CardTitle className="text-xs font-medium text-taupe-ink">
               عملاء جدد
             </CardTitle>
           </CardHeader>
           <CardContent className="p-4 pt-0">
-            <p className="text-2xl font-bold text-espresso">
+            <p className="text-2xl font-bold tabular-nums text-espresso">
               {stats.newClientsThisWeek}
             </p>
             <Link
               to="/clients"
-              className="mt-1 inline-flex items-center gap-1 text-[11px] font-medium text-gold hover:underline"
+              className="mt-1 inline-flex items-center gap-1 text-[11px] font-medium text-gold-ink hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             >
-              <Users className="size-3" />
+              <Users className="size-3" aria-hidden="true" />
               <span>هذا الأسبوع</span>
             </Link>
           </CardContent>
@@ -511,18 +511,18 @@ export function SalonCalendarDashboard({
 
         <Card>
           <CardHeader className="p-4 pb-1.5">
-            <CardTitle className="text-xs font-medium text-taupe">
+            <CardTitle className="text-xs font-medium text-taupe-ink">
               الإيرادات المتوقعة
             </CardTitle>
           </CardHeader>
           <CardContent className="p-4 pt-0">
-            <p className="text-xl font-bold text-espresso sm:text-2xl">
+            <p className="text-xl font-bold tabular-nums text-espresso sm:text-2xl">
               {formatCurrency(
                 stats.expectedTodayRevenue,
                 settings.currency_symbol
               )}
             </p>
-            <p className="mt-1 text-[11px] font-medium text-gold">
+            <p className="mt-1 text-[11px] font-medium text-gold-ink">
               مواعيد اليوم بعد الخصم
             </p>
           </CardContent>
@@ -530,12 +530,12 @@ export function SalonCalendarDashboard({
 
         <Card>
           <CardHeader className="p-4 pb-1.5">
-            <CardTitle className="text-xs font-medium text-taupe">
+            <CardTitle className="text-xs font-medium text-taupe-ink">
               الموظفون بإجازة
             </CardTitle>
           </CardHeader>
           <CardContent className="p-4 pt-0">
-            <p className="text-2xl font-bold text-espresso">
+            <p className="text-2xl font-bold tabular-nums text-espresso">
               {stats.staffOffTodayCount}
             </p>
             <Link
@@ -567,12 +567,13 @@ export function SalonCalendarDashboard({
                 <button
                   key={view.id}
                   type="button"
+                  aria-pressed={activeView === view.id}
                   onClick={() => setActiveView(view.id)}
                   className={cn(
-                    "min-h-11 rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer",
+                    "min-h-11 cursor-pointer rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2",
                     activeView === view.id
                       ? "bg-ivory-active text-bronze shadow-[inset_0_0_0_1px_rgba(167,122,67,0.28)]"
-                      : "bg-ivory-soft text-taupe hover:bg-ivory-active/60 hover:text-espresso"
+                      : "bg-ivory-soft text-taupe-ink hover:bg-ivory-active/60 hover:text-espresso"
                   )}
                 >
                   {view.label}
@@ -585,7 +586,7 @@ export function SalonCalendarDashboard({
               <button
                 type="button"
                 onClick={() => handleNav("today")}
-                className="min-h-11 rounded-xl border border-border bg-ivory-soft px-3.5 py-2 text-xs font-semibold text-espresso transition-colors hover:bg-ivory-active cursor-pointer"
+                className="min-h-11 cursor-pointer rounded-xl border border-border bg-ivory-soft px-3.5 py-2 text-xs font-semibold text-espresso transition-colors duration-150 hover:bg-ivory-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
               >
                 اليوم
               </button>
@@ -594,12 +595,12 @@ export function SalonCalendarDashboard({
                 <button
                   type="button"
                   onClick={() => handleNav("prev")}
-                  className="flex size-11 items-center justify-center rounded-lg text-espresso transition-colors hover:bg-white cursor-pointer"
+                  className="flex size-11 cursor-pointer items-center justify-center rounded-lg text-espresso transition-colors duration-150 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                   aria-label="الفترة السابقة"
                 >
-                  <ChevronRight className="size-4" />
+                  <ChevronRight className="size-4" aria-hidden="true" />
                 </button>
-                <span className="px-2 text-xs font-bold text-espresso">
+                <span className="px-2 text-xs font-bold tabular-nums text-espresso">
                   {isMobile && activeView !== "dayGridMonth"
                     ? formatArabicShortDate(selectedDate)
                     : calendarTitle || formatArabicShortDate(selectedDate)}
@@ -607,10 +608,10 @@ export function SalonCalendarDashboard({
                 <button
                   type="button"
                   onClick={() => handleNav("next")}
-                  className="flex size-11 items-center justify-center rounded-lg text-espresso transition-colors hover:bg-white cursor-pointer"
+                  className="flex size-11 cursor-pointer items-center justify-center rounded-lg text-espresso transition-colors duration-150 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                   aria-label="الفترة التالية"
                 >
-                  <ChevronLeft className="size-4" />
+                  <ChevronLeft className="size-4" aria-hidden="true" />
                 </button>
               </div>
 
@@ -619,7 +620,7 @@ export function SalonCalendarDashboard({
                 value={selectedDate}
                 onChange={(e) => handleJumpToDate(e.target.value)}
                 aria-label="الانتقال إلى تاريخ محدد"
-                className="min-h-11 rounded-xl border border-border bg-ivory-soft px-3 py-1.5 text-xs font-semibold text-espresso focus:border-gold focus:bg-white focus:outline-none"
+                className="min-h-11 rounded-xl border border-border bg-ivory-soft px-3 py-1.5 text-xs font-semibold tabular-nums text-espresso focus-visible:border-gold focus-visible:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/30"
               />
             </div>
           </div>
@@ -628,9 +629,10 @@ export function SalonCalendarDashboard({
           <div className="flex flex-wrap items-center gap-2 pt-1">
             <button
               type="button"
+              aria-pressed={selectedStaffId === "all"}
               onClick={() => setSelectedStaffId("all")}
               className={cn(
-                "min-h-11 rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer",
+                "min-h-11 cursor-pointer rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2",
                 selectedStaffId === "all"
                   ? "bg-bronze text-white"
                   : "bg-ivory-soft text-espresso hover:bg-ivory-active"
@@ -647,11 +649,12 @@ export function SalonCalendarDashboard({
                   <button
                     key={member.id}
                     type="button"
+                    aria-pressed={isSelected}
                     onClick={() =>
                       setSelectedStaffId(isSelected ? "all" : member.id)
                     }
                     className={cn(
-                      "inline-flex min-h-11 items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer",
+                      "inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2",
                       isSelected
                         ? "border-bronze bg-ivory-active text-bronze"
                         : "border-border bg-white text-espresso hover:bg-ivory-soft"
@@ -677,7 +680,7 @@ export function SalonCalendarDashboard({
         {/* Calendar Body */}
         <div className="p-3 sm:p-4">
           {loading && (
-            <div className="mb-2 text-xs font-medium text-taupe">
+            <div className="mb-2 text-xs font-medium text-taupe-ink">
               جاري تحديث التقويم...
             </div>
           )}
@@ -703,7 +706,7 @@ export function SalonCalendarDashboard({
                         <h3 className="text-sm font-bold text-espresso">
                           {formatArabicShortDate(dateStr)}
                         </h3>
-                        <p className="text-[11px] text-taupe bidi-ltr">
+                        <p className="text-[11px] text-taupe-ink bidi-ltr">
                           {dateStr}
                         </p>
                       </div>
@@ -728,7 +731,7 @@ export function SalonCalendarDashboard({
                               <p className="font-bold text-espresso">
                                 إجازة • {off.staff?.full_name}
                               </p>
-                              <p className="text-[11px] text-taupe">
+                              <p className="text-[11px] text-taupe-ink">
                                 يوم عطلة ({off.start_date} ← {off.end_date})
                               </p>
                             </div>
@@ -739,7 +742,7 @@ export function SalonCalendarDashboard({
                     )}
 
                     {dayAppointments.length === 0 ? (
-                      <p className="rounded-xl bg-white/75 px-3 py-4 text-center text-xs text-taupe">
+                      <p className="rounded-xl border border-border/70 bg-white px-3 py-4 text-center text-xs text-taupe-ink">
                         لا توجد مواعيد في هذا اليوم
                       </p>
                     ) : (
@@ -772,7 +775,7 @@ export function SalonCalendarDashboard({
                                       <Clock className="size-3.5" />
                                       {appt.start_time} - {appt.end_time}
                                     </span>
-                                    <span className="text-taupe">•</span>
+                                    <span className="text-taupe-ink">•</span>
                                     <span className="text-espresso">
                                       {appt.staff?.full_name}
                                     </span>
@@ -780,7 +783,7 @@ export function SalonCalendarDashboard({
                                   <p className="text-sm font-bold text-espresso">
                                     {appt.client?.full_name}
                                   </p>
-                                  <p className="text-xs text-taupe">
+                                  <p className="text-xs text-taupe-ink">
                                     {firstService}
                                     {extra > 0 ? ` + ${extra} خدمات` : ""}
                                   </p>
@@ -844,7 +847,7 @@ export function SalonCalendarDashboard({
           )}
 
           {/* Quick hint below calendar */}
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-taupe">
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-taupe-ink">
             <span className="inline-flex items-center gap-1.5">
               <CalendarDays className="size-3.5 text-gold" />
               <span>

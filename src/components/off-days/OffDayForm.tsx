@@ -226,7 +226,7 @@ export function OffDayForm({
       </div>
 
       {checkingConflicts && (
-        <div className="flex items-center gap-2 text-xs text-taupe">
+        <div className="flex items-center gap-2 text-xs text-taupe-ink">
           <Loader2 className="size-3.5 animate-spin" />
           <span>جاري التحقق من المواعيد المتعارضة...</span>
         </div>
@@ -348,7 +348,7 @@ export function OffDayForm({
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-lg">
-          <CalendarOff className="size-5 text-taupe" />
+          <CalendarOff className="size-5 text-taupe-ink" />
           <span>{isEditing ? "تعديل يوم عطلة" : "إضافة يوم عطلة"}</span>
         </CardTitle>
       </CardHeader>

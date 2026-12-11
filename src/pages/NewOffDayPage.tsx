@@ -64,7 +64,7 @@ export function NewOffDayPage() {
           </CardHeader>
           <CardContent className="space-y-2.5">
             {state.offDays.length === 0 ? (
-              <p className="text-xs text-taupe">لا توجد إجازات مسجلة حالياً.</p>
+              <p className="text-xs text-taupe-ink">لا توجد إجازات مسجلة حالياً.</p>
             ) : (
               state.offDays.slice(0, 12).map((off) => (
                 <Link
@@ -78,7 +78,7 @@ export function NewOffDayPage() {
                     </span>
                     <Badge variant="neutral">يوم عطلة</Badge>
                   </div>
-                  <p className="mt-1 text-taupe bidi-ltr">
+                  <p className="mt-1 text-taupe-ink bidi-ltr">
                     {off.start_date} → {off.end_date}
                   </p>
                   {off.notes && (

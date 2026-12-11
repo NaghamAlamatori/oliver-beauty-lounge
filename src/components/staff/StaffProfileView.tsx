@@ -86,7 +86,7 @@ export function StaffProfileView({
         <div className="space-y-1">
           <Link
             to="/staff"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-taupe hover:text-bronze"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-taupe-ink hover:text-bronze"
           >
             <ArrowRight className="size-3.5" />
             <span>العودة إلى الموظفين</span>
@@ -113,7 +113,7 @@ export function StaffProfileView({
         >
           {staffMember.is_active ? (
             <>
-              <UserX className="size-4 text-taupe" />
+              <UserX className="size-4 text-taupe-ink" />
               <span>إيقاف الموظف</span>
             </>
           ) : (
@@ -129,7 +129,7 @@ export function StaffProfileView({
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
         <Card>
           <CardHeader className="p-4 pb-1">
-            <CardTitle className="text-xs font-medium text-taupe">
+            <CardTitle className="text-xs font-medium text-taupe-ink">
               إجمالي المواعيد
             </CardTitle>
           </CardHeader>
@@ -141,7 +141,7 @@ export function StaffProfileView({
         </Card>
         <Card>
           <CardHeader className="p-4 pb-1">
-            <CardTitle className="text-xs font-medium text-taupe">
+            <CardTitle className="text-xs font-medium text-taupe-ink">
               المواعيد المكتملة
             </CardTitle>
           </CardHeader>
@@ -153,7 +153,7 @@ export function StaffProfileView({
         </Card>
         <Card>
           <CardHeader className="p-4 pb-1">
-            <CardTitle className="text-xs font-medium text-taupe">
+            <CardTitle className="text-xs font-medium text-taupe-ink">
               المواعيد القادمة
             </CardTitle>
           </CardHeader>
@@ -165,7 +165,7 @@ export function StaffProfileView({
         </Card>
         <Card>
           <CardHeader className="p-4 pb-1">
-            <CardTitle className="text-xs font-medium text-taupe">
+            <CardTitle className="text-xs font-medium text-taupe-ink">
               إجمالي الإيرادات
             </CardTitle>
           </CardHeader>
@@ -186,27 +186,27 @@ export function StaffProfileView({
             </CardHeader>
             <CardContent className="space-y-3 text-sm">
               <div className="flex items-center justify-between">
-                <span className="text-taupe">رقم الهاتف</span>
+                <span className="text-taupe-ink">رقم الهاتف</span>
                 <span className="inline-flex items-center gap-1.5 bidi-ltr">
                   <Phone className="size-3.5 text-gold" />
                   {staffMember.mobile_number ?? "—"}
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-taupe">البريد</span>
+                <span className="text-taupe-ink">البريد</span>
                 <span className="inline-flex items-center gap-1.5 text-xs bidi-ltr">
-                  <Mail className="size-3.5 text-taupe" />
+                  <Mail className="size-3.5 text-taupe-ink" />
                   {staffMember.email ?? "—"}
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-taupe">تاريخ الانضمام</span>
+                <span className="text-taupe-ink">تاريخ الانضمام</span>
                 <span className="bidi-ltr">
                   {staffMember.date_of_joining ?? "—"}
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-taupe">تاريخ الميلاد</span>
+                <span className="text-taupe-ink">تاريخ الميلاد</span>
                 <span className="bidi-ltr">
                   {staffMember.date_of_birth ?? "—"}
                 </span>
@@ -222,13 +222,13 @@ export function StaffProfileView({
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
-                <CalendarOff className="size-4 text-taupe" />
+                <CalendarOff className="size-4 text-taupe-ink" />
                 <span>سجل الإجازات ({offDays.length})</span>
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-2">
               {offDays.length === 0 ? (
-                <p className="text-xs text-taupe">لا توجد إجازات مسجلة.</p>
+                <p className="text-xs text-taupe-ink">لا توجد إجازات مسجلة.</p>
               ) : (
                 offDays.map((off) => (
                   <Link
@@ -240,7 +240,7 @@ export function StaffProfileView({
                       {off.start_date} → {off.end_date}
                     </p>
                     {off.notes && (
-                      <p className="mt-1 text-taupe">{off.notes}</p>
+                      <p className="mt-1 text-taupe-ink">{off.notes}</p>
                     )}
                   </Link>
                 ))
@@ -259,7 +259,7 @@ export function StaffProfileView({
           </CardHeader>
           <CardContent className="space-y-3">
             {appointments.length === 0 ? (
-              <p className="rounded-xl bg-ivory-soft p-6 text-center text-xs text-taupe">
+              <p className="rounded-xl bg-ivory-soft p-6 text-center text-xs text-taupe-ink">
                 لا توجد مواعيد مسجلة لهذا الموظف.
               </p>
             ) : (
@@ -274,8 +274,8 @@ export function StaffProfileView({
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
                         <span className="bidi-ltr">{appt.appointment_date}</span>
-                        <span className="text-taupe">•</span>
-                        <span className="bidi-ltr text-taupe">
+                        <span className="text-taupe-ink">•</span>
+                        <span className="bidi-ltr text-taupe-ink">
                           {appt.start_time} - {appt.end_time}
                         </span>
                         <Badge variant={meta.variant}>{meta.label}</Badge>
@@ -283,7 +283,7 @@ export function StaffProfileView({
                       <p className="text-sm font-bold text-espresso">
                         {appt.client?.full_name}
                       </p>
-                      <p className="text-xs text-taupe">
+                      <p className="text-xs text-taupe-ink">
                         {appt.services
                           .map((s) => s.service_name_snapshot)
                           .join(" + ")}

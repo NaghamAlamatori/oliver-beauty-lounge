@@ -162,7 +162,7 @@ export function ServicesDirectory({
         <CardContent className="space-y-4 p-4 sm:p-5">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="relative flex-1 sm:max-w-md">
-              <Search className="pointer-events-none absolute top-1/2 start-3.5 size-4 -translate-y-1/2 text-taupe" />
+              <Search className="pointer-events-none absolute top-1/2 start-3.5 size-4 -translate-y-1/2 text-taupe-ink" />
               <Input
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -173,7 +173,7 @@ export function ServicesDirectory({
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
-                  className="absolute top-1/2 end-2.5 flex size-7 -translate-y-1/2 items-center justify-center rounded-lg text-taupe hover:bg-ivory-soft cursor-pointer"
+                  className="absolute top-1/2 end-2.5 flex size-7 -translate-y-1/2 items-center justify-center rounded-lg text-taupe-ink hover:bg-ivory-soft cursor-pointer"
                   aria-label="مسح البحث"
                 >
                   <X className="size-3.5" />
@@ -181,7 +181,7 @@ export function ServicesDirectory({
               )}
             </div>
 
-            <label className="inline-flex min-h-10 items-center gap-2 text-xs font-semibold text-taupe cursor-pointer">
+            <label className="inline-flex min-h-10 items-center gap-2 text-xs font-semibold text-taupe-ink cursor-pointer">
               <input
                 type="checkbox"
                 checked={showArchived}
@@ -194,7 +194,7 @@ export function ServicesDirectory({
 
           {filteredServices.length === 0 ? (
             <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-champagne bg-ivory/40 py-12 text-center">
-              <Scissors className="size-8 text-taupe" />
+              <Scissors className="size-8 text-taupe-ink" />
               <p className="text-sm font-bold text-espresso">
                 لا توجد خدمات مطابقة
               </p>
@@ -205,23 +205,23 @@ export function ServicesDirectory({
               <div className="hidden overflow-x-auto md:block">
                 <table className="w-full border-separate border-spacing-y-2 text-start text-sm">
                   <thead>
-                    <tr className="text-xs font-semibold text-taupe">
-                      <th className="rounded-s-xl bg-ivory-soft px-4 py-3 text-start">
+                    <tr className="text-xs font-semibold text-taupe-ink">
+                      <th scope="col" className="rounded-s-xl bg-ivory-soft px-4 py-3 text-start">
                         الخدمة
                       </th>
-                      <th className="bg-ivory-soft px-4 py-3 text-start">
+                      <th scope="col" className="bg-ivory-soft px-4 py-3 text-start">
                         الوصف
                       </th>
-                      <th className="bg-ivory-soft px-4 py-3 text-start">
+                      <th scope="col" className="bg-ivory-soft px-4 py-3 text-start">
                         السعر الافتراضي
                       </th>
-                      <th className="bg-ivory-soft px-4 py-3 text-start">
+                      <th scope="col" className="bg-ivory-soft px-4 py-3 text-start">
                         المدة
                       </th>
-                      <th className="bg-ivory-soft px-4 py-3 text-start">
+                      <th scope="col" className="bg-ivory-soft px-4 py-3 text-start">
                         الحالة
                       </th>
-                      <th className="rounded-e-xl bg-ivory-soft px-4 py-3 text-end">
+                      <th scope="col" className="rounded-e-xl bg-ivory-soft px-4 py-3 text-end">
                         الإجراءات
                       </th>
                     </tr>
@@ -235,7 +235,7 @@ export function ServicesDirectory({
                         <td className="rounded-s-xl border-y border-s border-border/70 px-4 py-3.5 font-bold text-espresso">
                           {svc.name}
                         </td>
-                        <td className="max-w-[260px] truncate border-y border-border/70 px-4 py-3.5 text-xs text-taupe">
+                        <td className="max-w-[260px] truncate border-y border-border/70 px-4 py-3.5 text-xs text-taupe-ink">
                           {svc.description || "—"}
                         </td>
                         <td className="border-y border-border/70 px-4 py-3.5 font-bold text-bronze">
@@ -274,7 +274,7 @@ export function ServicesDirectory({
                             >
                               {svc.is_active ? (
                                 <>
-                                  <Archive className="size-3.5 text-taupe" />
+                                  <Archive className="size-3.5 text-taupe-ink" />
                                   <span>أرشفة</span>
                                 </>
                               ) : (
@@ -305,7 +305,7 @@ export function ServicesDirectory({
                           {svc.name}
                         </h3>
                         {svc.description && (
-                          <p className="text-xs text-taupe">
+                          <p className="text-xs text-taupe-ink">
                             {svc.description}
                           </p>
                         )}
@@ -322,7 +322,7 @@ export function ServicesDirectory({
                           settings.currency_symbol
                         )}
                       </span>
-                      <span className="inline-flex items-center gap-1 text-taupe">
+                      <span className="inline-flex items-center gap-1 text-taupe-ink">
                         <Clock className="size-3.5" />
                         {svc.duration_minutes} دقيقة
                       </span>

@@ -5,8 +5,8 @@ import { Card, CardContent } from "@/components/ui/card";
 export function PageLoader({ message = "جاري التحميل..." }: { message?: string }) {
   return (
     <Card>
-      <CardContent className="flex items-center justify-center gap-3 p-12 text-sm font-semibold text-taupe">
-        <Loader2 className="size-5 animate-spin text-gold" />
+      <CardContent className="flex items-center justify-center gap-3 p-12 text-sm font-semibold text-taupe-ink">
+        <Loader2 className="size-5 motion-safe:animate-spin text-gold" aria-hidden="true" />
         <span>{message}</span>
       </CardContent>
     </Card>

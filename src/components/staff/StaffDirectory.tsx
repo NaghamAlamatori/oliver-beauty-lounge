@@ -163,7 +163,7 @@ export function StaffDirectory({ initialStaff }: { initialStaff: Staff[] }) {
       <Card>
         <CardContent className="p-4 sm:p-5">
           {staffList.length === 0 ? (
-            <div className="py-12 text-center text-sm text-taupe">
+            <div className="py-12 text-center text-sm text-taupe-ink">
               لا يوجد موظفون مسجلون حالياً.
             </div>
           ) : (
@@ -172,26 +172,26 @@ export function StaffDirectory({ initialStaff }: { initialStaff: Staff[] }) {
               <div className="hidden overflow-x-auto md:block">
                 <table className="w-full border-separate border-spacing-y-2 text-start text-sm">
                   <thead>
-                    <tr className="text-xs font-semibold text-taupe">
-                      <th className="rounded-s-xl bg-ivory-soft px-4 py-3 text-start">
+                    <tr className="text-xs font-semibold text-taupe-ink">
+                      <th scope="col" className="rounded-s-xl bg-ivory-soft px-4 py-3 text-start">
                         الاسم
                       </th>
-                      <th className="bg-ivory-soft px-4 py-3 text-start">
+                      <th scope="col" className="bg-ivory-soft px-4 py-3 text-start">
                         لون التقويم
                       </th>
-                      <th className="bg-ivory-soft px-4 py-3 text-start">
+                      <th scope="col" className="bg-ivory-soft px-4 py-3 text-start">
                         رقم الهاتف
                       </th>
-                      <th className="bg-ivory-soft px-4 py-3 text-start">
+                      <th scope="col" className="bg-ivory-soft px-4 py-3 text-start">
                         البريد الإلكتروني
                       </th>
-                      <th className="bg-ivory-soft px-4 py-3 text-start">
+                      <th scope="col" className="bg-ivory-soft px-4 py-3 text-start">
                         تاريخ الانضمام
                       </th>
-                      <th className="bg-ivory-soft px-4 py-3 text-start">
+                      <th scope="col" className="bg-ivory-soft px-4 py-3 text-start">
                         الحالة
                       </th>
-                      <th className="rounded-e-xl bg-ivory-soft px-4 py-3 text-end">
+                      <th scope="col" className="rounded-e-xl bg-ivory-soft px-4 py-3 text-end">
                         الإجراءات
                       </th>
                     </tr>
@@ -211,7 +211,7 @@ export function StaffDirectory({ initialStaff }: { initialStaff: Staff[] }) {
                           </Link>
                         </td>
                         <td className="border-y border-border/70 px-4 py-3.5">
-                          <span className="inline-flex items-center gap-2 text-xs font-medium text-taupe">
+                          <span className="inline-flex items-center gap-2 text-xs font-medium text-taupe-ink">
                             <span
                               className="size-4 rounded-md border border-black/10"
                               style={{ backgroundColor: member.calendar_color }}
@@ -230,7 +230,7 @@ export function StaffDirectory({ initialStaff }: { initialStaff: Staff[] }) {
                             "—"
                           )}
                         </td>
-                        <td className="border-y border-border/70 px-4 py-3.5 text-xs text-taupe">
+                        <td className="border-y border-border/70 px-4 py-3.5 text-xs text-taupe-ink">
                           {member.email ? (
                             <span className="bidi-ltr">{member.email}</span>
                           ) : (
@@ -279,7 +279,7 @@ export function StaffDirectory({ initialStaff }: { initialStaff: Staff[] }) {
                             >
                               {member.is_active ? (
                                 <>
-                                  <UserX className="size-3.5 text-taupe" />
+                                  <UserX className="size-3.5 text-taupe-ink" />
                                   <span>إيقاف</span>
                                 </>
                               ) : (
@@ -325,7 +325,7 @@ export function StaffDirectory({ initialStaff }: { initialStaff: Staff[] }) {
                           </p>
                         )}
                         {member.email && (
-                          <p className="flex items-center gap-1.5 text-xs text-taupe">
+                          <p className="flex items-center gap-1.5 text-xs text-taupe-ink">
                             <Mail className="size-3.5" />
                             <span className="bidi-ltr">{member.email}</span>
                           </p>

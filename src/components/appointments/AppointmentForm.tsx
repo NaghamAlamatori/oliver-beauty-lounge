@@ -75,6 +75,7 @@ export function AppointmentForm({
   const [clientResults, setClientResults] = React.useState<Client[]>([]);
   const [searchingClients, setSearchingClients] = React.useState(false);
   const [dropdownOpen, setDropdownOpen] = React.useState(false);
+  const [activeOptionIndex, setActiveOptionIndex] = React.useState(-1);
 
   // New client dialog
   const [newClientDialogOpen, setNewClientDialogOpen] = React.useState(false);
@@ -418,27 +419,29 @@ export function AppointmentForm({
             </CardTitle>
 
             {!isEditing && (
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2" role="group" aria-label="نوع الحجز">
                 <button
                   type="button"
+                  aria-pressed={mode === "appointment"}
                   onClick={() => setMode("appointment")}
                   className={cn(
-                    "min-h-10 rounded-xl px-4 py-2 text-xs font-semibold transition-colors cursor-pointer",
+                    "min-h-10 cursor-pointer rounded-xl px-4 py-2 text-xs font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2",
                     mode === "appointment"
                       ? "bg-ivory-active text-bronze shadow-[inset_0_0_0_1px_rgba(167,122,67,0.28)]"
-                      : "bg-ivory-soft text-taupe hover:text-espresso"
+                      : "bg-ivory-soft text-taupe-ink hover:text-espresso"
                   )}
                 >
                   موعد
                 </button>
                 <button
                   type="button"
+                  aria-pressed={mode === "offday"}
                   onClick={() => setMode("offday")}
                   className={cn(
-                    "min-h-10 rounded-xl px-4 py-2 text-xs font-semibold transition-colors cursor-pointer",
+                    "min-h-10 cursor-pointer rounded-xl px-4 py-2 text-xs font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2",
                     mode === "offday"
                       ? "bg-offday-surface text-espresso shadow-[inset_0_0_0_1px_rgba(138,118,97,0.35)]"
-                      : "bg-ivory-soft text-taupe hover:text-espresso"
+                      : "bg-ivory-soft text-taupe-ink hover:text-espresso"
                   )}
                 >
                   يوم عطلة
@@ -497,15 +500,56 @@ export function AppointmentForm({
                       اسم العميل (بحث بالاسم أو رقم الهاتف) *
                     </Label>
                     <div className="relative">
-                      <Search className="pointer-events-none absolute top-1/2 start-3.5 size-4 -translate-y-1/2 text-taupe" />
+                      <Search
+                        aria-hidden="true"
+                        className="pointer-events-none absolute top-1/2 start-3.5 size-4 -translate-y-1/2 text-taupe-ink"
+                      />
                       <Input
                         id="client-autocomplete"
+                        role="combobox"
+                        aria-expanded={dropdownOpen}
+                        aria-controls="client-search-listbox"
+                        aria-autocomplete="list"
+                        aria-activedescendant={
+                          dropdownOpen && activeOptionIndex >= 0
+                            ? `client-option-${activeOptionIndex}`
+                            : undefined
+                        }
                         value={clientQuery}
                         onFocus={() => setDropdownOpen(true)}
                         onChange={(e) => {
                           setClientQuery(e.target.value);
                           setSelectedClient(null);
+                          setActiveOptionIndex(-1);
                           setDropdownOpen(true);
+                        }}
+                        onKeyDown={(e) => {
+                          if (!dropdownOpen && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
+                            setDropdownOpen(true);
+                            return;
+                          }
+                          if (e.key === "Escape") {
+                            setDropdownOpen(false);
+                            setActiveOptionIndex(-1);
+                          } else if (e.key === "ArrowDown" && clientResults.length > 0) {
+                            e.preventDefault();
+                            setActiveOptionIndex((prev) =>
+                              prev < clientResults.length - 1 ? prev + 1 : 0
+                            );
+                          } else if (e.key === "ArrowUp" && clientResults.length > 0) {
+                            e.preventDefault();
+                            setActiveOptionIndex((prev) =>
+                              prev > 0 ? prev - 1 : clientResults.length - 1
+                            );
+                          } else if (
+                            e.key === "Enter" &&
+                            dropdownOpen &&
+                            activeOptionIndex >= 0 &&
+                            clientResults[activeOptionIndex]
+                          ) {
+                            e.preventDefault();
+                            handleSelectClient(clientResults[activeOptionIndex]);
+                          }
                         }}
                         placeholder="بحث بالاسم أو رقم الهاتف..."
                         className="ps-10 pe-9"
@@ -517,12 +561,13 @@ export function AppointmentForm({
                           onClick={() => {
                             setClientQuery("");
                             setSelectedClient(null);
+                            setActiveOptionIndex(-1);
                             setDropdownOpen(true);
                           }}
-                          className="absolute top-1/2 end-2.5 flex size-7 -translate-y-1/2 items-center justify-center rounded-lg text-taupe hover:bg-ivory-soft cursor-pointer"
+                          className="absolute top-1/2 end-2.5 flex size-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg text-taupe-ink transition-colors duration-150 hover:bg-ivory-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                           aria-label="مسح اختيار العميل"
                         >
-                          <X className="size-3.5" />
+                          <X className="size-3.5" aria-hidden="true" />
                         </button>
                       )}
                     </div>
@@ -530,13 +575,13 @@ export function AppointmentForm({
                     {dropdownOpen && (
                       <div className="absolute z-20 mt-1 max-h-64 w-full overflow-y-auto rounded-xl border border-champagne bg-white p-1.5 shadow-lg">
                         {searchingClients ? (
-                          <div className="flex items-center gap-2 p-3 text-xs text-taupe">
-                            <Loader2 className="size-3.5 animate-spin" />
+                          <div className="flex items-center gap-2 p-3 text-xs text-taupe-ink" role="status" aria-live="polite">
+                            <Loader2 className="size-3.5 motion-safe:animate-spin" aria-hidden="true" />
                             <span>جاري البحث...</span>
                           </div>
                         ) : clientResults.length === 0 ? (
                           <div className="space-y-2 p-3 text-center">
-                            <p className="text-xs text-taupe">
+                            <p className="text-xs text-taupe-ink">
                               لا توجد نتائج مطابقة لـ &ldquo;{clientQuery}&rdquo;
                             </p>
                             <Button
@@ -548,23 +593,36 @@ export function AppointmentForm({
                                 setNewClientDialogOpen(true);
                               }}
                             >
-                              <UserPlus className="size-3.5" />
+                              <UserPlus className="size-3.5" aria-hidden="true" />
                               <span>إضافة عميل جديد</span>
                             </Button>
                           </div>
                         ) : (
-                          <ul className="space-y-1">
-                            {clientResults.map((c) => (
-                              <li key={c.id}>
+                          <ul
+                            id="client-search-listbox"
+                            role="listbox"
+                            aria-label="نتائج البحث عن العملاء"
+                            className="space-y-1"
+                          >
+                            {clientResults.map((c, idx) => (
+                              <li key={c.id} role="presentation">
                                 <button
+                                  id={`client-option-${idx}`}
                                   type="button"
+                                  role="option"
+                                  aria-selected={
+                                    selectedClient?.id === c.id || idx === activeOptionIndex
+                                  }
                                   onClick={() => handleSelectClient(c)}
-                                  className="flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-start text-xs transition-colors hover:bg-ivory-soft cursor-pointer"
+                                  className={cn(
+                                    "flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg px-3 py-2 text-start text-xs transition-colors duration-150 hover:bg-ivory-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold",
+                                    idx === activeOptionIndex && "bg-ivory-soft"
+                                  )}
                                 >
                                   <span className="font-bold text-espresso">
                                     {c.full_name}
                                   </span>
-                                  <span className="text-taupe bidi-ltr">
+                                  <span className="tabular-nums text-taupe-ink bidi-ltr">
                                     {c.mobile_number}
                                   </span>
                                 </button>
@@ -615,7 +673,7 @@ export function AppointmentForm({
 
                 {selectedClient?.notes && (
                   <div className="rounded-xl border border-border bg-ivory/60 px-4 py-2.5 text-xs text-espresso">
-                    <span className="font-bold text-taupe">
+                    <span className="font-bold text-taupe-ink">
                       ملاحظات ملف العميل:{" "}
                     </span>
                     {selectedClient.notes}
@@ -672,7 +730,7 @@ export function AppointmentForm({
                   className={cn(
                     "flex items-center gap-2.5 rounded-xl border px-4 py-3 text-xs font-semibold",
                     checkingAvailability
-                      ? "border-border bg-ivory-soft text-taupe"
+                      ? "border-border bg-ivory-soft text-taupe-ink"
                       : effectiveAvailability.available
                         ? "border-emerald-200 bg-emerald-50 text-emerald-900"
                         : "border-red-200 bg-red-50 text-red-900"
@@ -708,7 +766,7 @@ export function AppointmentForm({
               <section className="space-y-3 border-t border-border/70 pt-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h2 className="text-sm font-bold text-espresso">الخدمات *</h2>
-                  <span className="text-xs text-taupe">
+                  <span className="text-xs text-taupe-ink">
                     المدة الإجمالية: {totalDurationMinutes} دقيقة
                   </span>
                 </div>
@@ -745,7 +803,7 @@ export function AppointmentForm({
                           className="gap-2 py-1.5 pe-2 ps-3"
                         >
                           <span>{item.service_name_snapshot}</span>
-                          <span className="text-[11px] text-taupe">
+                          <span className="text-[11px] text-taupe-ink">
                             (
                             {formatCurrency(
                               item.price_snapshot,

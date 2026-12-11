@@ -14,7 +14,7 @@ const buttonVariants = cva(
         outline:
           "border border-champagne bg-white text-espresso hover:bg-ivory-soft",
         ghost: "text-espresso hover:bg-ivory-soft",
-        gold: "bg-gold text-white hover:bg-bronze shadow-xs",
+        gold: "bg-gold-ink text-white hover:bg-bronze shadow-xs",
         destructive:
           "bg-destructive text-destructive-foreground hover:bg-destructive/90",
       },
