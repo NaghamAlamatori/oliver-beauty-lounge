@@ -34,16 +34,28 @@ function mixHex(hexA: string, hexB: string, weightA: number): string {
     .padStart(2, "0")}${b.toString(16).padStart(2, "0")}`.toUpperCase();
 }
 
+function relativeLuminance(hex: string): number {
+  const channels = parseHex(hex).map((c) => {
+    const s = c / 255;
+    return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+  });
+  return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+}
+
 export function getPastelCardStyles(staffHex?: string | null) {
   const swatch =
     staffHex && /^#[0-9A-Fa-f]{6}$/.test(staffHex)
       ? staffHex
       : DEFAULT_STAFF_PASTEL_COLOR;
+  const isAlreadyLight = relativeLuminance(swatch) > 0.65;
+
   return {
     swatch,
-    cardBg: mixHex(swatch, "#FFFFFF", 0.28),
-    cardBorder: mixHex(swatch, "#FFFFFF", 0.55),
-    accentBar: swatch,
-    accentInk: mixHex(swatch, "#241811", 0.32),
+    cardBg: mixHex(swatch, "#FFFFFF", isAlreadyLight ? 0.65 : 0.30),
+    cardBorder: isAlreadyLight
+      ? mixHex(swatch, "#8A7661", 0.78)
+      : mixHex(swatch, "#FFFFFF", 0.55),
+    accentBar: isAlreadyLight ? mixHex(swatch, "#76502D", 0.72) : swatch,
+    accentInk: mixHex(swatch, "#241811", isAlreadyLight ? 0.25 : 0.32),
   };
 }
