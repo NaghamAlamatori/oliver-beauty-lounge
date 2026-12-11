@@ -140,7 +140,7 @@ export function ReportsDashboard({
       {/* Filter Card */}
       <Card>
         <CardContent className="space-y-4 p-4 sm:p-5">
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="inline-flex flex-wrap items-center gap-1 rounded-[8px] border border-[var(--border)] bg-[var(--surface-secondary)] p-0.5">
             {(
               [
                 { id: "today", label: "اليوم" },
@@ -160,10 +160,10 @@ export function ReportsDashboard({
                   }
                 }}
                 className={cn(
-                  "min-h-10 rounded-xl px-4 py-2 text-xs font-semibold transition-colors cursor-pointer",
+                  "min-h-9 rounded-[6px] px-3.5 py-1.5 text-xs transition-colors duration-150 cursor-pointer",
                   preset === item.id
-                    ? "bg-ivory-active text-bronze shadow-[inset_0_0_0_1px_rgba(167,122,67,0.3)]"
-                    : "bg-ivory-soft text-taupe-ink hover:text-espresso"
+                    ? "bg-[var(--surface)] font-semibold text-[var(--bronze)] shadow-xs"
+                    : "font-normal text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                 )}
               >
                 {item.label}
@@ -171,8 +171,8 @@ export function ReportsDashboard({
             ))}
 
             {loading && (
-              <span className="inline-flex items-center gap-1.5 text-xs text-taupe-ink ms-auto">
-                <Loader2 className="size-3.5 animate-spin text-gold" />
+              <span className="inline-flex items-center gap-1.5 text-xs text-[var(--text-muted)] ms-2 px-2">
+                <Loader2 className="size-3.5 motion-safe:animate-spin text-[var(--primary)]" />
                 <span>جاري التحديث...</span>
               </span>
             )}
@@ -223,124 +223,100 @@ export function ReportsDashboard({
       </Card>
 
       {/* Summary KPIs */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6 lg:gap-4">
-        <Card>
-          <CardHeader className="p-4 pb-1">
-            <CardTitle className="text-[11px] font-medium text-taupe-ink">
-              إجمالي المواعيد
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="p-4 pt-0">
-            <p className="font-brand text-2xl font-bold tabular-nums text-espresso">
-              {formatNumber(summary.totalAppointments)}
-            </p>
-          </CardContent>
-        </Card>
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="rounded-[10px] border border-[var(--border)] bg-[var(--surface)] px-4 py-3 shadow-[var(--shadow-card)]">
+          <p className="text-xs font-medium text-[var(--text-muted)]">
+            إجمالي المواعيد
+          </p>
+          <p className="mt-1.5 text-[22px] font-semibold leading-none tabular-nums text-[var(--text-primary)]">
+            {formatNumber(summary.totalAppointments)}
+          </p>
+        </div>
 
-        <Card>
-          <CardHeader className="p-4 pb-1">
-            <CardTitle className="text-[11px] font-medium text-taupe-ink">
-              المكتملة
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="p-4 pt-0">
-            <p className="font-brand text-2xl font-bold tabular-nums text-emerald-800">
-              {formatNumber(summary.completedAppointments)}
-            </p>
-          </CardContent>
-        </Card>
+        <div className="rounded-[10px] border border-[var(--border)] bg-[var(--surface)] px-4 py-3 shadow-[var(--shadow-card)]">
+          <p className="text-xs font-medium text-[var(--text-muted)]">
+            المكتملة
+          </p>
+          <p className="mt-1.5 text-[22px] font-semibold leading-none tabular-nums text-[var(--success-ink)]">
+            {formatNumber(summary.completedAppointments)}
+          </p>
+        </div>
 
-        <Card>
-          <CardHeader className="p-4 pb-1">
-            <CardTitle className="text-[11px] font-medium text-taupe-ink">
-              الملغاة / عدم الحضور
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="p-4 pt-0">
-            <p className="font-brand text-2xl font-bold tabular-nums text-red-800">
-              {formatNumber(summary.cancelledAppointments)} /{" "}
-              {formatNumber(summary.noShowAppointments)}
-            </p>
-          </CardContent>
-        </Card>
+        <div className="rounded-[10px] border border-[var(--border)] bg-[var(--surface)] px-4 py-3 shadow-[var(--shadow-card)]">
+          <p className="text-xs font-medium text-[var(--text-muted)]">
+            الملغاة / عدم الحضور
+          </p>
+          <p className="mt-1.5 text-[22px] font-semibold leading-none tabular-nums text-[var(--danger-ink)]">
+            {formatNumber(summary.cancelledAppointments)} /{" "}
+            {formatNumber(summary.noShowAppointments)}
+          </p>
+        </div>
 
-        <Card>
-          <CardHeader className="p-4 pb-1">
-            <CardTitle className="text-[11px] font-medium text-taupe-ink">
-              الإيرادات المحققة
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="p-4 pt-0">
-            <p className="text-lg font-bold text-bronze sm:text-xl">
-              <CurrencyText
-                amount={summary.totalRevenue}
-                symbol={settings.currency_symbol}
-              />
-            </p>
-          </CardContent>
-        </Card>
+        <div className="rounded-[10px] border border-[var(--border)] bg-[var(--surface)] px-4 py-3 shadow-[var(--shadow-card)]">
+          <p className="text-xs font-medium text-[var(--text-muted)]">
+            الإيرادات المحققة
+          </p>
+          <p className="mt-1.5 text-[19px] font-semibold leading-none text-[var(--bronze)] sm:text-[21px]">
+            <CurrencyText
+              amount={summary.totalRevenue}
+              symbol={settings.currency_symbol}
+            />
+          </p>
+        </div>
 
-        <Card>
-          <CardHeader className="p-4 pb-1">
-            <CardTitle className="text-[11px] font-medium text-taupe-ink">
-              إجمالي الخصومات
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="p-4 pt-0">
-            <p className="text-lg font-bold text-espresso sm:text-xl">
-              <CurrencyText
-                amount={summary.totalDiscounts}
-                symbol={settings.currency_symbol}
-              />
-            </p>
-          </CardContent>
-        </Card>
+        <div className="rounded-[10px] border border-[var(--border)] bg-[var(--surface)] px-4 py-3 shadow-[var(--shadow-card)]">
+          <p className="text-xs font-medium text-[var(--text-muted)]">
+            إجمالي الخصومات
+          </p>
+          <p className="mt-1.5 text-[19px] font-semibold leading-none text-[var(--text-primary)] sm:text-[21px]">
+            <CurrencyText
+              amount={summary.totalDiscounts}
+              symbol={settings.currency_symbol}
+            />
+          </p>
+        </div>
 
-        <Card>
-          <CardHeader className="p-4 pb-1">
-            <CardTitle className="text-[11px] font-medium text-taupe-ink">
-              عملاء جدد
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="p-4 pt-0">
-            <p className="font-brand text-2xl font-bold tabular-nums text-espresso">
-              {formatNumber(summary.newClientsCount)}
-            </p>
-          </CardContent>
-        </Card>
+        <div className="rounded-[10px] border border-[var(--border)] bg-[var(--surface)] px-4 py-3 shadow-[var(--shadow-card)]">
+          <p className="text-xs font-medium text-[var(--text-muted)]">
+            عملاء جدد
+          </p>
+          <p className="mt-1.5 text-[22px] font-semibold leading-none tabular-nums text-[var(--text-primary)]">
+            {formatNumber(summary.newClientsCount)}
+          </p>
+        </div>
       </div>
 
       {/* Breakdowns */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         {/* Top Services */}
         <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
-              <Scissors className="size-4 text-gold" />
+          <CardHeader className="border-b border-[var(--border)] pb-3.5">
+            <CardTitle className="flex items-center gap-2 text-[15px] font-semibold">
+              <Scissors className="size-4 text-[var(--primary)]" strokeWidth={1.75} />
               <span>الخدمات الأكثر طلباً</span>
             </CardTitle>
           </CardHeader>
-          <CardContent>
+          <CardContent className="pt-4">
             {summary.topServices.length === 0 ? (
-              <p className="rounded-xl bg-ivory-soft p-6 text-center text-xs text-taupe-ink">
+              <p className="rounded-[8px] bg-[var(--surface-secondary)] p-6 text-center text-xs text-[var(--text-muted)]">
                 لا توجد خدمات مسجلة في هذه الفترة.
               </p>
             ) : (
-              <div className="space-y-2.5">
+              <div className="divide-y divide-[var(--border)] rounded-[10px] border border-[var(--border)]">
                 {summary.topServices.map((item) => (
                   <div
                     key={item.service_name}
-                    className="flex items-center justify-between gap-3 rounded-xl border border-border bg-ivory/40 px-4 py-3 text-sm"
+                    className="flex items-center justify-between gap-3 px-4 py-3 text-sm transition-colors duration-150 hover:bg-[var(--background)]/50"
                   >
                     <div>
-                      <p className="font-bold text-espresso">
+                      <p className="font-medium text-[var(--text-primary)]">
                         {item.service_name}
                       </p>
-                      <p className="font-brand text-xs tabular-nums text-taupe-ink">
+                      <p className="text-xs tabular-nums text-[var(--text-muted)]">
                         عدد الحجوزات: {formatNumber(item.bookings_count)}
                       </p>
                     </div>
-                    <p className="font-bold text-bronze">
+                    <p className="font-semibold text-[var(--bronze)]">
                       <CurrencyText
                         amount={item.revenue}
                         symbol={settings.currency_symbol}
@@ -355,43 +331,43 @@ export function ReportsDashboard({
 
         {/* Staff Statistics */}
         <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
-              <Users className="size-4 text-gold" />
+          <CardHeader className="border-b border-[var(--border)] pb-3.5">
+            <CardTitle className="flex items-center gap-2 text-[15px] font-semibold">
+              <Users className="size-4 text-[var(--primary)]" strokeWidth={1.75} />
               <span>إحصائيات الموظفين</span>
             </CardTitle>
           </CardHeader>
-          <CardContent>
+          <CardContent className="pt-4">
             {summary.staffBreakdown.length === 0 ? (
-              <p className="rounded-xl bg-ivory-soft p-6 text-center text-xs text-taupe-ink">
-                لا توجد بيانات موظفات في هذه الفترة.
+              <p className="rounded-[8px] bg-[var(--surface-secondary)] p-6 text-center text-xs text-[var(--text-muted)]">
+                لا توجد بيانات موظفين في هذه الفترة.
               </p>
             ) : (
-              <div className="space-y-2.5">
+              <div className="divide-y divide-[var(--border)] rounded-[10px] border border-[var(--border)]">
                 {summary.staffBreakdown.map((item) => (
                   <div
                     key={item.staff_id}
-                    className="flex flex-col gap-2 rounded-xl border border-border bg-white px-4 py-3 text-sm sm:flex-row sm:items-center sm:justify-between"
+                    className="flex flex-col gap-2 px-4 py-3 text-sm transition-colors duration-150 hover:bg-[var(--background)]/50 sm:flex-row sm:items-center sm:justify-between"
                   >
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
                         <span
-                          className="size-3 rounded-full"
+                          className="size-2.5 rounded-full border border-black/10"
                           style={{ backgroundColor: item.calendar_color }}
                         />
-                        <span className="font-bold text-espresso">
+                        <span className="font-medium text-[var(--text-primary)]">
                           {item.staff_name}
                         </span>
                       </div>
-                      <p className="font-brand text-xs tabular-nums text-taupe-ink">
+                      <p className="text-xs tabular-nums text-[var(--text-muted)]">
                         الإجمالي: {toArabicDigits(item.total_appointments)} •
                         مكتملة: {toArabicDigits(item.completed_appointments)} •
                         ملغاة: {toArabicDigits(item.cancelled_appointments)} •
                         عدم حضور: {toArabicDigits(item.no_show_appointments)}
                       </p>
                     </div>
-                    <div className="flex items-center gap-1.5 font-bold text-bronze">
-                      <BarChart3 className="size-4 text-gold" aria-hidden="true" />
+                    <div className="flex items-center gap-1.5 font-semibold text-[var(--bronze)]">
+                      <BarChart3 className="size-4 text-[var(--primary)]" aria-hidden="true" />
                       <span>
                         <CurrencyText
                           amount={item.revenue}

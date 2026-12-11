@@ -192,13 +192,13 @@ export function ClientsDirectory({ initialClients }: ClientsDirectoryProps) {
           )}
 
           {!loading && !errorMessage && clients.length === 0 ? (
-            <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-champagne bg-ivory/40 px-4 py-12 text-center">
-              <Users className="size-8 text-taupe-ink" />
+            <div className="flex flex-col items-center justify-center gap-3 rounded-[10px] border border-dashed border-[var(--border-strong)] bg-[var(--background)]/40 px-4 py-12 text-center">
+              <Users className="size-7 text-[var(--text-muted)]" strokeWidth={1.75} />
               <div className="space-y-1">
-                <p className="text-sm font-bold text-espresso">
+                <p className="text-[15px] font-semibold text-[var(--text-primary)]">
                   لا يوجد عملاء مطابقون
                 </p>
-                <p className="text-xs text-taupe-ink">
+                <p className="text-xs text-[var(--text-muted)]">
                   {searchQuery
                     ? "يمكن تجربة البحث باسم أو رقم هاتف آخر، أو إضافة عميل جديد."
                     : "البدء بإضافة أول عميل إلى دليل الصالون."}
@@ -212,44 +212,44 @@ export function ClientsDirectory({ initialClients }: ClientsDirectoryProps) {
           ) : (
             <>
               {/* Desktop & Tablet Table (>= 768px) */}
-              <div className="hidden overflow-x-auto md:block">
-                <table className="w-full border-separate border-spacing-y-2 text-start text-sm">
-                  <thead>
-                    <tr className="text-xs font-semibold text-taupe-ink">
-                      <th scope="col" className="rounded-s-xl bg-ivory-soft px-4 py-3 text-start">
+              <div className="hidden overflow-x-auto rounded-[10px] border border-[var(--border)] md:block">
+                <table className="w-full border-collapse text-start text-sm">
+                  <thead className="border-b border-[var(--border)] bg-[var(--surface-secondary)]/70">
+                    <tr className="text-xs font-medium text-[var(--text-muted)]">
+                      <th scope="col" className="px-4 py-3 text-start">
                         الاسم
                       </th>
-                      <th scope="col" className="bg-ivory-soft px-4 py-3 text-start">
+                      <th scope="col" className="px-4 py-3 text-start">
                         رقم الهاتف
                       </th>
-                      <th scope="col" className="bg-ivory-soft px-4 py-3 text-start">
+                      <th scope="col" className="px-4 py-3 text-start">
                         البريد الإلكتروني
                       </th>
-                      <th scope="col" className="bg-ivory-soft px-4 py-3 text-start">
+                      <th scope="col" className="px-4 py-3 text-start">
                         تاريخ الميلاد
                       </th>
-                      <th scope="col" className="bg-ivory-soft px-4 py-3 text-start">
+                      <th scope="col" className="px-4 py-3 text-start">
                         آخر زيارة
                       </th>
-                      <th scope="col" className="bg-ivory-soft px-4 py-3 text-start">
+                      <th scope="col" className="px-4 py-3 text-start">
                         ملاحظات
                       </th>
-                      <th scope="col" className="rounded-e-xl bg-ivory-soft px-4 py-3 text-end">
+                      <th scope="col" className="px-4 py-3 text-end">
                         الملف
                       </th>
                     </tr>
                   </thead>
-                  <tbody>
+                  <tbody className="divide-y divide-[var(--border)] bg-[var(--surface)]">
                     {clients.map((client) => (
                       <tr
                         key={client.id}
-                        className="rounded-xl bg-white shadow-[0_1px_4px_rgba(58,42,29,0.05)] transition-colors hover:bg-ivory/60"
+                        className="transition-colors duration-150 hover:bg-[var(--background)]/60"
                       >
-                        <td className="rounded-s-xl border-y border-s border-border/70 px-4 py-3.5 font-bold text-espresso">
+                        <td className="px-4 py-3 font-medium text-[var(--text-primary)]">
                           <div className="flex items-center gap-2">
                             <Link
                               to={`/clients/${client.id}`}
-                              className="hover:text-bronze hover:underline"
+                              className="transition-colors hover:text-[var(--bronze)] hover:underline"
                             >
                               {client.full_name}
                             </Link>
@@ -258,19 +258,19 @@ export function ClientsDirectory({ initialClients }: ClientsDirectoryProps) {
                             )}
                           </div>
                         </td>
-                        <td className="border-y border-border/70 px-4 py-3.5 font-brand tabular-nums text-espresso">
+                        <td className="px-4 py-3 tabular-nums text-[var(--text-primary)]">
                           <span className="bidi-ltr">
                             {toArabicDigits(client.mobile_number)}
                           </span>
                         </td>
-                        <td className="border-y border-border/70 px-4 py-3.5 text-xs text-taupe-ink">
+                        <td className="px-4 py-3 text-xs text-[var(--text-muted)]">
                           {client.email ? (
                             <span className="bidi-ltr">{client.email}</span>
                           ) : (
                             "—"
                           )}
                         </td>
-                        <td className="border-y border-border/70 px-4 py-3.5 font-brand text-xs tabular-nums text-espresso">
+                        <td className="px-4 py-3 text-xs tabular-nums text-[var(--text-primary)]">
                           {client.date_of_birth ? (
                             <span className="bidi-ltr">
                               {toArabicDigits(client.date_of_birth)}
@@ -279,22 +279,22 @@ export function ClientsDirectory({ initialClients }: ClientsDirectoryProps) {
                             "—"
                           )}
                         </td>
-                        <td className="border-y border-border/70 px-4 py-3.5 font-brand text-xs tabular-nums text-espresso">
+                        <td className="px-4 py-3 text-xs tabular-nums text-[var(--text-primary)]">
                           {client.last_visit ? (
                             <span className="bidi-ltr">
                               {toArabicDigits(client.last_visit)}
                             </span>
                           ) : (
-                            "لا توجد زيارات"
+                            <span className="text-[var(--text-muted)]">لا توجد زيارات</span>
                           )}
                         </td>
-                        <td className="max-w-[200px] truncate border-y border-border/70 px-4 py-3.5 text-xs text-taupe-ink">
+                        <td className="max-w-[200px] truncate px-4 py-3 text-xs text-[var(--text-muted)]">
                           {client.notes || "—"}
                         </td>
-                        <td className="rounded-e-xl border-y border-e border-border/70 px-4 py-3.5 text-end">
+                        <td className="px-4 py-3 text-end">
                           <Link
                             to={`/clients/${client.id}`}
-                            className="inline-flex min-h-9 items-center rounded-lg bg-ivory-active px-3 py-1.5 text-xs font-semibold text-bronze hover:bg-champagne/60"
+                            className="inline-flex min-h-8 items-center rounded-[6px] border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-1 text-xs font-medium text-[var(--text-primary)] transition-colors duration-150 hover:bg-[var(--surface-secondary)]"
                           >
                             عرض الملف
                           </Link>
@@ -311,54 +311,54 @@ export function ClientsDirectory({ initialClients }: ClientsDirectoryProps) {
                   <Link
                     key={client.id}
                     to={`/clients/${client.id}`}
-                    className="block rounded-2xl border border-border bg-white p-4 shadow-xs transition-colors hover:bg-ivory-soft/50"
+                    className="block rounded-[10px] border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[var(--shadow-card)] transition-colors duration-150 hover:bg-[var(--background)]/50"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="space-y-1">
                         <div className="flex items-center gap-2">
-                          <h3 className="text-sm font-bold text-espresso">
+                          <h3 className="text-[15px] font-semibold text-[var(--text-primary)]">
                             {client.full_name}
                           </h3>
                           {client.is_archived && (
                             <Badge variant="neutral">مؤرشف</Badge>
                           )}
                         </div>
-                        <p className="flex items-center gap-1.5 font-brand text-xs tabular-nums text-espresso">
-                          <Phone className="size-3.5 text-gold" aria-hidden="true" />
+                        <p className="flex items-center gap-1.5 text-xs tabular-nums text-[var(--text-primary)]">
+                          <Phone className="size-3.5 text-[var(--primary)]" aria-hidden="true" />
                           <span className="bidi-ltr">
                             {toArabicDigits(client.mobile_number)}
                           </span>
                         </p>
                         {client.email && (
-                          <p className="flex items-center gap-1.5 text-xs text-taupe-ink">
-                            <Mail className="size-3.5 text-taupe-ink" aria-hidden="true" />
+                          <p className="flex items-center gap-1.5 text-xs text-[var(--text-muted)]">
+                            <Mail className="size-3.5 text-[var(--text-muted)]" aria-hidden="true" />
                             <span className="bidi-ltr">{client.email}</span>
                           </p>
                         )}
                       </div>
-                      <Badge variant="default" className="font-brand tabular-nums">
+                      <Badge variant="default" className="tabular-nums">
                         {toArabicDigits(client.total_appointments)} مواعيد
                       </Badge>
                     </div>
 
-                    <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-border/70 pt-2.5 text-[11px] text-taupe-ink">
+                    <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] pt-2.5 text-[11px] text-[var(--text-muted)]">
                       <span>
                         آخر زيارة:{" "}
-                        <span className="font-semibold text-espresso bidi-ltr">
-                          {client.last_visit ?? "—"}
+                        <span className="font-medium text-[var(--text-primary)] bidi-ltr">
+                          {client.last_visit ? toArabicDigits(client.last_visit) : "—"}
                         </span>
                       </span>
                       {client.date_of_birth && (
                         <span>
                           الميلاد:{" "}
                           <span className="bidi-ltr">
-                            {client.date_of_birth}
+                            {toArabicDigits(client.date_of_birth)}
                           </span>
                         </span>
                       )}
                     </div>
                     {client.notes && (
-                      <p className="mt-2 truncate rounded-lg bg-ivory-soft px-2.5 py-1.5 text-[11px] text-espresso">
+                      <p className="mt-2 truncate rounded-[6px] bg-[var(--surface-secondary)] px-2.5 py-1.5 text-[11px] text-[var(--text-primary)]">
                         {client.notes}
                       </p>
                     )}

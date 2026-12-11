@@ -193,58 +193,58 @@ export function ServicesDirectory({
           </div>
 
           {filteredServices.length === 0 ? (
-            <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-champagne bg-ivory/40 py-12 text-center">
-              <Scissors className="size-8 text-taupe-ink" />
-              <p className="text-sm font-bold text-espresso">
+            <div className="flex flex-col items-center justify-center gap-3 rounded-[10px] border border-dashed border-[var(--border-strong)] bg-[var(--background)]/40 py-12 text-center">
+              <Scissors className="size-7 text-[var(--text-muted)]" strokeWidth={1.75} />
+              <p className="text-[15px] font-semibold text-[var(--text-primary)]">
                 لا توجد خدمات مطابقة
               </p>
             </div>
           ) : (
             <>
               {/* Desktop & Tablet Table */}
-              <div className="hidden overflow-x-auto md:block">
-                <table className="w-full border-separate border-spacing-y-2 text-start text-sm">
-                  <thead>
-                    <tr className="text-xs font-semibold text-taupe-ink">
-                      <th scope="col" className="rounded-s-xl bg-ivory-soft px-4 py-3 text-start">
+              <div className="hidden overflow-x-auto rounded-[10px] border border-[var(--border)] md:block">
+                <table className="w-full border-collapse text-start text-sm">
+                  <thead className="border-b border-[var(--border)] bg-[var(--surface-secondary)]/70">
+                    <tr className="text-xs font-medium text-[var(--text-muted)]">
+                      <th scope="col" className="px-4 py-3 text-start">
                         الخدمة
                       </th>
-                      <th scope="col" className="bg-ivory-soft px-4 py-3 text-start">
+                      <th scope="col" className="px-4 py-3 text-start">
                         الوصف
                       </th>
-                      <th scope="col" className="bg-ivory-soft px-4 py-3 text-start">
+                      <th scope="col" className="px-4 py-3 text-start">
                         السعر الافتراضي
                       </th>
-                      <th scope="col" className="bg-ivory-soft px-4 py-3 text-start">
+                      <th scope="col" className="px-4 py-3 text-start">
                         المدة
                       </th>
-                      <th scope="col" className="rounded-e-xl bg-ivory-soft px-4 py-3 text-end">
+                      <th scope="col" className="px-4 py-3 text-end">
                         الإجراءات
                       </th>
                     </tr>
                   </thead>
-                  <tbody>
+                  <tbody className="divide-y divide-[var(--border)] bg-[var(--surface)]">
                     {filteredServices.map((svc) => (
                       <tr
                         key={svc.id}
-                        className="bg-white shadow-[0_1px_4px_rgba(58,42,29,0.05)]"
+                        className="transition-colors duration-150 hover:bg-[var(--background)]/60"
                       >
-                        <td className="rounded-s-xl border-y border-s border-border/70 px-4 py-3.5 font-bold text-espresso">
+                        <td className="px-4 py-3 font-medium text-[var(--text-primary)]">
                           {svc.name}
                         </td>
-                        <td className="max-w-[260px] truncate border-y border-border/70 px-4 py-3.5 text-xs text-taupe-ink">
+                        <td className="max-w-[260px] truncate px-4 py-3 text-xs text-[var(--text-muted)]">
                           {svc.description || "—"}
                         </td>
-                        <td className="border-y border-border/70 px-4 py-3.5 font-bold text-bronze">
+                        <td className="px-4 py-3 font-semibold text-[var(--bronze)]">
                           <CurrencyText
                             amount={svc.default_price}
                             symbol={settings.currency_symbol}
                           />
                         </td>
-                        <td className="border-y border-border/70 px-4 py-3.5 text-xs tabular-nums text-espresso">
+                        <td className="px-4 py-3 text-xs tabular-nums text-[var(--text-primary)]">
                           {toArabicDigits(svc.duration_minutes)} دقيقة
                         </td>
-                        <td className="rounded-e-xl border-y border-e border-border/70 px-4 py-3.5 text-end">
+                        <td className="px-4 py-3 text-end">
                           <div className="inline-flex items-center gap-1.5">
                             <Button
                               type="button"
@@ -252,7 +252,7 @@ export function ServicesDirectory({
                               variant="outline"
                               onClick={() => openEditModal(svc)}
                             >
-                              <Edit className="size-3.5 text-gold" />
+                              <Edit className="size-3.5 text-[var(--primary)]" />
                               <span>تعديل</span>
                             </Button>
                             <Button
@@ -264,12 +264,12 @@ export function ServicesDirectory({
                             >
                               {svc.is_active ? (
                                 <>
-                                  <Archive className="size-3.5 text-taupe-ink" />
+                                  <Archive className="size-3.5 text-[var(--text-muted)]" />
                                   <span>أرشفة</span>
                                 </>
                               ) : (
                                 <>
-                                  <ArchiveRestore className="size-3.5 text-emerald-700" />
+                                  <ArchiveRestore className="size-3.5 text-[var(--success-ink)]" />
                                   <span>تفعيل</span>
                                 </>
                               )}
@@ -287,33 +287,33 @@ export function ServicesDirectory({
                 {filteredServices.map((svc) => (
                   <div
                     key={svc.id}
-                    className="rounded-2xl border border-border bg-white p-4 shadow-xs"
+                    className="rounded-[10px] border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[var(--shadow-card)]"
                   >
                     <div className="space-y-1">
-                      <h3 className="text-sm font-bold text-espresso">
+                      <h3 className="text-[15px] font-semibold text-[var(--text-primary)]">
                         {svc.name}
                       </h3>
                       {svc.description && (
-                        <p className="text-xs text-taupe-ink">
+                        <p className="text-xs text-[var(--text-muted)]">
                           {svc.description}
                         </p>
                       )}
                     </div>
 
                     <div className="mt-3 flex items-center justify-between text-xs">
-                      <span className="font-bold text-bronze">
+                      <span className="font-semibold text-[var(--bronze)]">
                         <CurrencyText
                           amount={svc.default_price}
                           symbol={settings.currency_symbol}
                         />
                       </span>
-                      <span className="inline-flex items-center gap-1 tabular-nums text-taupe-ink">
+                      <span className="inline-flex items-center gap-1 tabular-nums text-[var(--text-muted)]">
                         <Clock className="size-3.5" aria-hidden="true" />
                         {toArabicDigits(svc.duration_minutes)} دقيقة
                       </span>
                     </div>
 
-                    <div className="mt-3 flex items-center gap-2 border-t border-border/70 pt-3">
+                    <div className="mt-3 flex items-center gap-2 border-t border-[var(--border)] pt-3">
                       <Button
                         type="button"
                         size="sm"

@@ -5,8 +5,8 @@
 ---
 
 ## Current Status
-- **Active Phase:** All Phases Complete (Phase 0 – Phase 11)
-- **Production Readiness:** Verified (`typecheck`, `lint`, `build`, `test:db`, `test:e2e`, and multi-viewport RTL browser audit)
+- **Active Phase:** Senior Product Design & UI/UX Redesign Complete (Phases 0–11 + Design System Elevation)
+- **Production Readiness:** Verified (`AntiSlopUI audit.py`, `typecheck`, `lint`, `build`, `test:db`, `test:e2e`, and visual RTL verification)
 
 ---
 
@@ -51,3 +51,21 @@
   - Added `maxRetries` cleanup in `tests/phase11-e2e.test.ts` after `SIGTERM` exit to handle Windows file-handle release cleanly.
 - **Next Steps for Production Launch:**
   - Build with `npm run build` and deploy Node.js 24+ process (`npm run start`) with persistent `/data` storage behind Cloudflare Access / Tailscale / reverse-proxy auth as documented in `DEPLOYMENT.md`.
+
+### Phase 12 — Senior Product Design & UI/UX Redesign
+- **Completed Tasks:**
+  - **Visual Audit & Design System (`index.html`, `src/index.css`, `src/lib/constants/colors.ts`):**
+    - Replaced decorative typography with unified `IBM Plex Sans Arabic` (`400;500;600`) across body, labels, tables, and calendar, paired with restrained `OLIVER` brand wordmark (`font-brand`).
+    - Established centralized `:root` color tokens (`--background: #F5F0E8`, `--surface: #FFFDFA`, `--surface-secondary: #F0E9DF`, `--primary: #A77A43`, `--primary-hover: #896137`, `--primary-soft: #F1E5D4`, `--bronze: #75502F`, `--text-primary: #34291F`, `--text-secondary: #827568`, AA-compliant `--text-muted: #6E6256`, `--border: #E7DED2`, `--border-strong: #D8C8B5`, `--off-day: #D4C8B9`, `--success`, `--warning`, `--danger`), radius scale (`4px/6px/8px/12px/14px`), and subtle warm shadows (`--shadow-card`, `--shadow-dropdown`, `--shadow-modal`).
+    - Switched default staff calendar colors (`#8FA8BD`, `#C98791`, `#D49B70`, `#91A77C`, `#A795B5`) via `src/lib/constants/colors.ts` + idempotent migration `20261211_0005_luxury_muted_staff_colors`.
+  - **Shell, Sidebar & Headers (`AppShell.tsx`, `OliverLogo.tsx`, `PageHeader.tsx`):**
+    - Integrated the right RTL sidebar cleanly (`#FFFDFA`, subtle border, compact brand lockup, thin `3px` inline-start bronze/gold active bar, no floating card clutter).
+    - Standardized page headers (`22px–26px / 600`), optional breadcrumbs (`NewAppointmentPage`), and consistent `8px` primary/secondary/ghost/destructive buttons (`button.tsx`) with verified >=4.5:1 text contrast.
+  - **Compact Statistics Strip & Architectural Calendar (`SalonCalendarDashboard.tsx`):**
+    - Replaced bulky KPI cards with a compact metric-first strip (`10px` radius, clean `16px` top icons without circular icon badges).
+    - Organized the calendar toolbar into Group A (Prev/Title/Next strip + Today + date picker), Group B (Day/Week/Month/Agenda segmented control), and Group C (refined staff filter chips with color dots, neutral off-day indicator, and inline search).
+    - Redesigned desktop FullCalendar and mobile agenda cards (`7px` radius, very light tinted staff background, `3px` RTL right-side staff stripe, dark readable text, distinct warm-grey neutral off-days).
+  - **Data Tables, Reports & Forms (`ClientsDirectory.tsx`, `StaffDirectory.tsx`, `ServicesDirectory.tsx`, `ReportsDashboard.tsx`, `SettingsView.tsx`, `AppointmentForm.tsx`):**
+    - Replaced pill-row tables (`border-separate`) with crisp hairline-divided tables (`divide-y divide-[var(--border)]`) and refined mobile cards (`10px` radius).
+    - Grouped `AppointmentForm` into numbered editorial sections (`١. بيانات العميل`, `٢. تفاصيل الموعد والوقت`, `٣. الخدمات`) with unified `8px` inputs/selects and dropdown shadow (`--shadow-dropdown`).
+- **Database Changes:** Added idempotent staff-swatch migration `20261211_0005_luxury_muted_staff_colors` in `src/lib/db/schema.ts` mapping seeded staff colors to the new muted palette.

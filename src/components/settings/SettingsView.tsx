@@ -244,10 +244,10 @@ export function SettingsView({
                         }
                         title={preset.name}
                         className={cn(
-                          "size-7 rounded-lg border-2 cursor-pointer",
+                          "size-7 rounded-[6px] border-2 cursor-pointer transition-colors duration-150",
                           member.calendar_color.toUpperCase() ===
                             preset.hex.toUpperCase()
-                            ? "border-espresso scale-105"
+                            ? "border-[var(--text-primary)] ring-2 ring-[var(--primary)]/35"
                             : "border-transparent"
                         )}
                         style={{ backgroundColor: preset.hex }}
@@ -279,22 +279,22 @@ export function SettingsView({
             <CardContent className="space-y-3">
               <a
                 href="/api/settings/backup?type=sqlite"
-                className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-bronze px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-bronze-hover"
+                className="flex min-h-[42px] w-full items-center justify-center gap-2 rounded-[8px] bg-[var(--primary-hover)] px-4 py-2 text-xs font-medium text-white transition-colors duration-150 hover:bg-[var(--bronze)]"
               >
                 <Download className="size-4" />
                 <span>تنزيل نسخة قاعدة البيانات (.db)</span>
               </a>
               <a
                 href="/api/settings/backup?type=json"
-                className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-champagne bg-white px-4 py-2 text-xs font-semibold text-espresso hover:bg-ivory-soft"
+                className="flex min-h-[42px] w-full items-center justify-center gap-2 rounded-[8px] border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2 text-xs font-medium text-[var(--text-primary)] transition-colors duration-150 hover:bg-[var(--surface-secondary)]"
               >
-                <Download className="size-4 text-gold" />
+                <Download className="size-4 text-[var(--primary)]" />
                 <span>تصدير كامل البيانات (JSON)</span>
               </a>
 
-              <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-950">
+              <div className="rounded-[8px] border border-[var(--warning)]/40 bg-[var(--warning-soft)] p-3 text-xs text-[var(--text-primary)]">
                 <div className="flex items-start gap-2">
-                  <ShieldAlert className="mt-0.5 size-4 shrink-0 text-amber-700" />
+                  <ShieldAlert className="mt-0.5 size-4 shrink-0 text-[var(--warning-ink)]" />
                   <p className="leading-relaxed">
                     هذا النظام مصمم لإدارة الصالون بدون شاشة تسجيل دخول داخلية؛
                     لذا يجب تشغيله خلف شبكة خاصة أو بوابة وصول محمية (مثل

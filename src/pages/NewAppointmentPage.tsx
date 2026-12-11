@@ -61,6 +61,7 @@ export function NewAppointmentPage() {
       <PageHeader
         title="حجز موعد أو يوم عطلة"
         subtitle="إضافة موعد جديد أو تسجيل إجازة للموظف مع التحقق الفوري من التوفر"
+        breadcrumbs={[{ label: "التقويم", href: "/" }, { label: "موعد جديد" }]}
       />
       <AppointmentForm
         staff={state.staff}

@@ -275,4 +275,27 @@ export function runMigrations(db: DatabaseSync): void {
       `INSERT OR IGNORE INTO schema_migrations (version, applied_at) VALUES (?, ?)`
     ).run("20261211_0004_refined_pastel_swatches", now);
   }
+
+  const luxuryMutedMig = db
+    .prepare("SELECT 1 AS applied FROM schema_migrations WHERE version = ?")
+    .get("20261211_0005_luxury_muted_staff_colors") as { applied?: number } | undefined;
+
+  if (!luxuryMutedMig?.applied) {
+    const mutedMap: Array<[string, string]> = [
+      ["#8FB6DE", "#8FA8BD"],
+      ["#E89BAE", "#C98791"],
+      ["#F0B78C", "#D49B70"],
+      ["#A9C88B", "#91A77C"],
+      ["#C7AEE0", "#A795B5"],
+    ];
+    const updateStaffColor = db.prepare(
+      `UPDATE staff SET calendar_color = ?, updated_at = ? WHERE upper(calendar_color) = ?`
+    );
+    for (const [prevHex, mutedHex] of mutedMap) {
+      updateStaffColor.run(mutedHex, now, prevHex);
+    }
+    db.prepare(
+      `INSERT OR IGNORE INTO schema_migrations (version, applied_at) VALUES (?, ?)`
+    ).run("20261211_0005_luxury_muted_staff_colors", now);
+  }
 }

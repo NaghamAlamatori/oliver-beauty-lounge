@@ -1,14 +1,14 @@
-export const DEFAULT_STAFF_PASTEL_COLOR = "#8FB6DE";
+export const DEFAULT_STAFF_PASTEL_COLOR = "#8FA8BD";
 
 export const STAFF_CALENDAR_COLOR_PRESETS = [
-  { name: "وردي باستيل", hex: "#E89BAE" },
-  { name: "نعناعي باستيل", hex: "#A9C88B" },
-  { name: "خوخي باستيل", hex: "#F0B78C" },
-  { name: "سماوي باستيل", hex: "#8FB6DE" },
-  { name: "لافندر باستيل", hex: "#C7AEE0" },
-  { name: "ليموني كريمي", hex: "#E5CE8E" },
-  { name: "فيروزي ناعم", hex: "#95C4BD" },
-  { name: "مرجاني باستيل", hex: "#E4A599" },
+  { name: "أزرق هادئ", hex: "#8FA8BD" },
+  { name: "وردي مخملي", hex: "#C98791" },
+  { name: "خوخي دافئ", hex: "#D49B70" },
+  { name: "زيتوني ناعم", hex: "#91A77C" },
+  { name: "لافندر هادئ", hex: "#A795B5" },
+  { name: "رملي ذهبي", hex: "#C4A46B" },
+  { name: "فيروزي مطفأ", hex: "#7FA8A1" },
+  { name: "تيراكوتا ناعم", hex: "#B88B7D" },
 ] as const;
 
 function parseHex(hex: string): [number, number, number] {
@@ -42,6 +42,12 @@ function relativeLuminance(hex: string): number {
   return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
 }
 
+/**
+ * Computes restrained luxury appointment card surface & indicator colors from a staff swatch:
+ * - Very light tinted ivory background (high contrast for dark espresso text)
+ * - Subtle border blending staff color with the design system border token
+ * - Distinct RTL right-side indicator stripe (`accentBar`)
+ */
 export function getPastelCardStyles(staffHex?: string | null) {
   const swatch =
     staffHex && /^#[0-9A-Fa-f]{6}$/.test(staffHex)
@@ -51,11 +57,9 @@ export function getPastelCardStyles(staffHex?: string | null) {
 
   return {
     swatch,
-    cardBg: mixHex(swatch, "#FFFFFF", isAlreadyLight ? 0.62 : 0.25),
-    cardBorder: isAlreadyLight
-      ? mixHex(swatch, "#8A7661", 0.78)
-      : mixHex(swatch, "#FFFFFF", 0.50),
-    accentBar: isAlreadyLight ? mixHex(swatch, "#76502d", 0.72) : swatch,
-    accentInk: mixHex(swatch, "#241811", isAlreadyLight ? 0.25 : 0.30),
+    cardBg: mixHex(swatch, "#FFFDFA", isAlreadyLight ? 0.22 : 0.14),
+    cardBorder: mixHex(swatch, "#E7DED2", 0.32),
+    accentBar: isAlreadyLight ? mixHex(swatch, "#75502F", 0.75) : swatch,
+    accentInk: mixHex(swatch, "#34291F", 0.28),
   };
 }

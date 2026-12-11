@@ -132,13 +132,13 @@ export function ClientProfileView({
         <div className="space-y-1">
           <Link
             to="/clients"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-taupe-ink hover:text-bronze"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-muted)] transition-colors hover:text-[var(--bronze)]"
           >
             <ArrowRight className="size-3.5" />
             <span>العودة إلى دليل العملاء</span>
           </Link>
           <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="text-xl font-bold text-espresso sm:text-2xl">
+            <h1 className="text-[22px] font-semibold text-[var(--text-primary)] sm:text-[26px]">
               {client.full_name}
             </h1>
             {client.is_archived && <Badge variant="neutral">مؤرشف</Badge>}
@@ -148,7 +148,7 @@ export function ClientProfileView({
         <div className="flex flex-wrap items-center gap-2">
           <Link
             to="/appointments/new"
-            className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-bronze px-4 py-2 text-sm font-semibold text-white shadow-xs hover:bg-bronze-hover"
+            className="inline-flex min-h-[42px] items-center gap-2 rounded-[8px] bg-[var(--primary-hover)] px-4 py-2 text-sm font-medium text-white transition-colors duration-150 hover:bg-[var(--bronze)]"
           >
             <Plus className="size-4" />
             <span>حجز موعد</span>

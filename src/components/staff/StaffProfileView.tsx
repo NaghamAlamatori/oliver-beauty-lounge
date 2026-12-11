@@ -87,17 +87,17 @@ export function StaffProfileView({
         <div className="space-y-1">
           <Link
             to="/staff"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-taupe-ink hover:text-bronze"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-muted)] transition-colors hover:text-[var(--bronze)]"
           >
             <ArrowRight className="size-3.5" />
             <span>العودة إلى الموظفين</span>
           </Link>
           <div className="flex flex-wrap items-center gap-2.5">
             <span
-              className="size-4 rounded-full border border-black/10"
+              className="size-3.5 rounded-full border border-black/10"
               style={{ backgroundColor: staffMember.calendar_color }}
             />
-            <h1 className="text-xl font-bold text-espresso sm:text-2xl">
+            <h1 className="text-[22px] font-semibold text-[var(--text-primary)] sm:text-[26px]">
               {staffMember.full_name}
             </h1>
             <Badge variant={staffMember.is_active ? "success" : "neutral"}>

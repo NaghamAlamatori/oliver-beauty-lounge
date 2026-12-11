@@ -412,24 +412,28 @@ export function AppointmentForm({
   return (
     <div className="space-y-6">
       <Card>
-        <CardHeader className="border-b border-border/70 pb-4">
+        <CardHeader className="border-b border-[var(--border)] pb-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <CardTitle className="flex items-center gap-2 text-xl">
-              <CalendarClock className="size-5 text-gold" />
+            <CardTitle className="flex items-center gap-2 text-[18px] font-semibold">
+              <CalendarClock className="size-[18px] text-[var(--primary)]" strokeWidth={1.75} />
               <span>{isEditing ? "تعديل الموعد" : "إضافة موعد جديد"}</span>
             </CardTitle>
 
             {!isEditing && (
-              <div className="flex items-center gap-2" role="group" aria-label="نوع الحجز">
+              <div
+                className="inline-flex h-10 items-center rounded-[8px] border border-[var(--border)] bg-[var(--surface-secondary)] p-0.5"
+                role="group"
+                aria-label="نوع الحجز"
+              >
                 <button
                   type="button"
                   aria-pressed={mode === "appointment"}
                   onClick={() => setMode("appointment")}
                   className={cn(
-                    "min-h-10 cursor-pointer rounded-xl px-4 py-2 text-xs font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2",
+                    "h-full cursor-pointer rounded-[6px] px-4 text-xs transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]",
                     mode === "appointment"
-                      ? "bg-ivory-active text-bronze shadow-[inset_0_0_0_1px_rgba(167,122,67,0.28)]"
-                      : "bg-ivory-soft text-taupe-ink hover:text-espresso"
+                      ? "bg-[var(--surface)] font-semibold text-[var(--bronze)] shadow-xs"
+                      : "font-normal text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                   )}
                 >
                   موعد
@@ -439,10 +443,10 @@ export function AppointmentForm({
                   aria-pressed={mode === "offday"}
                   onClick={() => setMode("offday")}
                   className={cn(
-                    "min-h-10 cursor-pointer rounded-xl px-4 py-2 text-xs font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2",
+                    "h-full cursor-pointer rounded-[6px] px-4 text-xs transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]",
                     mode === "offday"
-                      ? "bg-offday-surface text-espresso shadow-[inset_0_0_0_1px_rgba(138,118,97,0.35)]"
-                      : "bg-ivory-soft text-taupe-ink hover:text-espresso"
+                      ? "bg-[var(--surface)] font-semibold text-[var(--text-primary)] shadow-xs"
+                      : "font-normal text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                   )}
                 >
                   يوم عطلة
@@ -465,14 +469,14 @@ export function AppointmentForm({
               {/* Section 1: Client Info */}
               <section className="space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h2 className="text-sm font-bold text-espresso">
-                    بيانات العميل
+                  <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">
+                    ١. بيانات العميل
                   </h2>
                   <div className="flex items-center gap-2">
                     {selectedClient && (
                       <Link
                         to={`/clients/${selectedClient.id}`}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-gold hover:underline"
+                        className="inline-flex items-center gap-1 text-xs font-medium text-[var(--bronze)] hover:underline"
                       >
                         <ExternalLink className="size-3.5" />
                         <span>تعديل ملف العميل</span>
@@ -489,7 +493,7 @@ export function AppointmentForm({
                         setNewClientDialogOpen(true);
                       }}
                     >
-                      <UserPlus className="size-3.5 text-gold" />
+                      <UserPlus className="size-3.5 text-[var(--primary)]" />
                       <span>عميل جديد</span>
                     </Button>
                   </div>
@@ -574,7 +578,7 @@ export function AppointmentForm({
                     </div>
 
                     {dropdownOpen && (
-                      <div className="absolute z-20 mt-1 max-h-64 w-full overflow-y-auto rounded-xl border border-champagne bg-white p-1.5 shadow-lg">
+                      <div className="absolute z-20 mt-1 max-h-64 w-full overflow-y-auto rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface)] p-1.5 shadow-[var(--shadow-dropdown)]">
                         {searchingClients ? (
                           <div className="flex items-center gap-2 p-3 text-xs text-taupe-ink" role="status" aria-live="polite">
                             <Loader2 className="size-3.5 motion-safe:animate-spin" aria-hidden="true" />
@@ -683,7 +687,11 @@ export function AppointmentForm({
               </section>
 
               {/* Section 2: Date, Time & Staff */}
-              <section className="grid grid-cols-1 gap-4 border-t border-border/70 pt-5 md:grid-cols-3">
+              <section className="space-y-4 border-t border-[var(--border)] pt-5">
+                <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">
+                  ٢. تفاصيل الموعد والوقت
+                </h2>
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
                 <div className="space-y-1.5">
                   <Label htmlFor="appt-date">تاريخ الموعد *</Label>
                   <Input
@@ -723,18 +731,19 @@ export function AppointmentForm({
                     ))}
                   </Select>
                 </div>
+                </div>
               </section>
 
               {/* Live Availability Banner */}
               {staffId && (
                 <div
                   className={cn(
-                    "flex items-center gap-2.5 rounded-xl border px-4 py-3 text-xs font-semibold",
+                    "flex items-center gap-2.5 rounded-[8px] border px-4 py-2.5 text-xs font-medium",
                     checkingAvailability
-                      ? "border-border bg-ivory-soft text-taupe-ink"
+                      ? "border-[var(--border)] bg-[var(--surface-secondary)] text-[var(--text-muted)]"
                       : effectiveAvailability.available
-                        ? "border-emerald-200 bg-emerald-50 text-emerald-900"
-                        : "border-red-200 bg-red-50 text-red-900"
+                        ? "border-[var(--success)]/35 bg-[var(--success-soft)] text-[var(--success-ink)]"
+                        : "border-[var(--danger)]/35 bg-[var(--danger-soft)] text-[var(--danger-ink)]"
                   )}
                 >
                   {checkingAvailability ? (
@@ -764,10 +773,12 @@ export function AppointmentForm({
               )}
 
               {/* Section 3: Multiple Services */}
-              <section className="space-y-3 border-t border-border/70 pt-5">
+              <section className="space-y-3 border-t border-[var(--border)] pt-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h2 className="text-sm font-bold text-espresso">الخدمات *</h2>
-                  <span className="font-brand text-xs tabular-nums text-taupe-ink">
+                  <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">
+                    ٣. الخدمات *
+                  </h2>
+                  <span className="text-xs font-medium tabular-nums text-[var(--text-muted)]">
                     المدة الإجمالية: {toArabicDigits(totalDurationMinutes)} دقيقة
                   </span>
                 </div>
@@ -838,9 +849,9 @@ export function AppointmentForm({
                       <button
                         type="button"
                         onClick={handleResetPriceToServicesSum}
-                        className="text-[11px] font-semibold text-gold hover:underline cursor-pointer"
+                        className="text-[11px] font-medium text-[var(--bronze)] hover:underline cursor-pointer"
                       >
-                        مجموع الخدمات ({summedServicesPrice})
+                        مجموع الخدمات ({toArabicDigits(summedServicesPrice)})
                       </button>
                     )}
                   </div>
@@ -874,7 +885,7 @@ export function AppointmentForm({
 
                 <div className="space-y-1.5">
                   <Label>السعر النهائي</Label>
-                  <div className="flex min-h-11 items-center rounded-xl border border-gold/40 bg-ivory-active px-3.5 text-sm font-bold text-bronze">
+                  <div className="flex min-h-[42px] items-center rounded-[8px] border border-[var(--border-strong)] bg-[var(--primary-soft)] px-3.5 text-sm font-semibold text-[var(--bronze)]">
                     <CurrencyText
                       amount={finalPrice}
                       symbol={settings.currency_symbol}
@@ -928,7 +939,7 @@ export function AppointmentForm({
               {errorMessage && (
                 <div
                   role="alert"
-                  className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-semibold text-red-900"
+                  className="rounded-[8px] border border-[var(--danger)]/35 bg-[var(--danger-soft)] px-4 py-3 text-xs font-medium text-[var(--danger-ink)]"
                 >
                   {errorMessage}
                 </div>

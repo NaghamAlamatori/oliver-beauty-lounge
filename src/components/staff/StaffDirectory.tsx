@@ -169,59 +169,59 @@ export function StaffDirectory({ initialStaff }: { initialStaff: Staff[] }) {
           ) : (
             <>
               {/* Desktop & Tablet Table */}
-              <div className="hidden overflow-x-auto md:block">
-                <table className="w-full border-separate border-spacing-y-2 text-start text-sm">
-                  <thead>
-                    <tr className="text-xs font-semibold text-taupe-ink">
-                      <th scope="col" className="rounded-s-xl bg-ivory-soft px-4 py-3 text-start">
+              <div className="hidden overflow-x-auto rounded-[10px] border border-[var(--border)] md:block">
+                <table className="w-full border-collapse text-start text-sm">
+                  <thead className="border-b border-[var(--border)] bg-[var(--surface-secondary)]/70">
+                    <tr className="text-xs font-medium text-[var(--text-muted)]">
+                      <th scope="col" className="px-4 py-3 text-start">
                         الاسم
                       </th>
-                      <th scope="col" className="bg-ivory-soft px-4 py-3 text-start">
+                      <th scope="col" className="px-4 py-3 text-start">
                         لون التقويم
                       </th>
-                      <th scope="col" className="bg-ivory-soft px-4 py-3 text-start">
+                      <th scope="col" className="px-4 py-3 text-start">
                         رقم الهاتف
                       </th>
-                      <th scope="col" className="bg-ivory-soft px-4 py-3 text-start">
+                      <th scope="col" className="px-4 py-3 text-start">
                         البريد الإلكتروني
                       </th>
-                      <th scope="col" className="bg-ivory-soft px-4 py-3 text-start">
+                      <th scope="col" className="px-4 py-3 text-start">
                         تاريخ الانضمام
                       </th>
-                      <th scope="col" className="bg-ivory-soft px-4 py-3 text-start">
+                      <th scope="col" className="px-4 py-3 text-start">
                         الحالة
                       </th>
-                      <th scope="col" className="rounded-e-xl bg-ivory-soft px-4 py-3 text-end">
+                      <th scope="col" className="px-4 py-3 text-end">
                         الإجراءات
                       </th>
                     </tr>
                   </thead>
-                  <tbody>
+                  <tbody className="divide-y divide-[var(--border)] bg-[var(--surface)]">
                     {staffList.map((member) => (
                       <tr
                         key={member.id}
-                        className="bg-white shadow-[0_1px_4px_rgba(58,42,29,0.05)]"
+                        className="transition-colors duration-150 hover:bg-[var(--background)]/60"
                       >
-                        <td className="rounded-s-xl border-y border-s border-border/70 px-4 py-3.5 font-bold text-espresso">
+                        <td className="px-4 py-3 font-medium text-[var(--text-primary)]">
                           <Link
                             to={`/staff/${member.id}`}
-                            className="hover:text-bronze hover:underline"
+                            className="transition-colors hover:text-[var(--bronze)] hover:underline"
                           >
                             {member.full_name}
                           </Link>
                         </td>
-                        <td className="border-y border-border/70 px-4 py-3.5">
-                          <span className="inline-flex items-center gap-2 text-xs font-medium text-taupe-ink">
+                        <td className="px-4 py-3">
+                          <span className="inline-flex items-center gap-2 text-xs text-[var(--text-muted)]">
                             <span
-                              className="size-4 rounded-md border border-black/10"
+                              className="size-3.5 rounded-[4px] border border-black/10"
                               style={{ backgroundColor: member.calendar_color }}
                             />
-                            <span className="bidi-ltr">
+                            <span className="bidi-ltr font-mono text-[11px]">
                               {member.calendar_color}
                             </span>
                           </span>
                         </td>
-                        <td className="border-y border-border/70 px-4 py-3.5 font-brand tabular-nums text-espresso">
+                        <td className="px-4 py-3 tabular-nums text-[var(--text-primary)]">
                           {member.mobile_number ? (
                             <span className="bidi-ltr">
                               {toArabicDigits(member.mobile_number)}
@@ -230,14 +230,14 @@ export function StaffDirectory({ initialStaff }: { initialStaff: Staff[] }) {
                             "—"
                           )}
                         </td>
-                        <td className="border-y border-border/70 px-4 py-3.5 text-xs text-taupe-ink">
+                        <td className="px-4 py-3 text-xs text-[var(--text-muted)]">
                           {member.email ? (
                             <span className="bidi-ltr">{member.email}</span>
                           ) : (
                             "—"
                           )}
                         </td>
-                        <td className="border-y border-border/70 px-4 py-3.5 font-brand text-xs tabular-nums text-espresso">
+                        <td className="px-4 py-3 text-xs tabular-nums text-[var(--text-primary)]">
                           {member.date_of_joining ? (
                             <span className="bidi-ltr">
                               {toArabicDigits(member.date_of_joining)}
@@ -246,18 +246,18 @@ export function StaffDirectory({ initialStaff }: { initialStaff: Staff[] }) {
                             "—"
                           )}
                         </td>
-                        <td className="border-y border-border/70 px-4 py-3.5">
+                        <td className="px-4 py-3">
                           <Badge
                             variant={member.is_active ? "success" : "neutral"}
                           >
                             {member.is_active ? "نشط" : "غير نشط"}
                           </Badge>
                         </td>
-                        <td className="rounded-e-xl border-y border-e border-border/70 px-4 py-3.5 text-end">
+                        <td className="px-4 py-3 text-end">
                           <div className="inline-flex items-center gap-1.5">
                             <Link
                               to={`/staff/${member.id}`}
-                              className="inline-flex min-h-9 items-center rounded-lg bg-ivory-soft px-3 py-1.5 text-xs font-semibold text-espresso hover:bg-ivory-active"
+                              className="inline-flex min-h-8 items-center rounded-[6px] border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-1 text-xs font-medium text-[var(--text-primary)] transition-colors duration-150 hover:bg-[var(--surface-secondary)]"
                             >
                               الملف
                             </Link>
@@ -267,7 +267,7 @@ export function StaffDirectory({ initialStaff }: { initialStaff: Staff[] }) {
                               variant="outline"
                               onClick={() => openEditModal(member)}
                             >
-                              <Edit className="size-3.5 text-gold" />
+                              <Edit className="size-3.5 text-[var(--primary)]" />
                               <span>تعديل</span>
                             </Button>
                             <Button
@@ -279,12 +279,12 @@ export function StaffDirectory({ initialStaff }: { initialStaff: Staff[] }) {
                             >
                               {member.is_active ? (
                                 <>
-                                  <UserX className="size-3.5 text-taupe-ink" />
+                                  <UserX className="size-3.5 text-[var(--text-muted)]" />
                                   <span>إيقاف</span>
                                 </>
                               ) : (
                                 <>
-                                  <UserCheck className="size-3.5 text-emerald-700" />
+                                  <UserCheck className="size-3.5 text-[var(--success-ink)]" />
                                   <span>تفعيل</span>
                                 </>
                               )}
@@ -302,9 +302,9 @@ export function StaffDirectory({ initialStaff }: { initialStaff: Staff[] }) {
                 {staffList.map((member) => (
                   <div
                     key={member.id}
-                    className="rounded-2xl border border-border bg-white p-4 shadow-xs"
+                    className="rounded-[10px] border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[var(--shadow-card)]"
                     style={{
-                      borderInlineStartWidth: "4px",
+                      borderInlineStartWidth: "3px",
                       borderInlineStartColor: member.calendar_color,
                     }}
                   >
@@ -312,20 +312,20 @@ export function StaffDirectory({ initialStaff }: { initialStaff: Staff[] }) {
                       <div className="space-y-1">
                         <Link
                           to={`/staff/${member.id}`}
-                          className="text-sm font-bold text-espresso hover:text-bronze"
+                          className="text-[15px] font-semibold text-[var(--text-primary)] hover:text-[var(--bronze)]"
                         >
                           {member.full_name}
                         </Link>
                         {member.mobile_number && (
-                          <p className="flex items-center gap-1.5 text-xs text-espresso">
-                            <Phone className="size-3.5 text-gold" />
+                          <p className="flex items-center gap-1.5 text-xs tabular-nums text-[var(--text-primary)]">
+                            <Phone className="size-3.5 text-[var(--primary)]" />
                             <span className="bidi-ltr">
-                              {member.mobile_number}
+                              {toArabicDigits(member.mobile_number)}
                             </span>
                           </p>
                         )}
                         {member.email && (
-                          <p className="flex items-center gap-1.5 text-xs text-taupe-ink">
+                          <p className="flex items-center gap-1.5 text-xs text-[var(--text-muted)]">
                             <Mail className="size-3.5" />
                             <span className="bidi-ltr">{member.email}</span>
                           </p>
@@ -336,10 +336,10 @@ export function StaffDirectory({ initialStaff }: { initialStaff: Staff[] }) {
                       </Badge>
                     </div>
 
-                    <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-border/70 pt-3">
+                    <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-[var(--border)] pt-3">
                       <Link
                         to={`/staff/${member.id}`}
-                        className="inline-flex min-h-9 flex-1 items-center justify-center rounded-xl bg-ivory-soft px-3 py-1.5 text-xs font-semibold text-espresso"
+                        className="inline-flex min-h-9 flex-1 items-center justify-center rounded-[6px] border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)]"
                       >
                         عرض الملف
                       </Link>
@@ -446,9 +446,9 @@ export function StaffDirectory({ initialStaff }: { initialStaff: Staff[] }) {
                   onClick={() => setCalendarColor(preset.hex)}
                   title={preset.name}
                   className={cn(
-                    "size-9 rounded-xl border-2 transition-transform cursor-pointer",
+                    "size-9 rounded-[8px] border-2 transition-colors duration-150 cursor-pointer",
                     calendarColor.toUpperCase() === preset.hex.toUpperCase()
-                      ? "scale-110 border-espresso shadow-sm"
+                      ? "border-[var(--text-primary)] ring-2 ring-[var(--primary)]/40"
                       : "border-transparent opacity-85 hover:opacity-100"
                   )}
                   style={{ backgroundColor: preset.hex }}

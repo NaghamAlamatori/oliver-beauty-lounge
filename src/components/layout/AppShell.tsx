@@ -28,14 +28,16 @@ function SidebarContent({
   const { pathname } = useLocation();
   const { staffLegend } = useShellContext();
 
+  const offDaysActive = pathname.startsWith("/off-days");
+
   return (
-    <div className="flex h-full flex-col justify-between gap-5 p-5">
-      <div className="space-y-5">
-        <div className="border-b border-border/70 pb-4">
+    <div className="flex h-full flex-col justify-between gap-4 px-4 py-4">
+      <div className="space-y-4">
+        <div className="border-b border-[var(--border)] pb-3.5">
           <OliverLogo />
         </div>
 
-        <nav aria-label="التنقل الرئيسي" className="space-y-1">
+        <nav aria-label="التنقل الرئيسي" className="space-y-0.5">
           {MAIN_NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const active = isRouteActive(
@@ -50,41 +52,54 @@ function SidebarContent({
                 onClick={onNavigate}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex min-h-10 items-center gap-3 rounded-xl px-3.5 py-2 text-sm font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2",
+                  "relative flex min-h-10 items-center gap-3 rounded-[6px] px-3 py-2 text-[14px] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] focus-visible:ring-offset-1",
                   active
-                    ? "bg-[#F3E7D7] text-bronze"
-                    : "text-espresso hover:bg-ivory-soft"
+                    ? "bg-[var(--primary-soft)]/75 font-semibold text-[var(--bronze)]"
+                    : "font-normal text-[var(--text-primary)] hover:bg-[var(--surface-secondary)]/75"
                 )}
               >
+                {active && (
+                  <span
+                    className="absolute inset-y-2 start-0 w-[3px] rounded-full bg-[var(--primary)]"
+                    aria-hidden="true"
+                  />
+                )}
                 <Icon
                   aria-hidden="true"
+                  strokeWidth={1.75}
                   className={cn(
-                    "size-[18px] shrink-0",
-                    active ? "text-bronze" : "text-taupe-ink"
+                    "size-[17px] shrink-0",
+                    active ? "text-[var(--bronze)]" : "text-[var(--text-muted)]"
                   )}
                 />
                 <span>{item.label}</span>
               </Link>
             );
           })}
+
           <Link
             to="/off-days/new"
             onClick={onNavigate}
-            aria-current={pathname.startsWith("/off-days") ? "page" : undefined}
+            aria-current={offDaysActive ? "page" : undefined}
             className={cn(
-              "flex min-h-10 items-center gap-3 rounded-xl px-3.5 py-2 text-sm font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2",
-              pathname.startsWith("/off-days")
-                ? "bg-[#F3E7D7] text-bronze"
-                : "text-espresso hover:bg-ivory-soft"
+              "relative flex min-h-10 items-center gap-3 rounded-[6px] px-3 py-2 text-[14px] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] focus-visible:ring-offset-1",
+              offDaysActive
+                ? "bg-[var(--primary-soft)]/75 font-semibold text-[var(--bronze)]"
+                : "font-normal text-[var(--text-primary)] hover:bg-[var(--surface-secondary)]/75"
             )}
           >
+            {offDaysActive && (
+              <span
+                className="absolute inset-y-2 start-0 w-[3px] rounded-full bg-[var(--primary)]"
+                aria-hidden="true"
+              />
+            )}
             <CalendarOff
               aria-hidden="true"
+              strokeWidth={1.75}
               className={cn(
-                "size-[18px] shrink-0",
-                pathname.startsWith("/off-days")
-                  ? "text-bronze"
-                  : "text-taupe-ink"
+                "size-[17px] shrink-0",
+                offDaysActive ? "text-[var(--bronze)]" : "text-[var(--text-muted)]"
               )}
             />
             <span>إضافة يوم عطلة</span>
@@ -93,18 +108,20 @@ function SidebarContent({
       </div>
 
       {staffLegend.length > 0 && (
-        <div className="border-t border-border/70 pt-4">
-          <div className="mb-3 flex items-center justify-between gap-2 px-1">
-            <p className="text-xs font-bold text-espresso">الموظفون</p>
+        <div className="border-t border-[var(--border)] pt-3.5">
+          <div className="mb-2 flex items-center justify-between gap-2 px-1">
+            <p className="text-xs font-semibold text-[var(--text-primary)]">
+              الموظفون
+            </p>
             <Link
               to="/staff"
               onClick={onNavigate}
-              className="text-[11px] font-semibold text-taupe-ink hover:text-bronze focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              className="text-[11px] font-medium text-[var(--text-muted)] transition-colors duration-150 hover:text-[var(--bronze)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] rounded-[4px]"
             >
               عرض الكل
             </Link>
           </div>
-          <ul className="space-y-1.5">
+          <ul className="space-y-0.5">
             {staffLegend
               .filter((s) => s.is_active)
               .map((member) => (
@@ -112,11 +129,11 @@ function SidebarContent({
                   <Link
                     to={`/staff/${member.id}`}
                     onClick={onNavigate}
-                    className="flex items-center justify-between gap-2.5 rounded-lg px-2 py-1.5 text-xs font-medium text-espresso transition-colors duration-150 hover:bg-ivory-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                    className="flex items-center justify-between gap-2.5 rounded-[6px] px-2 py-1.5 text-xs text-[var(--text-primary)] transition-colors duration-150 hover:bg-[var(--surface-secondary)]/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]"
                   >
                     <span className="truncate">{member.full_name}</span>
                     <span
-                      className="size-3 shrink-0 rounded-full border border-black/10"
+                      className="size-2.5 shrink-0 rounded-full border border-black/10"
                       style={{ backgroundColor: member.calendar_color }}
                       aria-hidden="true"
                     />
@@ -151,14 +168,14 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
   const mobileQuickItems = MAIN_NAV_ITEMS.slice(0, 3); // التقويم، العملاء، الموظفون
 
   return (
-    <div className="min-h-dvh bg-ivory text-espresso">
+    <div className="min-h-dvh bg-[var(--background)] text-[var(--text-primary)]">
       {/* Tablet & Mobile Top Header (< 1024px) */}
-      <header className="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-border bg-white px-4 py-3 lg:hidden">
+      <header className="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 lg:hidden">
         <div className="flex items-center gap-2.5">
           <button
             type="button"
             onClick={openDrawer}
-            className="flex size-11 cursor-pointer items-center justify-center rounded-xl border border-border bg-ivory-soft text-espresso transition-colors duration-150 hover:bg-ivory-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+            className="flex size-11 cursor-pointer items-center justify-center rounded-[8px] border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text-primary)] transition-colors duration-150 hover:bg-[var(--surface-secondary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]"
             aria-label="فتح القائمة"
             aria-expanded={drawerOpen}
             aria-controls="oliver-mobile-drawer"
@@ -170,7 +187,7 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
 
         <Link
           to="/appointments/new"
-          className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-bronze px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition-colors duration-150 hover:bg-bronze-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-[8px] bg-[var(--primary-hover)] px-3.5 py-2 text-xs font-medium text-white transition-colors duration-150 hover:bg-[var(--bronze)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]"
         >
           <Plus className="size-4" aria-hidden="true" />
           <span>موعد جديد</span>
@@ -190,19 +207,19 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
             type="button"
             tabIndex={-1}
             aria-label="إغلاق القائمة"
-            className="fixed inset-0 bg-espresso/45 cursor-pointer"
+            className="fixed inset-0 cursor-pointer bg-[var(--text-primary)]/40"
             onClick={closeDrawer}
           />
-          <aside className="relative z-10 flex h-full w-72 max-w-[85vw] flex-col border-e border-border bg-white shadow-2xl">
-            <div className="flex items-center justify-between border-b border-border/70 px-4 py-3">
-              <span className="text-xs font-bold text-taupe-ink">
+          <aside className="relative z-10 flex h-full w-72 max-w-[85vw] flex-col border-e border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-modal)]">
+            <div className="flex items-center justify-between border-b border-[var(--border)] px-4 py-3">
+              <span className="text-xs font-semibold text-[var(--text-muted)]">
                 القائمة الرئيسية
               </span>
               <button
                 ref={closeButtonRef}
                 type="button"
                 onClick={closeDrawer}
-                className="flex size-11 cursor-pointer items-center justify-center rounded-xl text-taupe-ink transition-colors duration-150 hover:bg-ivory-soft hover:text-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+                className="flex size-10 cursor-pointer items-center justify-center rounded-[8px] text-[var(--text-muted)] transition-colors duration-150 hover:bg-[var(--surface-secondary)] hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]"
                 aria-label="إغلاق القائمة"
               >
                 <X className="size-5" aria-hidden="true" />
@@ -217,15 +234,15 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
 
       {/* Desktop + Main Layout */}
       <div className="mx-auto flex min-h-dvh max-w-[1600px] items-stretch">
-        {/* Desktop Right Sidebar (>= 1024px) */}
-        <aside className="hidden w-[256px] shrink-0 border-e border-border bg-[#FCF9F4] lg:block">
+        {/* Desktop Right Sidebar (>= 1024px) — integrated surface, subtle border */}
+        <aside className="hidden w-[244px] shrink-0 border-e border-[var(--border)] bg-[var(--surface)] lg:block">
           <div className="sticky top-0 h-dvh overflow-y-auto">
             <SidebarContent />
           </div>
         </aside>
 
         {/* Main Workspace Content (Left side in RTL) */}
-        <main className="min-w-0 flex-1 px-4 py-5 pb-24 md:px-6 md:py-6 md:pb-8 lg:px-8 lg:py-7">
+        <main className="min-w-0 flex-1 px-4 py-5 pb-24 md:px-6 md:py-6 md:pb-8 lg:px-8 lg:py-6">
           {children}
         </main>
       </div>
@@ -233,7 +250,7 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
       {/* Mobile Bottom Navigation (< 768px) */}
       <nav
         aria-label="التنقل السريع للجوال"
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-white md:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-[var(--border)] bg-[var(--surface)] md:hidden"
       >
         <div className="grid grid-cols-5 items-center gap-1 px-2 py-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))]">
           {mobileQuickItems.map((item) => {
@@ -245,11 +262,13 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
                 to={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1 text-[11px] font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2",
-                  active ? "bg-ivory-active text-bronze" : "text-taupe-ink"
+                  "flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-[8px] px-1 py-1 text-[11px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]",
+                  active
+                    ? "bg-[var(--primary-soft)] font-semibold text-[var(--bronze)]"
+                    : "text-[var(--text-muted)]"
                 )}
               >
-                <Icon className="size-5" aria-hidden="true" />
+                <Icon className="size-[18px]" strokeWidth={1.75} aria-hidden="true" />
                 <span className="truncate">{item.shortLabel}</span>
               </Link>
             );
@@ -259,13 +278,13 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
             to="/appointments/new"
             aria-current={pathname === "/appointments/new" ? "page" : undefined}
             className={cn(
-              "flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1 text-[11px] font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2",
+              "flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-[8px] px-1 py-1 text-[11px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]",
               pathname === "/appointments/new"
-                ? "bg-bronze text-white"
-                : "bg-ivory-soft text-bronze"
+                ? "bg-[var(--primary-hover)] text-white"
+                : "bg-[var(--primary-soft)] text-[var(--bronze)]"
             )}
           >
-            <Plus className="size-5" aria-hidden="true" />
+            <Plus className="size-[18px]" strokeWidth={1.9} aria-hidden="true" />
             <span className="truncate">موعد</span>
           </Link>
 
@@ -274,9 +293,9 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
             onClick={openDrawer}
             aria-expanded={drawerOpen}
             aria-controls="oliver-mobile-drawer"
-            className="flex min-h-11 cursor-pointer flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1 text-[11px] font-semibold text-taupe-ink transition-colors duration-150 hover:bg-ivory-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+            className="flex min-h-11 cursor-pointer flex-col items-center justify-center gap-0.5 rounded-[8px] px-1 py-1 text-[11px] font-medium text-[var(--text-muted)] transition-colors duration-150 hover:bg-[var(--surface-secondary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]"
           >
-            <Menu className="size-5" aria-hidden="true" />
+            <Menu className="size-[18px]" strokeWidth={1.75} aria-hidden="true" />
             <span className="truncate">المزيد</span>
           </button>
         </div>

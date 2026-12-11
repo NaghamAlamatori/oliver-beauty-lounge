@@ -3,16 +3,21 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const badgeVariants = cva(
-  "inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors",
+  "inline-flex items-center gap-1.5 rounded-[6px] px-2.5 py-0.5 text-xs font-medium transition-colors duration-150",
   {
     variants: {
       variant: {
-        default: "bg-ivory-active text-bronze",
-        gold: "bg-gold/15 text-bronze border border-gold/30",
-        neutral: "bg-offday-surface text-taupe-ink",
-        success: "bg-emerald-50 text-emerald-800 border border-emerald-200",
-        destructive: "bg-red-50 text-red-800 border border-red-200",
-        outline: "border border-champagne text-espresso bg-white",
+        default: "bg-[var(--primary-soft)] text-[var(--bronze)]",
+        gold: "border border-[var(--border-strong)] bg-[var(--primary-soft)] text-[var(--bronze)]",
+        neutral: "bg-[var(--off-day-surface)] text-[var(--text-muted)]",
+        success:
+          "border border-[var(--success)]/35 bg-[var(--success-soft)] text-[var(--success-ink)]",
+        warning:
+          "border border-[var(--warning)]/35 bg-[var(--warning-soft)] text-[var(--warning-ink)]",
+        destructive:
+          "border border-[var(--danger)]/35 bg-[var(--danger-soft)] text-[var(--danger-ink)]",
+        outline:
+          "border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text-primary)]",
       },
     },
     defaultVariants: {

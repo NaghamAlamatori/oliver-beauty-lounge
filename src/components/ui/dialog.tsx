@@ -49,31 +49,31 @@ export function Dialog({
         }
       }}
       className={cn(
-        "m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-2xl border border-border bg-white p-0 text-start text-espresso shadow-xl backdrop:bg-espresso/45",
+        "m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-[14px] border border-[var(--border)] bg-[var(--surface)] p-0 text-start text-[var(--text-primary)] shadow-[var(--shadow-modal)] backdrop:bg-[var(--text-primary)]/40",
         className
       )}
     >
       {open ? (
         <div className="p-6">
-          <div className="mb-4 flex items-start justify-between gap-4">
+          <div className="mb-4 flex items-start justify-between gap-4 border-b border-[var(--border)] pb-3.5">
             <div className="space-y-1">
               <h2
                 id="oliver-dialog-title"
-                className="text-lg font-bold text-espresso"
+                className="text-lg font-semibold text-[var(--text-primary)]"
               >
                 {title}
               </h2>
               {description && (
-                <p className="text-xs text-taupe-ink">{description}</p>
+                <p className="text-xs text-[var(--text-muted)]">{description}</p>
               )}
             </div>
             <button
               type="button"
               onClick={() => onOpenChange(false)}
-              className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-xl text-taupe-ink transition-colors duration-150 hover:bg-ivory-soft hover:text-espresso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+              className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-[8px] text-[var(--text-muted)] transition-colors duration-150 hover:bg-[var(--surface-secondary)] hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]"
               aria-label="إغلاق"
             >
-              <X className="size-5" aria-hidden="true" />
+              <X className="size-4" aria-hidden="true" />
             </button>
           </div>
           {children}

@@ -86,19 +86,19 @@ const STATUS_BADGE_MAP: Record<
 > = {
   scheduled: {
     label: "مجدول",
-    className: "bg-ivory-active text-bronze",
+    className: "bg-[var(--primary-soft)] text-[var(--bronze)]",
   },
   completed: {
     label: "مكتمل",
-    className: "bg-emerald-100 text-emerald-900",
+    className: "bg-[var(--success-soft)] text-[var(--success-ink)]",
   },
   cancelled: {
     label: "ملغي",
-    className: "bg-red-100 text-red-900 line-through",
+    className: "bg-[var(--danger-soft)] text-[var(--danger-ink)] line-through",
   },
   no_show: {
     label: "عدم حضور",
-    className: "bg-amber-100 text-amber-900",
+    className: "bg-[var(--warning-soft)] text-[var(--warning-ink)]",
   },
 };
 
@@ -243,6 +243,7 @@ export function SalonCalendarDashboard({
       const isCancelled = appt.status === "cancelled";
       const cardBg = isCancelled ? "#F3EFEA" : palette.cardBg;
       const cardBorder = isCancelled ? "#D8CFC3" : palette.cardBorder;
+      const accentBar = isCancelled ? "#9E8E7E" : palette.accentBar;
       return {
         id: `appt:${appt.id}`,
         title: appt.client?.full_name ?? "عميل",
@@ -251,13 +252,14 @@ export function SalonCalendarDashboard({
         color: cardBg,
         backgroundColor: cardBg,
         borderColor: cardBorder,
-        textColor: "#3A2A1D",
+        textColor: "#34291F",
         classNames: ["oliver-fc-event"],
         extendedProps: {
           kind: "appointment",
           appointment: appt,
           cardBg,
           cardBorder,
+          accentBar,
         },
       };
     });
@@ -268,16 +270,17 @@ export function SalonCalendarDashboard({
       start: off.start_date,
       end: addDaysToIsoDate(off.end_date, 1),
       allDay: true,
-      color: "#E8DDCE",
-      backgroundColor: "#E8DDCE",
-      borderColor: "#D2C4B0",
-      textColor: "#3A2A1D",
+      color: "#EFE9E0",
+      backgroundColor: "#EFE9E0",
+      borderColor: "#D4C8B9",
+      textColor: "#34291F",
       classNames: ["oliver-fc-event"],
       extendedProps: {
         kind: "offday",
         offDay: off,
-        cardBg: "#E8DDCE",
-        cardBorder: "#D2C4B0",
+        cardBg: "#EFE9E0",
+        cardBorder: "#D4C8B9",
+        accentBar: "#827568",
       },
     }));
 
@@ -343,11 +346,11 @@ export function SalonCalendarDashboard({
 
     if (props.kind === "offday" && props.offDay) {
       return (
-        <div className="flex h-full w-full flex-col gap-0.5 px-2.5 py-1.5 text-start leading-snug text-espresso">
-          <span className="truncate text-[11px] font-bold text-espresso">
+        <div className="flex h-full w-full flex-col gap-0.5 px-2.5 py-1.5 text-start leading-snug text-[var(--text-primary)]">
+          <span className="truncate text-[11px] font-semibold text-[var(--text-primary)]">
             إجازة • {props.offDay.staff?.full_name ?? "موظف"}
           </span>
-          <span className="truncate font-brand text-[10px] font-medium tabular-nums text-taupe-ink">
+          <span className="truncate text-[10px] tabular-nums text-[var(--text-muted)]">
             يوم عطلة ({toArabicDigits(props.offDay.start_date)}
             {props.offDay.end_date !== props.offDay.start_date
               ? ` ← ${toArabicDigits(props.offDay.end_date)}`
@@ -365,9 +368,9 @@ export function SalonCalendarDashboard({
       const statusBadge = STATUS_BADGE_MAP[appt.status];
 
       return (
-        <div className="flex h-full w-full flex-col justify-start gap-0.5 overflow-hidden px-2 py-1.5 text-start leading-snug text-espresso">
+        <div className="flex h-full w-full flex-col justify-start gap-0.5 overflow-hidden px-2.5 py-1.5 text-start leading-snug text-[var(--text-primary)]">
           <div className="flex items-center justify-between gap-1">
-            <span className="font-brand block min-w-0 truncate text-[10px] font-semibold tabular-nums text-taupe-ink">
+            <span className="block min-w-0 truncate text-[10px] font-medium tabular-nums text-[var(--text-muted)]">
               <bdi dir="ltr">
                 {toArabicDigits(appt.start_time)} - {toArabicDigits(appt.end_time)}
               </bdi>
@@ -375,7 +378,7 @@ export function SalonCalendarDashboard({
             {appt.status !== "scheduled" && (
               <span
                 className={cn(
-                  "shrink-0 rounded px-1 py-0.5 text-[9px] font-bold",
+                  "shrink-0 rounded-[4px] px-1.5 py-0.5 text-[9px] font-medium",
                   statusBadge.className
                 )}
               >
@@ -383,10 +386,10 @@ export function SalonCalendarDashboard({
               </span>
             )}
           </div>
-          <p className="truncate text-xs font-bold text-espresso">
+          <p className="truncate text-[12px] font-semibold text-[var(--text-primary)]">
             {appt.client?.full_name}
           </p>
-          <p className="truncate pb-0.5 text-[10px] font-medium text-taupe-ink">
+          <p className="truncate pb-0.5 text-[10.5px] text-[var(--text-muted)]">
             {firstService}
             {extraCount > 0 ? ` + ${toArabicDigits(extraCount)}` : ""} •{" "}
             {appt.staff?.full_name}
@@ -419,146 +422,167 @@ export function SalonCalendarDashboard({
   }, [today]);
 
   return (
-    <div className="space-y-5">
-      {/* Top Header */}
-      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <div>
-          <h1 className="text-xl font-bold text-espresso sm:text-2xl">
-            <span>لوحة المواعيد</span>
+    <div className="space-y-4">
+      {/* Page Header (§6) */}
+      <header className="flex flex-col gap-3 border-b border-[var(--border)] pb-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="space-y-0.5">
+          <h1 className="text-[22px] font-semibold leading-tight text-[var(--text-primary)] sm:text-[26px]">
+            لوحة المواعيد
           </h1>
-          <p className="mt-0.5 text-xs text-taupe-ink tabular-nums sm:text-sm">
+          <p className="text-[13px] tabular-nums text-[var(--text-muted)]">
             اليوم • {todayFormattedHeader}
           </p>
         </div>
 
-        <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
-          <div className="relative w-full sm:w-72 lg:w-80">
-            <Search
-              className="pointer-events-none absolute top-1/2 start-3.5 size-4 -translate-y-1/2 text-taupe-ink"
+        <div className="flex items-center gap-2">
+          <Link
+            to="/appointments/new"
+            className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-[8px] bg-[var(--primary-hover)] px-4 py-2 text-sm font-medium text-white transition-colors duration-150 hover:bg-[var(--bronze)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] focus-visible:ring-offset-2"
+          >
+            <Plus className="size-4" aria-hidden="true" />
+            <span>موعد جديد</span>
+          </Link>
+        </div>
+      </header>
+
+      {/* Compact Statistics Strip (§7) */}
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="rounded-[10px] border border-[var(--border)] bg-[var(--surface)] px-4 py-3 shadow-[var(--shadow-card)]">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-medium text-[var(--text-muted)]">
+              مواعيد اليوم
+            </span>
+            <CalendarDays
+              className="size-4 shrink-0 text-[var(--primary)]"
+              strokeWidth={1.75}
               aria-hidden="true"
             />
-            <Input
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="بحث عن عميل أو موعد..."
-              className="bg-white ps-10 pe-9"
-              aria-label="بحث في المواعيد"
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => setSearchQuery("")}
-                className="absolute top-1/2 end-2.5 flex size-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg text-taupe-ink hover:bg-ivory-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-                aria-label="مسح البحث"
-              >
-                <X className="size-3.5" aria-hidden="true" />
-              </button>
-            )}
           </div>
+          <p className="mt-1.5 text-[22px] font-semibold leading-none tabular-nums text-[var(--text-primary)]">
+            {formatNumber(stats.todayAppointmentsCount)}
+          </p>
+          <p className="mt-1.5 text-[11px] text-[var(--text-muted)]">
+            الجدول اليومي
+          </p>
+        </div>
 
-          <div className="flex items-center gap-2">
-            <Link
-              to="/appointments/new"
-              className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-bronze px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors duration-150 hover:bg-bronze-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 sm:flex-none sm:text-sm"
-            >
-              <Plus className="size-4" aria-hidden="true" />
-              <span>موعد جديد</span>
-            </Link>
+        <div className="rounded-[10px] border border-[var(--border)] bg-[var(--surface)] px-4 py-3 shadow-[var(--shadow-card)]">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-medium text-[var(--text-muted)]">
+              عملاء جدد
+            </span>
+            <Users
+              className="size-4 shrink-0 text-[var(--primary)]"
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />
           </div>
+          <p className="mt-1.5 text-[22px] font-semibold leading-none tabular-nums text-[var(--text-primary)]">
+            {formatNumber(stats.newClientsThisWeek)}
+          </p>
+          <Link
+            to="/clients"
+            className="mt-1.5 inline-block text-[11px] font-medium text-[var(--bronze)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]"
+          >
+            هذا الأسبوع
+          </Link>
+        </div>
+
+        <div className="rounded-[10px] border border-[var(--border)] bg-[var(--surface)] px-4 py-3 shadow-[var(--shadow-card)]">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-medium text-[var(--text-muted)]">
+              الإيرادات المتوقعة
+            </span>
+            <Coins
+              className="size-4 shrink-0 text-[var(--primary)]"
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />
+          </div>
+          <p className="mt-1.5 text-[20px] font-semibold leading-none tabular-nums text-[var(--text-primary)] sm:text-[22px]">
+            <CurrencyText
+              amount={stats.expectedTodayRevenue}
+              symbol={settings.currency_symbol}
+            />
+          </p>
+          <p className="mt-1.5 text-[11px] text-[var(--text-muted)]">
+            مواعيد اليوم بعد الخصم
+          </p>
+        </div>
+
+        <div className="rounded-[10px] border border-[var(--border)] bg-[var(--surface)] px-4 py-3 shadow-[var(--shadow-card)]">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-medium text-[var(--text-muted)]">
+              الموظفون بإجازة
+            </span>
+            <CalendarOff
+              className="size-4 shrink-0 text-[var(--primary)]"
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />
+          </div>
+          <p className="mt-1.5 text-[22px] font-semibold leading-none tabular-nums text-[var(--text-primary)]">
+            {formatNumber(stats.staffOffTodayCount)}
+          </p>
+          <Link
+            to="/staff"
+            className="mt-1.5 inline-block text-[11px] font-medium text-[var(--bronze)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]"
+          >
+            اليوم
+          </Link>
         </div>
       </div>
 
-      {/* KPI Summary Cards */}
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
-        <Card className="p-4">
-          <div className="flex items-center justify-between gap-3">
-            <div className="min-w-0 space-y-0.5">
-              <p className="font-brand text-2xl font-bold tabular-nums text-espresso">
-                {formatNumber(stats.todayAppointmentsCount)}
-              </p>
-              <p className="text-xs font-semibold text-taupe-ink">مواعيد اليوم</p>
-              <p className="text-[11px] font-medium text-gold-ink">
-                الجدول اليومي
-              </p>
-            </div>
-            <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-ivory-soft text-bronze">
-              <CalendarDays className="size-5" aria-hidden="true" />
-            </div>
-          </div>
-        </Card>
-
-        <Card className="p-4">
-          <div className="flex items-center justify-between gap-3">
-            <div className="min-w-0 space-y-0.5">
-              <p className="font-brand text-2xl font-bold tabular-nums text-espresso">
-                {formatNumber(stats.newClientsThisWeek)}
-              </p>
-              <p className="text-xs font-semibold text-taupe-ink">عملاء جدد</p>
-              <Link
-                to="/clients"
-                className="inline-flex items-center gap-1 text-[11px] font-medium text-gold-ink hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-              >
-                <span>هذا الأسبوع</span>
-              </Link>
-            </div>
-            <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-ivory-soft text-bronze">
-              <Users className="size-5" aria-hidden="true" />
-            </div>
-          </div>
-        </Card>
-
-        <Card className="p-4">
-          <div className="flex items-center justify-between gap-3">
-            <div className="min-w-0 space-y-0.5">
-              <p className="text-xl font-bold tabular-nums text-espresso sm:text-2xl">
-                <CurrencyText
-                  amount={stats.expectedTodayRevenue}
-                  symbol={settings.currency_symbol}
-                />
-              </p>
-              <p className="text-xs font-semibold text-taupe-ink">
-                الإيرادات المتوقعة
-              </p>
-              <p className="text-[11px] font-medium text-gold-ink">
-                مواعيد اليوم بعد الخصم
-              </p>
-            </div>
-            <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-ivory-soft text-bronze">
-              <Coins className="size-5" aria-hidden="true" />
-            </div>
-          </div>
-        </Card>
-
-        <Card className="p-4">
-          <div className="flex items-center justify-between gap-3">
-            <div className="min-w-0 space-y-0.5">
-              <p className="font-brand text-2xl font-bold tabular-nums text-espresso">
-                {formatNumber(stats.staffOffTodayCount)}
-              </p>
-              <p className="text-xs font-semibold text-taupe-ink">
-                الموظفون بإجازة
-              </p>
-              <Link
-                to="/staff"
-                className="inline-flex items-center gap-1 text-[11px] font-medium text-gold-ink hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-              >
-                <span>اليوم</span>
-              </Link>
-            </div>
-            <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-ivory-soft text-bronze">
-              <CalendarOff className="size-5" aria-hidden="true" />
-            </div>
-          </div>
-        </Card>
-      </div>
-
-      {/* Main Calendar Container */}
+      {/* Main Calendar Workspace (§8) */}
       <Card className="overflow-hidden">
-        <div className="space-y-3 border-b border-border bg-white p-4">
-          {/* Controls Row */}
+        <div className="space-y-3 border-b border-[var(--border)] bg-[var(--surface)] p-4">
+          {/* Toolbar Row 1: Group A (Navigation & Date) + Group B (View Switcher) */}
           <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-            {/* View Switcher */}
-            <div className="flex flex-wrap items-center gap-1.5">
+            {/* Group A: Previous, Title, Next, Today, Date Selector */}
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="inline-flex h-10 items-center rounded-[8px] border border-[var(--border-strong)] bg-[var(--surface)] p-0.5">
+                <button
+                  type="button"
+                  onClick={() => handleNav("prev")}
+                  className="flex size-9 cursor-pointer items-center justify-center rounded-[6px] text-[var(--text-primary)] transition-colors duration-150 hover:bg-[var(--surface-secondary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]"
+                  aria-label="الفترة السابقة"
+                >
+                  <ChevronRight className="size-4" aria-hidden="true" />
+                </button>
+                <span className="min-w-[110px] px-2.5 text-center text-xs font-semibold tabular-nums text-[var(--text-primary)]">
+                  {isMobile && activeView !== "dayGridMonth"
+                    ? formatArabicShortDate(selectedDate)
+                    : calendarTitle || formatArabicShortDate(selectedDate)}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => handleNav("next")}
+                  className="flex size-9 cursor-pointer items-center justify-center rounded-[6px] text-[var(--text-primary)] transition-colors duration-150 hover:bg-[var(--surface-secondary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]"
+                  aria-label="الفترة التالية"
+                >
+                  <ChevronLeft className="size-4" aria-hidden="true" />
+                </button>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => handleNav("today")}
+                className="h-10 cursor-pointer rounded-[8px] border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 text-xs font-medium text-[var(--text-primary)] transition-colors duration-150 hover:bg-[var(--surface-secondary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]"
+              >
+                اليوم
+              </button>
+
+              <input
+                type="date"
+                value={selectedDate}
+                onChange={(e) => handleJumpToDate(e.target.value)}
+                aria-label="الانتقال إلى تاريخ محدد"
+                className="h-10 rounded-[8px] border border-[var(--border-strong)] bg-[var(--surface)] px-3 text-xs font-medium tabular-nums text-[var(--text-primary)] focus-visible:border-[var(--primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]/25"
+              />
+            </div>
+
+            {/* Group B: Day / Week / Month / Agenda Segmented Control */}
+            <div className="inline-flex h-10 w-fit flex-wrap items-center rounded-[8px] border border-[var(--border)] bg-[var(--surface-secondary)] p-0.5">
               {(
                 [
                   { id: "timeGridWeek", label: "أسبوع" },
@@ -573,117 +597,100 @@ export function SalonCalendarDashboard({
                   aria-pressed={activeView === view.id}
                   onClick={() => setActiveView(view.id)}
                   className={cn(
-                    "min-h-11 cursor-pointer rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2",
+                    "h-full cursor-pointer rounded-[6px] px-3.5 text-xs transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]",
                     activeView === view.id
-                      ? "bg-ivory-active text-bronze shadow-[inset_0_0_0_1px_rgba(167,122,67,0.28)]"
-                      : "bg-ivory-soft text-taupe-ink hover:bg-ivory-active/60 hover:text-espresso"
+                      ? "bg-[var(--surface)] font-semibold text-[var(--bronze)] shadow-xs"
+                      : "font-normal text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                   )}
                 >
                   {view.label}
                 </button>
               ))}
             </div>
-
-            {/* Date Navigation */}
-            <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={() => handleNav("today")}
-                className="min-h-11 cursor-pointer rounded-xl border border-border bg-ivory-soft px-3.5 py-2 text-xs font-semibold text-espresso transition-colors duration-150 hover:bg-ivory-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
-              >
-                اليوم
-              </button>
-
-              <div className="flex items-center gap-1 rounded-xl border border-border bg-ivory-soft p-0.5">
-                <button
-                  type="button"
-                  onClick={() => handleNav("prev")}
-                  className="flex size-11 cursor-pointer items-center justify-center rounded-lg text-espresso transition-colors duration-150 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-                  aria-label="الفترة السابقة"
-                >
-                  <ChevronRight className="size-4" aria-hidden="true" />
-                </button>
-                <span className="px-2 text-xs font-bold tabular-nums text-espresso">
-                  {isMobile && activeView !== "dayGridMonth"
-                    ? formatArabicShortDate(selectedDate)
-                    : calendarTitle || formatArabicShortDate(selectedDate)}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => handleNav("next")}
-                  className="flex size-11 cursor-pointer items-center justify-center rounded-lg text-espresso transition-colors duration-150 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-                  aria-label="الفترة التالية"
-                >
-                  <ChevronLeft className="size-4" aria-hidden="true" />
-                </button>
-              </div>
-
-              <input
-                type="date"
-                value={selectedDate}
-                onChange={(e) => handleJumpToDate(e.target.value)}
-                aria-label="الانتقال إلى تاريخ محدد"
-                className="min-h-11 rounded-xl border border-border bg-ivory-soft px-3 py-1.5 text-xs font-semibold tabular-nums text-espresso focus-visible:border-gold focus-visible:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/30"
-              />
-            </div>
           </div>
 
-          {/* Staff Legend & Filters */}
-          <div className="flex flex-wrap items-center gap-2 pt-1">
-            <button
-              type="button"
-              aria-pressed={selectedStaffId === "all"}
-              onClick={() => setSelectedStaffId("all")}
-              className={cn(
-                "min-h-11 cursor-pointer rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2",
-                selectedStaffId === "all"
-                  ? "bg-bronze text-white"
-                  : "bg-ivory-soft text-espresso hover:bg-ivory-active"
+          {/* Toolbar Row 2: Group C (Staff Filters & Search) */}
+          <div className="flex flex-col gap-2.5 border-t border-[var(--border)]/70 pt-3 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <button
+                type="button"
+                aria-pressed={selectedStaffId === "all"}
+                onClick={() => setSelectedStaffId("all")}
+                className={cn(
+                  "min-h-9 cursor-pointer rounded-[6px] border px-3 py-1.5 text-xs transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]",
+                  selectedStaffId === "all"
+                    ? "border-[var(--primary-hover)] bg-[var(--primary-soft)] font-semibold text-[var(--bronze)]"
+                    : "border-[var(--border)] bg-[var(--surface)] font-normal text-[var(--text-muted)] hover:bg-[var(--surface-secondary)] hover:text-[var(--text-primary)]"
+                )}
+              >
+                جميع الموظفين
+              </button>
+
+              {staff
+                .filter((s) => s.is_active)
+                .map((member) => {
+                  const isSelected = selectedStaffId === member.id;
+                  return (
+                    <button
+                      key={member.id}
+                      type="button"
+                      aria-pressed={isSelected}
+                      onClick={() =>
+                        setSelectedStaffId(isSelected ? "all" : member.id)
+                      }
+                      className={cn(
+                        "inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-[6px] border px-3 py-1.5 text-xs transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]",
+                        isSelected
+                          ? "border-[var(--primary)] bg-[var(--primary-soft)] font-semibold text-[var(--bronze)]"
+                          : "border-[var(--border)] bg-[var(--surface)] font-normal text-[var(--text-primary)] hover:bg-[var(--surface-secondary)]"
+                      )}
+                    >
+                      <span
+                        className="size-2.5 shrink-0 rounded-full border border-black/10"
+                        style={{ backgroundColor: member.calendar_color }}
+                        aria-hidden="true"
+                      />
+                      <span>{member.full_name}</span>
+                    </button>
+                  );
+                })}
+
+              <Badge variant="neutral" className="py-1 text-[11px]">
+                <span className="size-2 rounded-full bg-[var(--text-secondary)]" />
+                <span>يوم عطلة</span>
+              </Badge>
+            </div>
+
+            <div className="relative w-full lg:w-64">
+              <Search
+                className="pointer-events-none absolute top-1/2 start-3 size-3.5 -translate-y-1/2 text-[var(--text-muted)]"
+                aria-hidden="true"
+              />
+              <Input
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="بحث عن عميل أو موعد..."
+                className="min-h-9 h-9 rounded-[8px] ps-9 pe-8 text-xs"
+                aria-label="بحث في المواعيد"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery("")}
+                  className="absolute top-1/2 end-2 flex size-6 -translate-y-1/2 cursor-pointer items-center justify-center rounded-[6px] text-[var(--text-muted)] hover:bg-[var(--surface-secondary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]"
+                  aria-label="مسح البحث"
+                >
+                  <X className="size-3.5" aria-hidden="true" />
+                </button>
               )}
-            >
-              جميع الموظفين
-            </button>
-
-            {staff
-              .filter((s) => s.is_active)
-              .map((member) => {
-                const isSelected = selectedStaffId === member.id;
-                return (
-                  <button
-                    key={member.id}
-                    type="button"
-                    aria-pressed={isSelected}
-                    onClick={() =>
-                      setSelectedStaffId(isSelected ? "all" : member.id)
-                    }
-                    className={cn(
-                      "inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2",
-                      isSelected
-                        ? "border-bronze bg-ivory-active text-bronze"
-                        : "border-border bg-white text-espresso hover:bg-ivory-soft"
-                    )}
-                  >
-                    <span
-                      className="size-3 shrink-0 rounded-full"
-                      style={{ backgroundColor: member.calendar_color }}
-                      aria-hidden="true"
-                    />
-                    <span>{member.full_name}</span>
-                  </button>
-                );
-              })}
-
-            <Badge variant="neutral" className="ms-auto">
-              <span className="size-2.5 rounded-full bg-taupe" />
-              <span>يوم عطلة</span>
-            </Badge>
+            </div>
           </div>
         </div>
 
         {/* Calendar Body */}
         <div className="p-3 sm:p-4">
           {loading && (
-            <div className="mb-2 text-xs font-medium text-taupe-ink">
+            <div className="mb-2 text-xs font-medium text-[var(--text-muted)]">
               جاري تحديث التقويم...
             </div>
           )}
@@ -702,22 +709,22 @@ export function SalonCalendarDashboard({
                 return (
                   <div
                     key={dateStr}
-                    className="rounded-2xl border border-border bg-ivory/40 p-3.5"
+                    className="rounded-[10px] border border-[var(--border)] bg-[var(--background)]/45 p-3.5"
                   >
                     <div className="mb-3 flex items-center justify-between gap-2">
                       <div>
-                        <h3 className="text-sm font-bold text-espresso">
+                        <h3 className="text-sm font-semibold text-[var(--text-primary)]">
                           {formatArabicShortDate(dateStr)}
                         </h3>
-                        <p className="font-brand text-[11px] tabular-nums text-taupe-ink bidi-ltr">
+                        <p className="text-[11px] tabular-nums text-[var(--text-muted)] bidi-ltr">
                           {toArabicDigits(dateStr)}
                         </p>
                       </div>
                       <Link
                         to={`/appointments/new?date=${dateStr}&time=${settings.work_start_time.slice(0, 5)}`}
-                        className="inline-flex min-h-11 items-center gap-1 rounded-xl bg-bronze px-3.5 py-2 text-xs font-semibold text-white"
+                        className="inline-flex min-h-10 items-center gap-1 rounded-[8px] bg-[var(--primary-hover)] px-3 py-1.5 text-xs font-medium text-white"
                       >
-                        <Plus className="size-3.5" />
+                        <Plus className="size-3.5" aria-hidden="true" />
                         <span>إضافة</span>
                       </Link>
                     </div>
@@ -728,13 +735,13 @@ export function SalonCalendarDashboard({
                           <Link
                             key={off.id}
                             to={`/off-days/${off.id}/edit`}
-                            className="flex items-center justify-between rounded-xl border border-taupe/40 bg-offday-surface px-3 py-2.5 text-xs"
+                            className="flex items-center justify-between rounded-[7px] border border-[var(--off-day)] border-s-[3px] border-s-[var(--text-secondary)] bg-[var(--off-day-surface)] px-3 py-2 text-xs"
                           >
                             <div>
-                              <p className="font-bold text-espresso">
+                              <p className="font-semibold text-[var(--text-primary)]">
                                 إجازة • {off.staff?.full_name}
                               </p>
-                              <p className="font-brand text-[11px] tabular-nums text-taupe-ink">
+                              <p className="text-[11px] tabular-nums text-[var(--text-muted)]">
                                 يوم عطلة ({toArabicDigits(off.start_date)} ←{" "}
                                 {toArabicDigits(off.end_date)})
                               </p>
@@ -746,11 +753,11 @@ export function SalonCalendarDashboard({
                     )}
 
                     {dayAppointments.length === 0 ? (
-                      <p className="rounded-xl border border-border/70 bg-white px-3 py-4 text-center text-xs text-taupe-ink">
+                      <p className="rounded-[8px] border border-[var(--border)] bg-[var(--surface)] px-3 py-4 text-center text-xs text-[var(--text-muted)]">
                         لا توجد مواعيد في هذا اليوم
                       </p>
                     ) : (
-                      <div className="space-y-2.5">
+                      <div className="space-y-2">
                         {dayAppointments.map((appt) => {
                           const palette = getPastelCardStyles(
                             appt.staff?.calendar_color
@@ -765,7 +772,7 @@ export function SalonCalendarDashboard({
                             <Link
                               key={appt.id}
                               to={`/appointments/${appt.id}`}
-                              className="block rounded-xl border p-3.5 transition-colors duration-150"
+                              className="block rounded-[7px] border p-3 transition-opacity duration-150 hover:opacity-95"
                               style={{
                                 backgroundColor: isCancelled
                                   ? "#F3EFEA"
@@ -773,25 +780,29 @@ export function SalonCalendarDashboard({
                                 borderColor: isCancelled
                                   ? "#D8CFC3"
                                   : palette.cardBorder,
+                                borderInlineStartWidth: "3px",
+                                borderInlineStartColor: isCancelled
+                                  ? "#9E8E7E"
+                                  : palette.accentBar,
                               }}
                             >
                               <div className="flex items-start justify-between gap-2">
                                 <div className="space-y-1">
-                                  <div className="flex items-center gap-2 text-xs font-bold">
-                                    <span className="font-brand inline-flex items-center gap-1 tabular-nums text-taupe-ink bidi-ltr">
-                                      <Clock className="size-3.5" aria-hidden="true" />
+                                  <div className="flex items-center gap-2 text-xs">
+                                    <span className="inline-flex items-center gap-1 font-medium tabular-nums text-[var(--text-muted)] bidi-ltr">
+                                      <Clock className="size-3" aria-hidden="true" />
                                       {toArabicDigits(appt.start_time)} -{" "}
                                       {toArabicDigits(appt.end_time)}
                                     </span>
-                                    <span className="text-taupe-ink">•</span>
-                                    <span className="text-espresso">
+                                    <span className="text-[var(--text-secondary)]">•</span>
+                                    <span className="font-medium text-[var(--text-primary)]">
                                       {appt.staff?.full_name}
                                     </span>
                                   </div>
-                                  <p className="text-sm font-bold text-espresso">
+                                  <p className="text-[14px] font-semibold text-[var(--text-primary)]">
                                     {appt.client?.full_name}
                                   </p>
-                                  <p className="text-xs text-taupe-ink">
+                                  <p className="text-xs text-[var(--text-muted)]">
                                     {firstService}
                                     {extra > 0
                                       ? ` + ${toArabicDigits(extra)} خدمات`
@@ -800,7 +811,7 @@ export function SalonCalendarDashboard({
                                 </div>
                                 <span
                                   className={cn(
-                                    "rounded-lg px-2 py-1 text-[10px] font-bold",
+                                    "rounded-[4px] px-2 py-0.5 text-[10px] font-medium",
                                     statusBadge.className
                                   )}
                                 >
@@ -841,6 +852,9 @@ export function SalonCalendarDashboard({
                   const border = info.event.extendedProps?.cardBorder as
                     | string
                     | undefined;
+                  const accentBar = info.event.extendedProps?.accentBar as
+                    | string
+                    | undefined;
                   if (bg) {
                     info.el.style.setProperty("--fc-event-color", bg);
                     info.el.style.backgroundColor = bg;
@@ -848,7 +862,11 @@ export function SalonCalendarDashboard({
                   if (border) {
                     info.el.style.borderColor = border;
                   }
-                  info.el.style.borderRadius = "10px";
+                  if (accentBar) {
+                    info.el.style.borderInlineStartWidth = "3px";
+                    info.el.style.borderInlineStartColor = accentBar;
+                  }
+                  info.el.style.borderRadius = "7px";
                 }}
                 slotEventOverlap={false}
                 dateClick={handleDateClick}
