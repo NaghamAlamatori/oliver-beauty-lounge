@@ -35,7 +35,7 @@ import { Input } from "@/components/ui/input";
 import { useShellContext } from "@/components/layout/ShellContext";
 import { useSalonRealtime } from "@/hooks/useSalonRealtime";
 import { CurrencyText } from "@/components/ui/CurrencyText";
-import { getStaffEventColors } from "@/lib/constants/colors";
+import { getPastelCardStyles } from "@/lib/constants/colors";
 import { cn } from "@/lib/utils";
 import type {
   AppointmentStatus,
@@ -239,15 +239,15 @@ export function SalonCalendarDashboard({
 
   const events: EventInput[] = React.useMemo(() => {
     const apptEvents: EventInput[] = filteredAppointments.map((appt) => {
-      const palette = getStaffEventColors(appt.staff?.calendar_color);
+      const palette = getPastelCardStyles(appt.staff?.calendar_color);
       const isCancelled = appt.status === "cancelled";
       return {
         id: `appt:${appt.id}`,
         title: appt.client?.full_name ?? "عميل",
         start: `${appt.appointment_date}T${appt.start_time}:00`,
         end: `${appt.appointment_date}T${appt.end_time}:00`,
-        backgroundColor: isCancelled ? "#F5EFEA" : palette.cardBg,
-        borderColor: isCancelled ? "#C8B8A6" : palette.cardBorder,
+        backgroundColor: isCancelled ? "#F3EFEA" : palette.cardBg,
+        borderColor: isCancelled ? "#D8CFC3" : palette.cardBorder,
         textColor: "#3A2A1D",
         extendedProps: {
           kind: "appointment",
@@ -352,31 +352,26 @@ export function SalonCalendarDashboard({
       const appt = props.appointment;
       const firstService = appt.services[0]?.service_name_snapshot ?? "خدمة";
       const extraCount = Math.max(0, appt.services.length - 1);
+      const palette = getPastelCardStyles(appt.staff?.calendar_color);
       const isCancelled = appt.status === "cancelled";
-      const palette = getStaffEventColors(appt.staff?.calendar_color);
       const statusBadge = STATUS_BADGE_MAP[appt.status];
 
       return (
         <div
-          className="flex h-full w-full flex-col justify-start gap-1 overflow-hidden rounded-lg px-2 py-1.5 text-start leading-snug text-espresso"
+          className="flex h-full w-full flex-col justify-start gap-1 overflow-hidden rounded-lg px-2.5 py-1.5 text-start leading-snug text-espresso"
           style={{
-            backgroundColor: isCancelled ? "#F5EFEA" : palette.cardBg,
-            borderInlineStartWidth: "4px",
-            borderInlineStartColor: isCancelled ? "#C8B8A6" : palette.accent,
+            backgroundColor: isCancelled ? "#F3EFEA" : palette.cardBg,
+            borderInlineStartWidth: "3px",
+            borderInlineStartColor: isCancelled ? "#B8ACA0" : palette.accentBar,
           }}
         >
           <div className="flex items-center justify-between gap-1">
-            <span className="inline-flex min-w-0 items-center gap-1.5 truncate text-[10px] font-bold text-espresso">
-              <span
-                className="size-2 shrink-0 rounded-full"
-                style={{
-                  backgroundColor: isCancelled ? "#8A7661" : palette.accent,
-                }}
-                aria-hidden="true"
-              />
-              <span className="bidi-ltr tabular-nums">{appt.start_time}</span>
-              <span>•</span>
-              <span className="truncate">{appt.staff?.full_name}</span>
+            <span
+              className="truncate text-[10px] font-bold"
+              style={{ color: isCancelled ? "#6B5B4A" : palette.accentInk }}
+            >
+              <span className="bidi-ltr">{appt.start_time}</span> •{" "}
+              {appt.staff?.full_name}
             </span>
             {appt.status !== "scheduled" && (
               <span
@@ -758,10 +753,10 @@ export function SalonCalendarDashboard({
                     ) : (
                       <div className="space-y-2.5">
                         {dayAppointments.map((appt) => {
-                          const isCancelled = appt.status === "cancelled";
-                          const palette = getStaffEventColors(
+                          const palette = getPastelCardStyles(
                             appt.staff?.calendar_color
                           );
+                          const isCancelled = appt.status === "cancelled";
                           const firstService =
                             appt.services[0]?.service_name_snapshot ?? "خدمة";
                           const extra = Math.max(0, appt.services.length - 1);
@@ -771,34 +766,32 @@ export function SalonCalendarDashboard({
                             <Link
                               key={appt.id}
                               to={`/appointments/${appt.id}`}
-                              className="block rounded-xl border p-3.5 shadow-xs transition-opacity duration-150 hover:opacity-95"
+                              className="block rounded-xl border p-3.5 shadow-xs transition-colors duration-150"
                               style={{
                                 backgroundColor: isCancelled
-                                  ? "#F5EFEA"
+                                  ? "#F3EFEA"
                                   : palette.cardBg,
                                 borderColor: isCancelled
-                                  ? "#C8B8A6"
+                                  ? "#D8CFC3"
                                   : palette.cardBorder,
-                                borderInlineStartWidth: "4px",
+                                borderInlineStartWidth: "3px",
                                 borderInlineStartColor: isCancelled
-                                  ? "#C8B8A6"
-                                  : palette.accent,
+                                  ? "#B8ACA0"
+                                  : palette.accentBar,
                               }}
                             >
                               <div className="flex items-start justify-between gap-2">
                                 <div className="space-y-1">
-                                  <div className="flex items-center gap-2 text-xs font-bold text-espresso">
+                                  <div className="flex items-center gap-2 text-xs font-bold">
                                     <span
-                                      className="size-2.5 shrink-0 rounded-full"
+                                      className="inline-flex items-center gap-1 tabular-nums bidi-ltr"
                                       style={{
-                                        backgroundColor: isCancelled
-                                          ? "#8A7661"
-                                          : palette.accent,
+                                        color: isCancelled
+                                          ? "#6B5B4A"
+                                          : palette.accentInk,
                                       }}
-                                      aria-hidden="true"
-                                    />
-                                    <span className="inline-flex items-center gap-1 tabular-nums text-espresso bidi-ltr">
-                                      <Clock className="size-3.5 text-taupe-ink" aria-hidden="true" />
+                                    >
+                                      <Clock className="size-3.5" />
                                       {appt.start_time} - {appt.end_time}
                                     </span>
                                     <span className="text-taupe-ink">•</span>

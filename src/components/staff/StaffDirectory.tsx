@@ -18,7 +18,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { useShellContext } from "@/components/layout/ShellContext";
-import { STAFF_CALENDAR_COLOR_PRESETS } from "@/lib/constants/colors";
+import { DEFAULT_STAFF_PASTEL_COLOR, STAFF_CALENDAR_COLOR_PRESETS } from "@/lib/constants/colors";
 import { broadcastSalonChange } from "@/hooks/useSalonRealtime";
 import { cn } from "@/lib/utils";
 import type { Staff } from "@/types/database";
@@ -35,7 +35,7 @@ export function StaffDirectory({ initialStaff }: { initialStaff: Staff[] }) {
   const [email, setEmail] = React.useState("");
   const [dateOfBirth, setDateOfBirth] = React.useState("");
   const [dateOfJoining, setDateOfJoining] = React.useState("");
-  const [calendarColor, setCalendarColor] = React.useState("#E5AA7E");
+  const [calendarColor, setCalendarColor] = React.useState(DEFAULT_STAFF_PASTEL_COLOR);
   const [notes, setNotes] = React.useState("");
   const [isActive, setIsActive] = React.useState(true);
 
@@ -61,7 +61,7 @@ export function StaffDirectory({ initialStaff }: { initialStaff: Staff[] }) {
     setEmail("");
     setDateOfBirth("");
     setDateOfJoining("");
-    setCalendarColor("#A77A43");
+    setCalendarColor(DEFAULT_STAFF_PASTEL_COLOR);
     setNotes("");
     setIsActive(true);
     setFormError(null);

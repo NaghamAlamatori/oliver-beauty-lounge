@@ -225,4 +225,27 @@ export function runMigrations(db: DatabaseSync): void {
       `INSERT OR IGNORE INTO schema_migrations (version, applied_at) VALUES (?, ?)`
     ).run("20261210_0002_syp_damascus_defaults", now);
   }
+
+  const pastelMig = db
+    .prepare("SELECT 1 AS applied FROM schema_migrations WHERE version = ?")
+    .get("20261211_0003_pastel_staff_colors") as { applied?: number } | undefined;
+
+  if (!pastelMig?.applied) {
+    const legacyToPastel: Array<[string, string]> = [
+      ["#76502D", "#94B7DA"],
+      ["#A77A43", "#E5A3B3"],
+      ["#8C7A5B", "#A8C686"],
+      ["#9C6B4E", "#EBB493"],
+      ["#7A7B56", "#C8ADD9"],
+    ];
+    const updateStaffColor = db.prepare(
+      `UPDATE staff SET calendar_color = ?, updated_at = ? WHERE upper(calendar_color) = ?`
+    );
+    for (const [legacyHex, pastelHex] of legacyToPastel) {
+      updateStaffColor.run(pastelHex, now, legacyHex);
+    }
+    db.prepare(
+      `INSERT OR IGNORE INTO schema_migrations (version, applied_at) VALUES (?, ?)`
+    ).run("20261211_0003_pastel_staff_colors", now);
+  }
 }

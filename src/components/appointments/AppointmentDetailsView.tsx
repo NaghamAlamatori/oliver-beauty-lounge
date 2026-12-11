@@ -358,7 +358,7 @@ export function AppointmentDetailsView({
                     className="size-3 rounded-full"
                     style={{
                       backgroundColor:
-                        appointment.staff?.calendar_color ?? "#A77A43",
+                        appointment.staff?.calendar_color ?? "#94B7DA",
                     }}
                   />
                   <span>{appointment.staff?.full_name}</span>

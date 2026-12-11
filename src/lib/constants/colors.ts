@@ -1,54 +1,49 @@
-export interface StaffColorPreset {
-  name: string;
-  hex: string;
-  cardBg: string;
-  cardBorder: string;
-}
+export const DEFAULT_STAFF_PASTEL_COLOR = "#94B7DA";
 
-export const STAFF_CALENDAR_COLOR_PRESETS: readonly StaffColorPreset[] = [
-  { name: "خوخي باستيل", hex: "#E5AA7E", cardBg: "#FCEBE0", cardBorder: "#EFC6A8" },
-  { name: "أخضر مريمي", hex: "#A3C57E", cardBg: "#E6EEDC", cardBorder: "#C5D9AE" },
-  { name: "أزرق سماوي", hex: "#88B4DC", cardBg: "#E2EEF8", cardBorder: "#BCD3EA" },
-  { name: "لافندر ناعم", hex: "#B792C6", cardBg: "#EFE2F4", cardBorder: "#D7BFE0" },
-  { name: "وردي ترابي", hex: "#DA9BA9", cardBg: "#F8E4E9", cardBorder: "#E8C1CA" },
-  { name: "فستقي ناعم", hex: "#76BAAC", cardBg: "#E0F0EC", cardBorder: "#B9DCD4" },
-  { name: "عسلي باستيل", hex: "#D7B56D", cardBg: "#F9EEDB", cardBorder: "#E7D1A4" },
-  { name: "مرجاني باستيل", hex: "#DE9582", cardBg: "#FBE5DF", cardBorder: "#E9C0B5" },
+export const STAFF_CALENDAR_COLOR_PRESETS = [
+  { name: "وردي باستيل", hex: "#E5A3B3" },
+  { name: "نعناعي باستيل", hex: "#A8C686" },
+  { name: "خوخي باستيل", hex: "#EBB493" },
+  { name: "سماوي باستيل", hex: "#94B7DA" },
+  { name: "لافندر باستيل", hex: "#C8ADD9" },
+  { name: "ليموني كريمي", hex: "#DFC88E" },
+  { name: "فيروزي ناعم", hex: "#95C4BD" },
+  { name: "مرجاني باستيل", hex: "#E2A699" },
 ] as const;
 
-function mixHexWithWhite(hex: string, colorRatio: number): string {
-  const clean = hex.replace("#", "");
-  if (!/^[0-9A-Fa-f]{6}$/.test(clean)) {
-    return "#FCEBE0";
-  }
-  const r = parseInt(clean.slice(0, 2), 16);
-  const g = parseInt(clean.slice(2, 4), 16);
-  const b = parseInt(clean.slice(4, 6), 16);
-  const mix = (channel: number) =>
-    Math.round(channel * colorRatio + 255 * (1 - colorRatio));
-  const toHex = (value: number) => value.toString(16).padStart(2, "0").toUpperCase();
-  return `#${toHex(mix(r))}${toHex(mix(g))}${toHex(mix(b))}`;
+function parseHex(hex: string): [number, number, number] {
+  const clean = /^#[0-9A-Fa-f]{6}$/.test(hex)
+    ? hex.slice(1)
+    : DEFAULT_STAFF_PASTEL_COLOR.slice(1);
+  return [
+    parseInt(clean.slice(0, 2), 16),
+    parseInt(clean.slice(2, 4), 16),
+    parseInt(clean.slice(4, 6), 16),
+  ];
 }
 
-export function getStaffEventColors(hex?: string | null): {
-  accent: string;
-  cardBg: string;
-  cardBorder: string;
-} {
-  const normalized = (hex ?? "#E5AA7E").trim().toUpperCase();
-  const preset = STAFF_CALENDAR_COLOR_PRESETS.find(
-    (item) => item.hex.toUpperCase() === normalized
-  );
-  if (preset) {
-    return {
-      accent: preset.hex,
-      cardBg: preset.cardBg,
-      cardBorder: preset.cardBorder,
-    };
-  }
+function mixHex(hexA: string, hexB: string, weightA: number): string {
+  const [r1, g1, b1] = parseHex(hexA);
+  const [r2, g2, b2] = parseHex(hexB);
+  const clamp = (n: number) => Math.max(0, Math.min(255, Math.round(n)));
+  const r = clamp(r1 * weightA + r2 * (1 - weightA));
+  const g = clamp(g1 * weightA + g2 * (1 - weightA));
+  const b = clamp(b1 * weightA + b2 * (1 - weightA));
+  return `#${r.toString(16).padStart(2, "0")}${g
+    .toString(16)
+    .padStart(2, "0")}${b.toString(16).padStart(2, "0")}`.toUpperCase();
+}
+
+export function getPastelCardStyles(staffHex?: string | null) {
+  const swatch =
+    staffHex && /^#[0-9A-Fa-f]{6}$/.test(staffHex)
+      ? staffHex
+      : DEFAULT_STAFF_PASTEL_COLOR;
   return {
-    accent: normalized,
-    cardBg: mixHexWithWhite(normalized, 0.24),
-    cardBorder: mixHexWithWhite(normalized, 0.5),
+    swatch,
+    cardBg: mixHex(swatch, "#FFFFFF", 0.28),
+    cardBorder: mixHex(swatch, "#FFFFFF", 0.55),
+    accentBar: swatch,
+    accentInk: mixHex(swatch, "#241811", 0.32),
   };
 }
