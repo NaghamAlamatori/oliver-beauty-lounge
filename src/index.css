@@ -1,8 +1,16 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Fun Line Arabic DEMO";
+  src: url("/fonts/FunLineArabicDEMO.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme inline {
-  --font-sans: "Cairo", "Tajawal", sans-serif;
-  --font-display: "Cairo", sans-serif;
+  --font-sans: "Fun Line Arabic DEMO", "Cairo", "Tajawal", sans-serif;
+  --font-display: "Fun Line Arabic DEMO", "Cairo", sans-serif;
 
   /* Official OLIVER BEAUTY LOUNGE Palette */
   --color-champagne: #DBC7B6;
@@ -44,6 +52,8 @@
     direction: rtl;
     background-color: var(--color-ivory);
     color: var(--color-espresso);
+    font-synthesis-weight: none;
+    font-synthesis-style: none;
     -webkit-tap-highlight-color: transparent;
   }
 
