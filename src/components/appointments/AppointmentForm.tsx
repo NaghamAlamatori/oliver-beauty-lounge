@@ -19,6 +19,7 @@ import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
+import { CurrencyText } from "@/components/ui/CurrencyText";
 import { OffDayForm } from "@/components/off-days/OffDayForm";
 import { broadcastSalonChange } from "@/hooks/useSalonRealtime";
 import { cn, formatCurrency } from "@/lib/utils";
@@ -805,10 +806,10 @@ export function AppointmentForm({
                           <span>{item.service_name_snapshot}</span>
                           <span className="text-[11px] text-taupe-ink">
                             (
-                            {formatCurrency(
-                              item.price_snapshot,
-                              settings.currency_symbol
-                            )}{" "}
+                            <CurrencyText
+                              amount={item.price_snapshot}
+                              symbol={settings.currency_symbol}
+                            />{" "}
                             • {item.duration_snapshot} د)
                           </span>
                           <button
@@ -874,7 +875,10 @@ export function AppointmentForm({
                 <div className="space-y-1.5">
                   <Label>السعر النهائي</Label>
                   <div className="flex min-h-11 items-center rounded-xl border border-gold/40 bg-ivory-active px-3.5 text-sm font-bold text-bronze">
-                    {formatCurrency(finalPrice, settings.currency_symbol)}
+                    <CurrencyText
+                      amount={finalPrice}
+                      symbol={settings.currency_symbol}
+                    />
                   </div>
                 </div>
 

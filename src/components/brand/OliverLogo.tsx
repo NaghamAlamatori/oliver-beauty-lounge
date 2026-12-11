@@ -24,7 +24,7 @@ export function OliverLogo({ compact = false, className }: OliverLogoProps) {
             className="size-full object-cover object-center"
           />
         </span>
-        <span className="flex flex-col leading-none" dir="ltr">
+        <span className="font-brand flex flex-col leading-none" dir="ltr">
           <span className="text-base font-bold tracking-[0.14em] text-bronze">
             OLIVER
           </span>
@@ -53,7 +53,7 @@ export function OliverLogo({ compact = false, className }: OliverLogoProps) {
             className="size-full object-cover object-center"
           />
         </div>
-        <div className="flex min-w-0 flex-col leading-none" dir="ltr">
+        <div className="font-brand flex min-w-0 flex-col leading-none" dir="ltr">
           <span className="text-xl font-bold tracking-[0.14em] text-bronze">
             OLIVER
           </span>

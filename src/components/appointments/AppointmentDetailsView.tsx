@@ -18,8 +18,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Dialog } from "@/components/ui/dialog";
+import { CurrencyText } from "@/components/ui/CurrencyText";
 import { broadcastSalonChange } from "@/hooks/useSalonRealtime";
-import { formatCurrency } from "@/lib/utils";
 import type {
   AppointmentStatus,
   AppointmentWithRelations,
@@ -253,10 +253,10 @@ export function AppointmentDetailsView({
                     </p>
                   </div>
                   <p className="font-bold text-bronze">
-                    {formatCurrency(
-                      svc.price_snapshot,
-                      settings.currency_symbol
-                    )}
+                    <CurrencyText
+                      amount={svc.price_snapshot}
+                      symbol={settings.currency_symbol}
+                    />
                   </p>
                 </div>
               ))}
@@ -266,28 +266,28 @@ export function AppointmentDetailsView({
               <div className="flex items-center justify-between text-taupe-ink">
                 <span>السعر الإجمالي</span>
                 <span>
-                  {formatCurrency(
-                    appointment.total_price,
-                    settings.currency_symbol
-                  )}
+                  <CurrencyText
+                    amount={appointment.total_price}
+                    symbol={settings.currency_symbol}
+                  />
                 </span>
               </div>
               <div className="flex items-center justify-between text-taupe-ink">
                 <span>الخصم</span>
                 <span>
-                  {formatCurrency(
-                    appointment.discount,
-                    settings.currency_symbol
-                  )}
+                  <CurrencyText
+                    amount={appointment.discount}
+                    symbol={settings.currency_symbol}
+                  />
                 </span>
               </div>
               <div className="flex items-center justify-between border-t border-border pt-2 text-base font-bold text-espresso">
                 <span>السعر النهائي</span>
                 <span className="text-bronze">
-                  {formatCurrency(
-                    appointment.final_price,
-                    settings.currency_symbol
-                  )}
+                  <CurrencyText
+                    amount={appointment.final_price}
+                    symbol={settings.currency_symbol}
+                  />
                 </span>
               </div>
             </div>

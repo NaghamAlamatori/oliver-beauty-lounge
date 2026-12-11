@@ -12,7 +12,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { cn, formatCurrency } from "@/lib/utils";
+import { CurrencyText } from "@/components/ui/CurrencyText";
+import { cn } from "@/lib/utils";
 import type { ReportsSummary } from "@/lib/db/repositories/reports";
 import type { SalonSettings, Staff } from "@/types/database";
 
@@ -270,7 +271,11 @@ export function ReportsDashboard({
           </CardHeader>
           <CardContent className="p-4 pt-0">
             <p className="text-lg font-bold text-bronze sm:text-xl">
-              {formatCurrency(summary.totalRevenue, settings.currency_symbol)}
+              <CurrencyText
+                amount={summary.totalRevenue}
+                symbol={settings.currency_symbol}
+                symbolClassName="text-taupe-ink"
+              />
             </p>
           </CardContent>
         </Card>
@@ -283,7 +288,11 @@ export function ReportsDashboard({
           </CardHeader>
           <CardContent className="p-4 pt-0">
             <p className="text-lg font-bold text-espresso sm:text-xl">
-              {formatCurrency(summary.totalDiscounts, settings.currency_symbol)}
+              <CurrencyText
+                amount={summary.totalDiscounts}
+                symbol={settings.currency_symbol}
+                symbolClassName="text-taupe-ink"
+              />
             </p>
           </CardContent>
         </Card>
@@ -333,7 +342,10 @@ export function ReportsDashboard({
                       </p>
                     </div>
                     <p className="font-bold text-bronze">
-                      {formatCurrency(item.revenue, settings.currency_symbol)}
+                      <CurrencyText
+                        amount={item.revenue}
+                        symbol={settings.currency_symbol}
+                      />
                     </p>
                   </div>
                 ))}
@@ -380,9 +392,12 @@ export function ReportsDashboard({
                       </p>
                     </div>
                     <div className="flex items-center gap-1.5 font-bold text-bronze">
-                      <BarChart3 className="size-4 text-gold" />
+                      <BarChart3 className="size-4 text-gold" aria-hidden="true" />
                       <span>
-                        {formatCurrency(item.revenue, settings.currency_symbol)}
+                        <CurrencyText
+                          amount={item.revenue}
+                          symbol={settings.currency_symbol}
+                        />
                       </span>
                     </div>
                   </div>

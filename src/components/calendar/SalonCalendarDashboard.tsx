@@ -34,7 +34,8 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { useShellContext } from "@/components/layout/ShellContext";
 import { useSalonRealtime } from "@/hooks/useSalonRealtime";
-import { cn, formatCurrency } from "@/lib/utils";
+import { CurrencyText } from "@/components/ui/CurrencyText";
+import { cn } from "@/lib/utils";
 import type {
   AppointmentStatus,
   AppointmentWithRelations,
@@ -517,10 +518,11 @@ export function SalonCalendarDashboard({
           </CardHeader>
           <CardContent className="p-4 pt-0">
             <p className="text-xl font-bold tabular-nums text-espresso sm:text-2xl">
-              {formatCurrency(
-                stats.expectedTodayRevenue,
-                settings.currency_symbol
-              )}
+              <CurrencyText
+                amount={stats.expectedTodayRevenue}
+                symbol={settings.currency_symbol}
+                symbolClassName="text-taupe-ink"
+              />
             </p>
             <p className="mt-1 text-[11px] font-medium text-gold-ink">
               مواعيد اليوم بعد الخصم

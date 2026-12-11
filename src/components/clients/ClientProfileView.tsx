@@ -18,8 +18,8 @@ import { Dialog } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { CurrencyText } from "@/components/ui/CurrencyText";
 import { broadcastSalonChange } from "@/hooks/useSalonRealtime";
-import { formatCurrency } from "@/lib/utils";
 import type {
   AppointmentStatus,
   AppointmentWithRelations,
@@ -204,7 +204,11 @@ export function ClientProfileView({
           </CardHeader>
           <CardContent className="p-4 pt-0">
             <p className="text-xl font-bold text-bronze sm:text-2xl">
-              {formatCurrency(stats.totalSpent, settings.currency_symbol)}
+              <CurrencyText
+                amount={stats.totalSpent}
+                symbol={settings.currency_symbol}
+                symbolClassName="text-taupe-ink"
+              />
             </p>
           </CardContent>
         </Card>
@@ -318,18 +322,18 @@ export function ClientProfileView({
 
                       <div className="text-start sm:text-end">
                         <p className="text-sm font-bold text-bronze">
-                          {formatCurrency(
-                            appt.final_price,
-                            settings.currency_symbol
-                          )}
+                          <CurrencyText
+                            amount={appt.final_price}
+                            symbol={settings.currency_symbol}
+                          />
                         </p>
                         {appt.discount > 0 && (
                           <p className="text-[11px] text-taupe-ink">
                             خصم:{" "}
-                            {formatCurrency(
-                              appt.discount,
-                              settings.currency_symbol
-                            )}
+                            <CurrencyText
+                              amount={appt.discount}
+                              symbol={settings.currency_symbol}
+                            />
                           </p>
                         )}
                       </div>

@@ -12,8 +12,8 @@ import {
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { CurrencyText } from "@/components/ui/CurrencyText";
 import { broadcastSalonChange } from "@/hooks/useSalonRealtime";
-import { formatCurrency } from "@/lib/utils";
 import type {
   AppointmentStatus,
   AppointmentWithRelations,
@@ -171,7 +171,11 @@ export function StaffProfileView({
           </CardHeader>
           <CardContent className="p-4 pt-0">
             <p className="text-xl font-bold text-bronze sm:text-2xl">
-              {formatCurrency(stats.totalRevenue, settings.currency_symbol)}
+              <CurrencyText
+                amount={stats.totalRevenue}
+                symbol={settings.currency_symbol}
+                symbolClassName="text-taupe-ink"
+              />
             </p>
           </CardContent>
         </Card>
@@ -290,10 +294,10 @@ export function StaffProfileView({
                       </p>
                     </div>
                     <p className="text-sm font-bold text-bronze">
-                      {formatCurrency(
-                        appt.final_price,
-                        settings.currency_symbol
-                      )}
+                      <CurrencyText
+                        amount={appt.final_price}
+                        symbol={settings.currency_symbol}
+                      />
                     </p>
                   </Link>
                 );

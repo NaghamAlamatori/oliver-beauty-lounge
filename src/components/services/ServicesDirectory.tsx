@@ -18,8 +18,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { CurrencyText } from "@/components/ui/CurrencyText";
 import { broadcastSalonChange } from "@/hooks/useSalonRealtime";
-import { formatCurrency } from "@/lib/utils";
 import type { SalonSettings, Service } from "@/types/database";
 
 export function ServicesDirectory({
@@ -239,10 +239,10 @@ export function ServicesDirectory({
                           {svc.description || "—"}
                         </td>
                         <td className="border-y border-border/70 px-4 py-3.5 font-bold text-bronze">
-                          {formatCurrency(
-                            svc.default_price,
-                            settings.currency_symbol
-                          )}
+                          <CurrencyText
+                            amount={svc.default_price}
+                            symbol={settings.currency_symbol}
+                          />
                         </td>
                         <td className="border-y border-border/70 px-4 py-3.5 text-xs text-espresso">
                           {svc.duration_minutes} دقيقة
@@ -317,10 +317,10 @@ export function ServicesDirectory({
 
                     <div className="mt-3 flex items-center justify-between text-xs">
                       <span className="font-bold text-bronze">
-                        {formatCurrency(
-                          svc.default_price,
-                          settings.currency_symbol
-                        )}
+                        <CurrencyText
+                          amount={svc.default_price}
+                          symbol={settings.currency_symbol}
+                        />
                       </span>
                       <span className="inline-flex items-center gap-1 text-taupe-ink">
                         <Clock className="size-3.5" />
